@@ -48,15 +48,20 @@ Serve the folder over HTTP (`python3 -m http.server`) because the app fetches `d
 
 ## Catalogue checks
 
-Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA audit BH-01, BH-02, BH-03):
+Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA audit BH-01 to BH-07):
 
 - **Rarities** are mapped to one spelling (`CANON_YGO`: “PLatinum Secret Rare” → “Platinum Secret Rare”). Values that are
   not rarities (print status such as “New”, “Reprint”, “New artwork”, “European debut”; copy counts such as “2”;
-  template words such as “force-SMW”) never reach the site. If the same printing already has a real rarity, the row is a
-  duplicate and is dropped. Otherwise it stays with an empty rarity and is listed in `data/<game>/quarantine.json`, to be
-  checked against the official database (https://www.db.yugioh-card.com/yugiohdb/). No rarity is guessed.
+  template words such as “force-SMW”) never reach the site: the row stays, with an empty rarity (“Rarity not confirmed
+  yet” on the card), and is listed in `data/<game>/quarantine.json` with the rarities its siblings have, to be checked
+  against the official database (https://www.db.yugioh-card.com/yugiohdb/). It is never merged into a sibling and no
+  rarity is guessed. Only another spelling of a rarity the same printing already has (“Starfoil” next to “Starfoil
+  Rare”) is a duplicate and is dropped.
 - **Confirmed corrections** go in `tools/catalogue_overrides.json`, one row per printing, with the official source.
-  If the source changes so that a correction no longer matches, the build stops.
+  If the source changes so that a correction no longer matches, the build stops. A corrected name keeps its old name
+  searchable and importable (`formerNames` in `cat.json`).
+- **Dragon Ball names**: words in brackets that are part of Bandai's card name (“(Great Ape)”, “(Mini)”, `NAME_PARTS`)
+  stay in the name; other brackets (“(Alternate Art)”) are the version. Card numbers are upper case.
 - **Dragon Ball numbers**: a number is trusted for the official picture only if the number in the product name agrees and
   no other card in the set has the same number. Promo versions keep their own product picture, never another card's
   parallel. Doubtful numbers are listed in `quarantine.json` under `review`.
@@ -64,7 +69,10 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
   reads old keys through it (browser stock, collections, wishlists, listings). `binderhub_setup.sql` moves active
   listings, their offers and wishlists to the new key. Orders keep the key they were sold under. Old keys that could be
   several printings are not moved: the owner sees them with `select * from card_key_review;` in the SQL Editor.
-  Price history follows renamed keys.
+  Price history follows renamed keys. Every moved row is logged in `card_key_moves`; `supabase/rollback/2026-12-qa-audit.sql`
+  puts them back and removes the new objects (run it only together with a code revert).
+- **Optional files**: `data/index.json` lists, per game, which optional files exist (`assets`: `sets.json`, sprites).
+  The site asks only for those. Every tool that writes `data/` refreshes the list.
 
 ```
 python3 tools/repair_catalogue.py yugioh     # apply the rules to the published files (no download, prices untouched)
