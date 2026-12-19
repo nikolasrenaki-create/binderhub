@@ -134,10 +134,40 @@
   }
   const ready = new Promise(r => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r, { once: true }) : r());
   if (collect && lang === 'en') { ready.then(start); return }
-  // hide the page until the words arrive, so it does not flash in English (at most 2.5 s)
-  document.documentElement.classList.add('i18n-wait');
-  const fail = setTimeout(() => document.documentElement.classList.remove('i18n-wait'), 2500);
+  // hide the page until the words arrive, so it does not flash in English, with a loading line in the visitor's
+  // language; after 2.5 s the page shows anyway with a "still loading" note, and a failed download says so and
+  // offers a retry instead of leaving the page in English without a word (QA audit BH-13)
+  const MSG = {
+    de: ['Wird geladen …', 'Die deutsche Übersetzung lädt noch …', 'Die Übersetzung konnte nicht geladen werden. Die Seite wird auf Englisch angezeigt.', 'Erneut versuchen'],
+    fr: ['Chargement…', 'La traduction française se charge…', 'La traduction n’a pas pu être chargée. La page s’affiche en anglais.', 'Réessayer'],
+    it: ['Caricamento…', 'La traduzione italiana è in caricamento…', 'Impossibile caricare la traduzione. La pagina è mostrata in inglese.', 'Riprova'],
+    es: ['Cargando…', 'La traducción al español se está cargando…', 'No se pudo cargar la traducción. La página se muestra en inglés.', 'Reintentar'],
+    el: ['Φόρτωση…', 'Η ελληνική μετάφραση φορτώνει…', 'Δεν ήταν δυνατή η φόρτωση της μετάφρασης. Η σελίδα εμφανίζεται στα αγγλικά.', 'Δοκιμάστε ξανά'],
+  }[lang] || ['Loading…', 'Loading the translation…', 'The translation could not be loaded. The page is shown in English.', 'Try again'];
+  const root = document.documentElement;
+  root.classList.add('i18n-wait');
+  root.dataset.i18nMsg = MSG[0];
+  let note = null;
+  const say = (text, retry) => ready.then(() => {
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'i18nNote'; note.setAttribute('role', 'status'); note.setAttribute('translate', 'no');
+      note.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);padding:8px 14px;border-radius:12px;background:#111;color:#fff;font:14px system-ui,sans-serif;display:flex;gap:10px;align-items:center';
+      document.body.appendChild(note);
+    }
+    note.textContent = text;
+    if (retry) { const b = document.createElement('button'); b.textContent = MSG[3]; b.onclick = () => location.reload(); note.appendChild(b) }
+  });
+  const unnote = () => { if (note) { note.remove(); note = null } };
+  const fail = setTimeout(() => { root.classList.remove('i18n-wait'); say(MSG[1]) }, 2500);
   const v = document.currentScript && document.currentScript.dataset.v || '';
-  Promise.all([fetch(`i18n/${lang}.json${v ? '?v=' + v : ''}`).then(r => r.ok ? r.json() : {}).catch(() => ({})), ready])
-    .then(([dict]) => { clearTimeout(fail); load(dict); start() });
+  const url = `i18n/${lang}.json${v ? '?v=' + v : ''}`;
+  const get = () => fetch(url).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() });
+  // one quiet retry for a dropped connection; a failure is reported, never cached as an empty dictionary
+  Promise.all([get().catch(() => new Promise(r => setTimeout(r, 800)).then(get)).catch(e => { console.warn('BinderHub: translation not loaded', url, e); return null }), ready])
+    .then(([dict]) => {
+      clearTimeout(fail);
+      if (dict) { load(dict); start(); unnote(); return }
+      api.failed = true; root.classList.remove('i18n-wait'); say(MSG[2], true);
+    });
 })();

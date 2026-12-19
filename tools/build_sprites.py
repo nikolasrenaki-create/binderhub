@@ -141,3 +141,5 @@ if __name__ == "__main__":
     for g in a.games:
         print(g)
         build(g, a.budget or BUDGET[g])
+    import catalogue_lib       # data/index.json lists which games have sprites (QA audit BH-10)
+    catalogue_lib.refresh_manifest()

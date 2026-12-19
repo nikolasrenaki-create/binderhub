@@ -21,12 +21,23 @@ begin
     select count(*) into n from public.listings where card_name = 'PSY-Frame Driver' and quantity = 2 and price = 3.50;
     if n <> 1 then raise exception 'seeded listing lost (%)', n; end if;
     select count(*) into n from public.wishlist where card_name = 'Red-Eyes Darkness Dragon';
-    if n <> 1 then raise exception 'seeded wishlist entry lost (%)', n; end if;
+    if n <> 2 then raise exception 'seeded wishlist entries lost (%)', n; end if;
     -- corrected catalogue keys (BH-01/02): listings and wishlists follow; an ambiguous old key stays, for review
     select count(*) into n from public.listings where card_key = 'RA05|RA05-EN002|Platinum Secret Rare||0';
     if n <> 1 then raise exception 'listing not moved to the corrected rarity key (%)', n; end if;
-    select count(*) into n from public.wishlist where card_key = 'WCPP|WCPP-EN009|Rare||0' and max_price = 5.00;
-    if n <> 1 then raise exception 'wishlist not moved to the corrected rarity key (%)', n; end if;
+    -- "Reprint" is not a rarity: that wish moves to the printing with its rarity unconfirmed, not onto the Rare one
+    select count(*) into n from public.wishlist where card_key = 'WCPP|WCPP-EN009|||0' and max_price = 5.00;
+    if n <> 1 then raise exception 'wishlist not moved to the unconfirmed-rarity key (%)', n; end if;
+    select count(*) into n from public.wishlist where card_key = 'WCPP|WCPP-EN009|Rare||0' and max_price is null;
+    if n <> 1 then raise exception 'wish for the Rare printing changed (%)', n; end if;
+    -- two wishes that become one printing merge, keeping the lower price limit
+    insert into public.card_key_aliases (game, old_key, new_key) values ('yugioh', 'TEST|TEST-EN002|Old||0', 'TEST|TEST-EN002|Rare||0') on conflict do nothing;
+    insert into public.wishlist (user_id, game, card_key, card_name, max_price)
+      select '00000000-0000-0000-0000-00000000000b', 'yugioh', k, 'Merge test', p from (values ('TEST|TEST-EN002|Old||0', 4.00), ('TEST|TEST-EN002|Rare||0', 6.00)) v(k, p)
+      where not exists (select 1 from public.wishlist where card_name = 'Merge test');
+    perform public.apply_card_key_aliases();
+    select count(*) into n from public.wishlist where card_name = 'Merge test' and card_key = 'TEST|TEST-EN002|Rare||0' and max_price = 4.00;
+    if n <> 1 or (select count(*) from public.wishlist where card_name = 'Merge test') <> 1 then raise exception 'wishlist merge failed (%)', n; end if;
     select count(*) into n from public.listings where card_key = 'CH01|CH01-EN014|||0';
     if n <> 1 then raise exception 'quarantined printing: listing not moved to its unconfirmed key (%)', n; end if;
     -- an old key that could be several printings is not moved, and shows in card_key_review

@@ -266,6 +266,11 @@ class Importer(unittest.TestCase):
 
 
 class Generated(unittest.TestCase):
+    def test_asset_manifest_matches_files(self):
+        # BH-10: the site asks only for the optional files data/index.json lists, so the list must match the disk
+        for g in load("data/index.json"):
+            self.assertEqual(g.get("assets"), L.manifest(g["key"]), g["key"])
+
     def test_files_follow_the_rules(self):
         import subprocess
         for cmd in (["tools/repair_catalogue.py", "--check"], ["tools/build_setup.py", "--check"]):

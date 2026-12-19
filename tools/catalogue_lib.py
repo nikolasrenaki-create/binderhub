@@ -27,3 +27,25 @@ def read(game, root=ROOT):
             rec["key"] = f"{k}|{n_}"
             rows.append(rec); r += 1
     return d, rows
+
+
+# optional per-game files the site asks for only when they exist (QA audit BH-10): name in data/index.json "assets" -> path
+ASSETS = {"sets": "data/{g}/sets.json", "sprites": "data/img/{g}.json"}
+
+
+def manifest(game, root=ROOT):
+    return [a for a, p in ASSETS.items() if os.path.exists(os.path.join(root, p.format(g=game)))]
+
+
+def refresh_manifest(root=ROOT):
+    """Writes each game's "assets" list into data/index.json from the files on disk. Called by every tool that writes
+    data/ (build_catalogue, repair_catalogue, build_setinfo, build_sprites)."""
+    path = os.path.join(root, "data", "index.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        index = json.load(f)
+    for g in index:
+        g["assets"] = manifest(g["key"], root)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, indent=1)

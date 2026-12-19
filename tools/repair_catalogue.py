@@ -11,7 +11,7 @@ import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_catalogue as bc, catalogue_rules
-from catalogue_lib import read, GAMES
+from catalogue_lib import read, refresh_manifest, GAMES
 
 STRUCT = {"game", "built", "sets", "names", "types", "rars", "vars", "nameType", "blocks", "stride", "c", "alts", "tags", "nameTags", "staples", "formerNames"}
 
@@ -49,6 +49,7 @@ def repair(game):
             g["cards"], g["sets"] = info["cards"], info["sets"]
     with open(path, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
+    refresh_manifest()
 
 
 def main():

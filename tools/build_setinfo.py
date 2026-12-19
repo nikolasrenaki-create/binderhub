@@ -154,3 +154,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import catalogue_lib       # data/index.json lists which games have a sets.json (QA audit BH-10)
+    catalogue_lib.refresh_manifest()

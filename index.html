@@ -18,6 +18,7 @@
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
 html.i18n-wait body{visibility:hidden}
+html.i18n-wait::after{content:attr(data-i18n-msg);position:fixed;inset:0;display:grid;place-items:center;font:15px var(--f,system-ui);color:#888}
 :root{--f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light dark;--bg:light-dark(#fff,#121314);--soft:light-dark(#f4f4f5,#1c1d1f);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6e6e73,#9a9aa0);--ln:light-dark(#e7e7ea,#2b2c2f);--red:#e8251a;--ok:light-dark(#1d7a40,#5cc883);--gc:#8b3fd1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -224,6 +225,7 @@ td .key{white-space:nowrap}
 .key{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:6px 8px;border-radius:6px;display:inline-block;overflow-wrap:anywhere}
 .toast{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;bottom:20px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:50;max-width:calc(100% - 32px)}
 .toast button{background:var(--bg);color:var(--ink);min-height:34px}
+.toast.unsaved{bottom:auto;top:16px;background:#b3261e;color:#fff;flex-wrap:wrap}
 .hide{display:none!important}
 .feebar{height:10px;display:flex;border-radius:99px;overflow:hidden;margin:14px 0}
 .feebar div{font-size:0}
@@ -521,7 +523,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
   details>summary{padding-block:8px}
   label a[data-cg]{display:inline-block;padding:6px 2px}
 }
-@media(max-width:600px){#filters{display:grid;grid-template-columns:1fr 1fr}#filters.hide{display:none}#filters select{width:100%;min-width:0}#filters #cSort{grid-column:1/-1}}
+@media(max-width:600px){#filters{display:grid;grid-template-columns:1fr 1fr}#filters.hide{display:none}#filters select,#filters input{width:100%;min-width:0}#filters #cSort{grid-column:1/-1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -544,7 +546,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <div class="chips" id="chips" role="group" aria-label="Quick filters"></div>
 <div class="bar hide" id="filters">
 <select id="cRar" aria-label="Rarity"></select>
-<select id="cVar" aria-label="Version"></select>
+<input type="search" id="cVarQ" class="hide" placeholder="Find a version" aria-label="Find a version" aria-controls="cVar" autocomplete="off"><select id="cVar" aria-label="Version"></select>
 <select id="cSort" aria-label="Sort">
 <option value="set">Set order</option><option value="name">Name A–Z</option><option value="hi">Price high to low</option><option value="lo">Price low to high</option><option value="new">Newest first</option>
 </select>
@@ -949,6 +951,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <p class="st" id="aSwitch" style="margin:14px 0 0;text-align:center"></p>
 <p class="note" id="aMode" style="margin:10px 0 0"></p>
 </div></div>
+<div class="toast unsaved hide" id="unsaved" role="alert"><span>Your latest stock changes are not saved in this browser (storage is full or blocked). Export them so nothing is lost.</span><button id="unsavedX">Export</button><button id="unsavedR">Try again</button></div>
 <div class="toast hide" id="toast"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
 <script src="config.js"></script>
@@ -976,8 +979,16 @@ const IMGB={magic:id=>IMG.magic(id).replace('/normal/','/large/'),pokemon:id=>id
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.stock)S={stock:[],orders:[],keys:[],fx:0.9};
 S.stock.forEach(x=>{if(x.k&&x.k.split('|').length===4)x.k=`${x.set}|${x.no}|${x.rar}|${x.v}|0`});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* stock, orders and keys live in this browser: when a write fails (storage full, blocked or private mode) the change is
+   kept in memory, a notice says it is not saved and offers a file export (QA audit BH-12) */
+let UNSAVED=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(UNSAVED){UNSAVED=false;paintUnsaved()}return true}
+  catch(e){console.warn('BinderHub: could not save to browser storage',e);UNSAVED=true;paintUnsaved();return false}};
+function paintUnsaved(){const b=document.getElementById('unsaved');if(b)b.classList.toggle('hide',!UNSAVED)}
+function exportStock(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+  a.download=`binderhub-stock-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 let G='yugioh';try{G=localStorage.getItem('bh-g')||G}catch(e){}if(!GN[G])G='yugioh';
+document.getElementById('unsavedX').onclick=exportStock;document.getElementById('unsavedR').onclick=()=>{if(save())toast('Saved',false)};
 
 /* undo + toast */
 const undoStack=[];
@@ -988,7 +999,10 @@ $('#tUndo').onclick=undo;
 
 /* ---------- catalogue loading ---------- */
 const CAT={},HIST={},loading={};let INDEX=[];
-fetch('data/index.json').then(r=>r.json()).then(j=>{INDEX=j;renderGames()}).catch(()=>{});
+const IDXP=fetch('data/index.json').then(r=>r.json()).then(j=>{INDEX=j;renderGames();return j}).catch(()=>null);
+/* optional per-game files (set covers, picture sprites) are requested only when data/index.json lists them, so games
+   without them make no failing requests (QA audit BH-10); an index without the list (older build) asks as before */
+const hasAsset=(g,a)=>IDXP.then(j=>{const e=j&&j.find(x=>x.key===g);return !e||!Array.isArray(e.assets)||e.assets.includes(a)});
 async function getJSON(url,onP){
   const r=await fetch(url);if(!r.ok)throw new Error(r.status);
   const total=+r.headers.get('content-length')||0,rd=r.body?.getReader();
@@ -999,8 +1013,8 @@ async function getJSON(url,onP){
   return JSON.parse(new TextDecoder().decode(buf));
 }
 const SPR={},FIRST={},LP={};
-const getInfo=g=>fetch(`data/${g}/sets.json`).then(r=>r.ok?r.json():null).catch(()=>null);
-const getSpr=g=>SPR[g]||(SPR[g]=fetch(`data/img/${g}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(sp=>{if(sp)Object.values(sp.sets).forEach(x=>x.m=new Set(x.miss));return sp}));
+const getInfo=g=>hasAsset(g,'sets').then(y=>y?fetch(`data/${g}/sets.json`).then(r=>r.ok?r.json():null):null).catch(()=>null);
+const getSpr=g=>SPR[g]||(SPR[g]=hasAsset(g,'sprites').then(y=>y?fetch(`data/img/${g}.json`).then(r=>r.ok?r.json():null):null).catch(()=>null).then(sp=>{if(sp)Object.values(sp.sets).forEach(x=>x.m=new Set(x.miss));return sp}));
 const getFirst=g=>FIRST[g]||(FIRST[g]=fetch(`data/${g}/first.json`).then(r=>r.ok?r.json():null).catch(()=>null));
 function attachSpr(d,sp){
   if(!sp||sp.built!==d.built)return;d.spr=sp;const cnt=new Int32Array(d.sets.length).fill(-1);d.rk=new Int32Array(d.cards.length);
@@ -1022,7 +1036,9 @@ function loadGame(g){
     d.aliases=al;if(BH.setAliases)BH.setAliases(g,al);
     /* corrected names (cat.json formerNames: old name -> today's name) stay searchable and importable */
     d.formerBy={};for(const [o,n] of Object.entries(raw.formerNames||{}))d.formerBy[n]=(d.formerBy[n]?d.formerBy[n]+' ':'')+o;
-    d.stapleSet=new Set(raw.staples||[]);d.rar=raw.rars.filter(Boolean);d.vars=[...new Set(raw.vars.flatMap(v=>v?v.split(' · '):[]))].slice(0,20);
+    d.stapleSet=new Set(raw.staples||[]);d.rar=raw.rars.filter(Boolean);/* every version term with its number of printings, most common first (QA audit UI-20: not only the first 20) */
+    {const vc=new Map();for(const c of d.cards)if(c[4])for(const v of c[4].split(' · '))vc.set(v,(vc.get(v)||0)+1);
+     d.varN=vc;d.vars=[...vc.keys()].sort((a,b)=>vc.get(b)-vc.get(a)||a.localeCompare(b))}
     attachSpr(d,sp);
     d.prep=performance.now()-t;
     idxIdle(d);
@@ -1092,7 +1108,7 @@ function openGame(){
   }
   loadGame(g).then(d=>{if(g!==G)return;$('#loading').classList.add('hide');PB='';FO=false;AO=false;
     $('#cRar').innerHTML='<option value="">Any rarity</option>'+d.rar.map(r=>`<option>${esc(r)}</option>`).join('');
-    $('#cVar').innerHTML='<option value="">All versions</option><option value="*">Alt arts and special versions</option><option value="-">Regular versions only</option>'+d.vars.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    $('#cVarQ').value='';$('#cVarQ').classList.toggle('hide',d.vars.length<=20);fillVars(d,'');
     const keep=shown;runQuery();if(keep>shown){shown=keep;renderGrid()}renderStock();renderRule();
   }).catch(err=>{$('#loading').classList.remove('hide');$('#loadT').textContent='Could not load the catalogue ('+err.message+'). Check your connection and pick the game again.'});
 }
@@ -1139,6 +1155,13 @@ $('#dlist').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if
 $('#deckClose').onclick=()=>$('#deckDlg').classList.add('hide');
 $('#deckDlg').addEventListener('click',e=>{if(e.target.id==='deckDlg')$('#deckDlg').classList.add('hide')});
 $('#stapleBtn').onclick=()=>{STAPLE=!STAPLE;shown=PAGE;runQuery();scrollTo({top:0})};
+/* version filter: all versions with counts; with many versions a search box narrows the list (the chosen one stays) */
+function fillVars(d,q){const sel=$('#cVar'),cur=sel.value,f=normN(q||'');
+  const vs=f?d.vars.filter(v=>normN(v).includes(f)||v===cur):d.vars;
+  sel.innerHTML='<option value="">All versions</option><option value="*">Alt arts and special versions</option><option value="-">Regular versions only</option>'+
+    vs.map(v=>`<option value="${esc(v)}">${esc(v)} (${d.varN.get(v).toLocaleString(LOC)})</option>`).join('')+(f&&!vs.length?'<option disabled>No version matches</option>':'');
+  sel.value=cur;if(sel.value!==cur)sel.value=''}
+$('#cVarQ').addEventListener('input',e=>{const d=CAT[G];if(d)fillVars(d,e.target.value)});
 $('#clrBtn').onclick=()=>{DECK=null;STAPLE=false;PB='';FO=false;AO=false;$('#cRar').value='';shown=PAGE;runQuery()};
 let RCH=[],PB='',FO=false,AO=false,FOWAIT=false,FOERR=null,foRun=0,QX=null;
 function foRetry(){OIX.clearError(G);runQuery()}
@@ -1174,10 +1197,13 @@ function runQuery(){
     const best=new Map(),sc=i=>{const c=d.cards[i],dt=d.sets[c[1]][2]||'';return art(i)+(c[4]?'0':'1')+(dt&&dt>today?'0':'1')+dt};
     for(let i=0;i<d.cards.length;i++){const c=d.cards[i];if(!okF(c))continue;const b=best.get(c[8]);if(b==null||sc(i)>sc(b))best.set(c[8],i)}
     idx=[...best.values()];}
-  else for(let i=0;i<d.cards.length;i++){const c=d.cards[i];if(c[1]===d.cur&&okF(c))idx.push(i)}
+  /* one named version (UI-20): every printing with it in the game, as its count in the list says, newest first */
+  const vAll=!q&&!narrow&&vr&&vr!=='*'&&vr!=='-';
+  if(!q&&!narrow)for(let i=0;i<d.cards.length;i++){const c=d.cards[i];if((vAll||c[1]===d.cur)&&okF(c))idx.push(i)}
   const C=d.cards,date=i=>d.sets[C[i][1]][2]||'';
   const nnum=s=>{const m=/(\d+)/.exec(s);return m?+m[1]:0};
-  if(so==='name'||(narrow&&!q&&so==='set'))idx.sort((a,b)=>C[a][0].localeCompare(C[b][0])||date(b).localeCompare(date(a)));
+  if(vAll&&so==='set')idx.sort((a,b)=>date(b).localeCompare(date(a))||d.rank.get(C[a][1])-d.rank.get(C[b][1])||a-b);
+  else if(so==='name'||(narrow&&!q&&so==='set'))idx.sort((a,b)=>C[a][0].localeCompare(C[b][0])||date(b).localeCompare(date(a)));
   else if(so==='hi')idx.sort((a,b)=>(C[b][6]??-1)-(C[a][6]??-1));
   else if(so==='lo')idx.sort((a,b)=>(C[a][6]??1e9)-(C[b][6]??1e9));
   else if(so==='new'||q){const nm=q;const rank=i=>{const n=C[i][0].toLowerCase();return n===nm?0:n.startsWith(nm)?1:2};idx.sort((a,b)=>(so==='new'?0:rank(a)-rank(b))||date(b).localeCompare(date(a))||nnum(C[a][2])-nnum(C[b][2]))}
@@ -1199,10 +1225,10 @@ function runQuery(){
   results=idx;
   const s=d.sets[d.cur];
   const nl=[DECK!=null?d.tags[DECK]:'',STAPLE?d.stapleLabel:''].filter(Boolean).join(' · ');
-  $('#cT').textContent=q?`Results for “${cq.value.trim()}”${nl?' in '+nl:''}`:narrow?nl:s[1];
-  $('#cN').textContent=q?`${idx.length.toLocaleString(LOC)} results in all sets`:narrow?`${idx.length.toLocaleString(LOC)} ${idx.length===1?'card':'cards'} · one printing of each, open a card for all`:`${s[0]} · ${idx.length} cards${s[2]?' · '+new Date(s[2]+'T12:00').toLocaleDateString(LOC,{month:'short',year:'numeric'}):''}`;
+  $('#cT').textContent=q?`Results for “${cq.value.trim()}”${nl?' in '+nl:''}`:narrow?nl:vAll?vr:s[1];
+  $('#cN').textContent=q?`${idx.length.toLocaleString(LOC)} results in all sets`:narrow?`${idx.length.toLocaleString(LOC)} ${idx.length===1?'card':'cards'} · one printing of each, open a card for all`:vAll?`${idx.length.toLocaleString(LOC)} printings in all sets`:`${s[0]} · ${idx.length} cards${s[2]?' · '+new Date(s[2]+'T12:00').toLocaleDateString(LOC,{month:'short',year:'numeric'}):''}`;
   if(FOWAIT)$('#cN').textContent='Checking which cards are for sale…';
-  $('#setBtn').textContent=q||narrow?'Browse sets':'Change set';setDeckUI(d);$('#saveQ').classList.toggle('hide',!q||q.length<2);
+  $('#setBtn').textContent=q||narrow||vAll?'Browse sets':'Change set';setDeckUI(d);$('#saveQ').classList.toggle('hide',!q||q.length<2);
   renderGrid();
 }
 function artHTML(d,i,big){
@@ -2954,7 +2980,7 @@ function wirePickup(){const f=$('#pkF');if(!f||!$('#pkOn'))return;
 (()=>{const I=window.BHI18N;if(!I)return;$$('.langsel').forEach(sel=>{sel.setAttribute('translate','no');sel.innerHTML=Object.entries(I.langs).map(([k,v])=>`<option value="${k}"${k===I.lang?' selected':''}>${v[0]}</option>`).join('');sel.onchange=()=>I.set(sel.value)})})();
 /* ---------- introduction, sell page, info pages ---------- */
 const heroOn=()=>!ME&&localStorage.getItem('bh-hero-off')!=='1';
-$('#heroX').onclick=()=>{localStorage.setItem('bh-hero-off','1');$('#hero').classList.add('hide')};
+$('#heroX').onclick=()=>{try{localStorage.setItem('bh-hero-off','1')}catch(e){}$('#hero').classList.add('hide')};
 $('#heroGo').onclick=e=>{e.preventDefault();if(location.hash!=='#cards/popular')location.hash='cards/popular';$('#cats').scrollIntoView({behavior:'smooth',block:'start'})};
 const SITE=window.BH_CONFIG&&BH_CONFIG.site||{};
 const feeTxt=()=>BH.payments?`Listing is free; Binderhub keeps ${+(window.BH_CONFIG||{}).feePercent||0}% of each sale.`:'Listing and selling are free.';

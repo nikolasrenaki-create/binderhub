@@ -46,3 +46,4 @@ jobs:
           npx playwright install --with-deps chromium
           node tests/e2e/offer_filter.e2e.mjs
           node tests/e2e/old_schema.e2e.mjs
+          node tests/e2e/frontend.e2e.mjs

@@ -20,7 +20,7 @@ Usage: python3 tools/build_catalogue.py [--cache DIR] [--offline] [game ...]
 import argparse, datetime, gzip, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import catalogue_rules
+import catalogue_lib, catalogue_rules
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data")
@@ -516,6 +516,7 @@ def main():
         index[key] = write(key, title, *fn(a.cache, a.offline))
     with open(idx_path, "w", encoding="utf-8") as f:
         json.dump([index[k] for k in GAMES if k in index], f, ensure_ascii=False, indent=1)
+    catalogue_lib.refresh_manifest(ROOT)
 
 
 if __name__ == "__main__":
