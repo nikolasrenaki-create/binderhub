@@ -119,6 +119,10 @@ Editor instead. (It used to pass with only a warning, which hid that the live da
 site: QA audit BH-08/BH-09.) `binderhub_setup.sql` is generated: edit `supabase/schema.sql`, then run
 `python3 tools/build_setup.py`, which also adds `supabase/card_key_aliases.sql` (see “Catalogue checks”).
 
+To check the live database before an update: Actions → Update database → Run workflow with **Dry run** ticked (the
+default for a manual run), or `tools/setup_dry_run.sh "<connection string>"`. It runs the update in a transaction, shows
+how many listings, offers and wishlist rows would move, then rolls everything back.
+
 When the database is behind the site, the site asks for each newer column or table once per tab, then uses the older
 query or says the feature “starts with the next site update”. Only PostgREST's “not found” error codes count as
 behind; permission errors and other failures are shown as they are.

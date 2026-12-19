@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: [binderhub_setup.sql]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: run the update in a transaction, show what would change, then roll it back (nothing is written)"
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -24,6 +29,7 @@ jobs:
         run: python3 tools/build_setup.py --check
       - name: Run binderhub_setup.sql
         env:
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           DB: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           if [ -z "$DB" ]; then
@@ -35,5 +41,10 @@ jobs:
             exit 1
           fi
           command -v psql >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q postgresql-client; }
+          if [ "$DRY" = "true" ]; then
+            tools/setup_dry_run.sh "$DB" | tee dry_run.txt
+            { echo "### Dry run (nothing was changed)"; echo '```'; cat dry_run.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           psql "$DB" -q -v ON_ERROR_STOP=1 --single-transaction -f binderhub_setup.sql
           echo "Database updated from binderhub_setup.sql ($(git log -1 --format=%h -- binderhub_setup.sql))"

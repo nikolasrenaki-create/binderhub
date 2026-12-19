@@ -42,6 +42,11 @@ if git show "$rev:binderhub_setup.sql" > "$tmp" 2>/dev/null; then
   run -d $db --single-transaction -f "$tmp"
   run -d $db --single-transaction -f tests/sql/seed_legacy.sql
   before=$(snap)
+  # dry run (tools/setup_dry_run.sh, also in database.yml): reports the moves, changes nothing
+  dry=$(PGDATABASE=$db PGOPTIONS= tools/setup_dry_run.sh 2>&1) || { echo "FAIL dry run: $dry"; bad=1; }
+  if [ "$(snap)" = "$before" ] && grep -q "Nothing was changed" <<<"$dry" && grep -q "wishlist_delete" <<<"$dry" \
+     && [ -z "$(psql -qAt -d $db -c "select to_regclass('public.card_key_moves')")" ]; then echo "PASS dry run reports the moves and changes nothing"
+  else echo "FAIL dry run changed the database or reported nothing"; bad=1; fi
   run -d $db --single-transaction -f binderhub_setup.sql
   moved=$(snap)
   run -d $db -f supabase/rollback/2026-12-qa-audit.sql
