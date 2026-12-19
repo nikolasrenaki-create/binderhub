@@ -37,10 +37,14 @@ class PublishedYugioh(unittest.TestCase):
         self.assertEqual(len(low), len(set(low)), "two spellings of one rarity would show twice in the filter")
 
     def test_audited_examples(self):
-        # the "Reprint" row is kept, rarity unconfirmed: it is not assumed to be the Rare printing (BH-01: verify first)
+        # "Reprint": Konami lists WCPP-EN009 only as Rare, so the row is a confirmed duplicate of the Rare printing
         for no, name in (("WCPP-EN009", "Red-Eyes Darkness Dragon"), ("WCPP-EN010", "Vampire Genesis"), ("WCPP-EN011", "Infernal Flame Emperor")):
-            self.assertEqual(sorted(r["rarity"] for r in find(self.rows, no, name=name)), ["", "Rare"], no)
-        self.assertEqual(load("data/yugioh/aliases.json")["WCPP|WCPP-EN009|Reprint||0"], "WCPP|WCPP-EN009|||0")
+            self.assertEqual(sorted(r["rarity"] for r in find(self.rows, no, name=name)), ["Rare"], no)
+        self.assertEqual(load("data/yugioh/aliases.json")["WCPP|WCPP-EN009|Reprint||0"], "WCPP|WCPP-EN009|Rare||0")
+        # "New" in MAMO: Konami lists two Ultra Rare printings (artwork 1 and 2); the existing one keeps its key
+        mamo = load("data/yugioh/aliases.json")["MAMO|MAMO-EN001|New||0"]
+        self.assertEqual(mamo, "MAMO|MAMO-EN001|Ultra Rare||1")
+        self.assertIn("MAMO|MAMO-EN001|Ultra Rare||0", {r["key"] for r in self.rows})
         psy = find(self.rows, "RA05-EN002", name="PSY-Frame Driver")
         self.assertIn("Platinum Secret Rare", [r["rarity"] for r in psy])
         self.assertEqual(len(psy), 7, "the other six legitimate rarities of the printing stay")
@@ -57,6 +61,15 @@ class PublishedYugioh(unittest.TestCase):
         unconfirmed = [r for r in self.rows if not r["rarity"]]
         self.assertEqual(len(unconfirmed), len(q["quarantine"]))
         self.assertIn("RA05|RA05-EN136|force-SMW||0", keys)
+        self.assertEqual(len(keys), 24, "Konami settled the rest")
+        self.assertTrue(all("official" in x and x["official"]["source"].startswith("https://www.db.yugioh-card.com/") for x in q["quarantine"]),
+                        "each row still pending says what Konami lists")
+
+    def test_konami_confirmations_have_sources(self):
+        rows = R.load_overrides()["yugioh"]["rows"]
+        k = [o for o in rows if "to_rarity" in o or "duplicate_of" in o]
+        self.assertEqual(len(k), 218)
+        self.assertTrue(all(o["source"][0].startswith("https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=") for o in k))
 
     def test_aliases_are_safe(self):
         al = load("data/yugioh/aliases.json")
@@ -154,6 +167,20 @@ class Rules(unittest.TestCase):
         self.assertEqual([c[3] for c in out], ["Rare", ""], "not dropped, not given the sibling's rarity")
         self.assertEqual(rep["aliases"], {"WCPP|WCPP-EN010|Reprint||0": "WCPP|WCPP-EN010|||0"})
         self.assertEqual(rep["quarantine"][0]["siblings"], ["Rare"])
+
+    def test_confirmed_second_printing_takes_the_next_key(self):
+        ov = {"yugioh": {"rows": [{"set": "XYZ", "number": "XYZ-EN001", "name": "Card", "rarity": "New", "to_rarity": "Ultra Rare"}]}}
+        out, rep = self.run_rules([["Card", 1, "XYZ-EN001", "New", "", 1, None, "Spell"],
+                                   ["Card", 1, "XYZ-EN001", "Ultra Rare", "", 1, 2.0, "Spell"]], ov)
+        self.assertEqual([c[6] for c in out], [2.0, None], "the existing printing comes first and keeps ...|0")
+        self.assertEqual(rep["aliases"], {"XYZ|XYZ-EN001|New||0": "XYZ|XYZ-EN001|Ultra Rare||1"})
+
+    def test_confirmed_duplicate_is_dropped_onto_that_printing(self):
+        ov = {"yugioh": {"rows": [{"set": "WCPP", "number": "WCPP-EN009", "name": "R", "rarity": "Reprint", "duplicate_of": "Rare"}]}}
+        out, rep = self.run_rules([["R", 0, "WCPP-EN009", "Common", "", 1, None, "N"], ["R", 0, "WCPP-EN009", "Rare", "", 1, 1.0, "N"],
+                                   ["R", 0, "WCPP-EN009", "Reprint", "", 1, None, "N"]], ov)
+        self.assertEqual([c[3] for c in out], ["Common", "Rare"])
+        self.assertEqual(rep["aliases"], {"WCPP|WCPP-EN009|Reprint||0": "WCPP|WCPP-EN009|Rare||0"})
 
     def test_spelling_duplicate_is_dropped(self):
         out, rep = self.run_rules([["Bitron", 1, "XYZ-EN001", "Starfoil Rare", "", 1, 1.4, "Normal Monster"],

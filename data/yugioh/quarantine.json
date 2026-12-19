@@ -1,126 +1,6 @@
 {
  "quarantine": [
   {
-   "key": "WCPP|WCPP-EN009|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN009",
-   "name": "Red-Eyes Darkness Dragon",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN010|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN010",
-   "name": "Vampire Genesis",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN011|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN011",
-   "name": "Infernal Flame Emperor",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN012|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN012",
-   "name": "Ocean Dragon Lord - Neo-Daedalus",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN013|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN013",
-   "name": "Gilford the Legend",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN014|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN014",
-   "name": "Dark Eradicator Warlock",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN015|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN015",
-   "name": "Exxod, Master of The Guard",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN016|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN016",
-   "name": "Simorgh, Bird of Divinity",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN017|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN017",
-   "name": "Super Conductor Tyranno",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
-   "key": "WCPP|WCPP-EN018|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN018",
-   "name": "Ancient Gear Gadjiltron Dragon",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": [
-    "Rare"
-   ]
-  },
-  {
    "key": "WP11|WP11-EN007|European debut||0",
    "set": "WP11",
    "set_name": "World Championship 2011 Card Pack",
@@ -128,7 +8,12 @@
    "name": "Meteor Dragon",
    "source_rarity": "European debut",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4718&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "WP11|WP11-EN008|European & Oceanian debut||0",
@@ -138,7 +23,12 @@
    "name": "Giant Red Seasnake",
    "source_rarity": "European & Oceanian debut",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4453&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "WP11|WP11-EN009|European & Oceanian debut||0",
@@ -148,7 +38,12 @@
    "name": "Garoozis",
    "source_rarity": "European & Oceanian debut",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4074&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "WP11|WP11-EN010|European & Oceanian debut||0",
@@ -158,7 +53,12 @@
    "name": "Parrot Dragon",
    "source_rarity": "European & Oceanian debut",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4389&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "WP11|WP11-EN011|Oceanian debut||0",
@@ -168,7 +68,12 @@
    "name": "Zoa",
    "source_rarity": "Oceanian debut",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4397&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "WP11|WP11-EN014|European & Oceanian debut||0",
@@ -178,7 +83,12 @@
    "name": "Metalzoa",
    "source_rarity": "European & Oceanian debut",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4398&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "WP11|WP11-EN018|European & Oceanian debut||0",
@@ -188,7 +98,12 @@
    "name": "Call of the Grave",
    "source_rarity": "European & Oceanian debut",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4854&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "WP11|WP11-EN019|European & Oceanian debut||0",
@@ -198,257 +113,12 @@
    "name": "Goblin Fan",
    "source_rarity": "European & Oceanian debut",
    "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "KC01|KC01-EN001|New||0",
-   "set": "KC01",
-   "set_name": "25th Anniversary Ultimate Kaiba Set",
-   "number": "KC01-EN001",
-   "name": "Attack Guidance Armor",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "KC01|KC01-EN002|New||0",
-   "set": "KC01",
-   "set_name": "25th Anniversary Ultimate Kaiba Set",
-   "number": "KC01-EN002",
-   "name": "Life Shaver",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "KC01|KC01-EN003|New||0",
-   "set": "KC01",
-   "set_name": "25th Anniversary Ultimate Kaiba Set",
-   "number": "KC01-EN003",
-   "name": "Magical Trick Mirror",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "KC01|KC01-EN018|New||0",
-   "set": "KC01",
-   "set_name": "25th Anniversary Ultimate Kaiba Set",
-   "number": "KC01-EN018",
-   "name": "Grappler",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "SDWD|SDWD-EN013|3||0",
-   "set": "SDWD",
-   "set_name": "Structure Deck: Blue-Eyes White Destiny",
-   "number": "SDWD-EN013",
-   "name": "Sage with Eyes of Blue",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "SDWD|SDWD-EN015|2||0",
-   "set": "SDWD",
-   "set_name": "Structure Deck: Blue-Eyes White Destiny",
-   "number": "SDWD-EN015",
-   "name": "Dictator of D.",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "SDWD|SDWD-EN018|2||0",
-   "set": "SDWD",
-   "set_name": "Structure Deck: Blue-Eyes White Destiny",
-   "number": "SDWD-EN018",
-   "name": "Effect Veiler",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "SDWD|SDWD-EN021|2||0",
-   "set": "SDWD",
-   "set_name": "Structure Deck: Blue-Eyes White Destiny",
-   "number": "SDWD-EN021",
-   "name": "Ultimate Fusion",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "SDWD|SDWD-EN022|2||0",
-   "set": "SDWD",
-   "set_name": "Structure Deck: Blue-Eyes White Destiny",
-   "number": "SDWD-EN022",
-   "name": "The Melody of Awakening Dragon",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "SDWD|SDWD-EN025|2||0",
-   "set": "SDWD",
-   "set_name": "Structure Deck: Blue-Eyes White Destiny",
-   "number": "SDWD-EN025",
-   "name": "Trade-In",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN007|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN007",
-   "name": "Defense of the Temple",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN008|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN008",
-   "name": "Dangers of the Divine",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN012|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN012",
-   "name": "Tachyon Cloudragon",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN015|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN015",
-   "name": "Tachyon Spiral of Destruction",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN017|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN017",
-   "name": "Lord of the Tachyon Galaxy",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN019|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN019",
-   "name": "Y-Yare Head",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN020|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN020",
-   "name": "Z-Zillion Tank",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN027|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN027",
-   "name": "Trickstar Band Drumatis",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN030|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN030",
-   "name": "Trickstar Diffusion",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN031|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN031",
-   "name": "Maiden of Blue Tears",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN034|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN034",
-   "name": "Spirit Illusion",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN035|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN035",
-   "name": "Spirit Shield",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN038|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN038",
-   "name": "Clear Rage Golem",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN039|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN039",
-   "name": "Clear Cube",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN043|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN043",
-   "name": "Break the Seal",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4693&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "MZTM|MZTM-EN046|New||0",
@@ -458,310 +128,12 @@
    "name": "Buzzsaw Shark",
    "source_rarity": "New",
    "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN048|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN048",
-   "name": "Antidote Nurse",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN050|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN050",
-   "name": "Performage Water Dancer",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN051|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN051",
-   "name": "Performage Wind Drainer",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN052|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN052",
-   "name": "Performage Cup Tricker",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN056|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN056",
-   "name": "Rank-Up-Magic Magical Force",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "MZTM|MZTM-EN060|New||0",
-   "set": "MZTM",
-   "set_name": "Maze of the Master",
-   "number": "MZTM-EN060",
-   "name": "Allure Dance",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "RA04|RA04-EN055|Cr||0",
-   "set": "RA04",
-   "set_name": "Quarter Century Stampede",
-   "number": "RA04-EN055",
-   "name": "Dragon Master Magia",
-   "source_rarity": "Cr",
-   "why": "unknown rarity",
-   "siblings": [
-    "Platinum Secret Rare",
-    "Ultimate Rare"
-   ]
-  },
-  {
-   "key": "JUSH|JUSH-EN041|New||0",
-   "set": "JUSH",
-   "set_name": "Justice Hunters",
-   "number": "JUSH-EN041",
-   "name": "K9-EW Special Release Experiment",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN012|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN012",
-   "name": "The Fabled Behilmoth",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN013|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN013",
-   "name": "Fabled Gammajin",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN015|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN015",
-   "name": "Fabled Realm's Revival",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN016|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN016",
-   "name": "Jurrac Megalo",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN017|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN017",
-   "name": "Jurrac Stego",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN027|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN027",
-   "name": "Nekroz Divinemirror",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN028|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN028",
-   "name": "Motor Kaiser",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN029|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN029",
-   "name": "Two-for-One Repair Job",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN030|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN030",
-   "name": "Scrap Garage",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN031|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN031",
-   "name": "Ice Doll",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN032|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN032",
-   "name": "Twin Pillars of Ice",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN033|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN033",
-   "name": "Ice Doll Mirror",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN034|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN034",
-   "name": "Bat, the Forest Ninja",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN035|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN035",
-   "name": "Wonko, Noble Knight of the Forest",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN036|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN036",
-   "name": "Fairy Tale Prologue: Journey's Dawn",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN037|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN037",
-   "name": "Number S37: Spider Shark",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN038|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN038",
-   "name": "Number S38: Titanic Galaxy",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN039|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN039",
-   "name": "Revelation of Hope",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN042|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN042",
-   "name": "D/D Scale Surveyor",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN043|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN043",
-   "name": "D/D Extra Surveyor",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN047|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN047",
-   "name": "Magia Magic - Thunder of Judgment",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLMM|BLMM-EN048|New||0",
-   "set": "BLMM",
-   "set_name": "Battles of Legend: Monster Mayhem",
-   "number": "BLMM-EN048",
-   "name": "Dragonmaid Cehrmba",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15005&request_locale=en",
+    "note": "Konami's database does not list this number"
+   }
   },
   {
    "key": "25LP|25LP-EN000|New artwork||0",
@@ -771,33 +143,15 @@
    "name": "Exodia the Forbidden One",
    "source_rarity": "New artwork",
    "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "CH01|CH01-EN014|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN014",
-   "name": "Dogmatika Ecclesia, the Virtuous",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "CH01|CH01-EN015|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN015",
-   "name": "Dogmatika Fleurdelis, the Knighted",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
+   "siblings": [],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4027&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, all already in the catalogue; which one this row duplicates cannot be told"
+   }
   },
   {
    "key": "CH01|CH01-EN019|New||0",
@@ -807,33 +161,16 @@
    "name": "The Fallen & The Virtuous",
    "source_rarity": "New",
    "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "CH01|CH01-EN029|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN029",
-   "name": "Fusion Deployment",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "CH01|CH01-EN030|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN030",
-   "name": "Triple Tactics Thrust",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
+   "siblings": [],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22089&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "CH01|CH01-EN041|New||0",
@@ -843,351 +180,16 @@
    "name": "The Dragon that Devours the Dogma",
    "source_rarity": "New",
    "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA01|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA01",
-   "name": "Lonefire Blossom",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA06|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA06",
-   "name": "Ghost Ogre & Snow Rabbit",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA07|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA07",
-   "name": "Red Rose Dragon",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA08|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA08",
-   "name": "White Rose Dragon",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA12|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA12",
-   "name": "Roxrose Dragon",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA13|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA13",
-   "name": "Ruddy Rose Witch",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA24|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA24",
-   "name": "Infinite Impermanence",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA30|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA30",
-   "name": "Crossrose Dragon",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENA32|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENA32",
-   "name": "Ruddy Rose Dragon",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC04|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC04",
-   "name": "Droll & Lock Bird",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC09|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC09",
-   "name": "Ash Blossom & Joyous Spring",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC10|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC10",
-   "name": "Blackwing - Simoon the Poison Wind",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC12|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC12",
-   "name": "Blackwing - Vata the Emblem of Wandering",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC13|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC13",
-   "name": "Blackwing - Shamal the Sandstorm",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC14|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC14",
-   "name": "Blackwing - Chinook the Snow Blast",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC15|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC15",
-   "name": "Blackwing - Sudri the Phantom Glimmer",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC19|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC19",
-   "name": "Black Whirlwind",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC22|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC22",
-   "name": "Black Feather Whirlwind",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC33|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC33",
-   "name": "Black-Winged Assault Dragon",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENC34|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENC34",
-   "name": "Blackwing - Boreastorm the Wicked Wind",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY02|New||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY02",
-   "name": "Anchorbolt Hedgehog",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY03|New||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY03",
-   "name": "Crossroad Sonic Chick",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY06|New||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY06",
-   "name": "One-Way Synchro",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY07|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY07",
-   "name": "Junk Synchron",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY09|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY09",
-   "name": "Stardust Synchron",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY14|3||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY14",
-   "name": "Junk Converter",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY16|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY16",
-   "name": "Effect Veiler",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY19|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY19",
-   "name": "On Your Mark, Get Set, DUEL!",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L5DD|L5DD-ENY20|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY20",
-   "name": "Tuning",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Common"
-   ]
-  },
-  {
-   "key": "CH02|CH02-EN001|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN001",
-   "name": "Eria the Water Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "CH02|CH02-EN002|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN002",
-   "name": "Hiita the Fire Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "CH02|CH02-EN003|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN003",
-   "name": "Wynn the Wind Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "CH02|CH02-EN004|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN004",
-   "name": "Aussa the Earth Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
+   "siblings": [],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22090&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "CH02|CH02-EN028|New||0",
@@ -1197,7 +199,16 @@
    "name": "Spellbook of the Grand Circle",
    "source_rarity": "New",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22354&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "CH02|CH02-EN041|New||0",
@@ -1207,7 +218,16 @@
    "name": "Charmers of the Grand Circle",
    "source_rarity": "New",
    "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22355&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "RA05|RA05-EN136|force-SMW||0",
@@ -1217,294 +237,15 @@
    "name": "Maliss <P> White Rabbit",
    "source_rarity": "force-SMW",
    "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM02|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM02",
-   "name": "Ash Blossom & Joyous Spring",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM05|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM05",
-   "name": "Mitsurugi no Mikoto, Saji",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENM06|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM06",
-   "name": "Mitsurugi no Mikoto, Aramasa",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENM08|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM08",
-   "name": "Ame no Murakumo no Mitsurugi",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENM11|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM11",
-   "name": "Pre-Preparation of Rites",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM12|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM12",
-   "name": "Pot of Extravagance",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM13|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM13",
-   "name": "Forbidden Droplet",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM14|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM14",
-   "name": "Mitsurugi Prayers",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENM15|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM15",
-   "name": "Mitsurugi Ritual",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENM19|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM19",
-   "name": "Infinite Impermanence",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM29|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM29",
-   "name": "I:P Masquerena",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM30|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM30",
-   "name": "Dharc the Dark Charmer, Gloomy",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM31|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM31",
-   "name": "Dyna Mondo",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENM32|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM32",
-   "name": "S:P Little Knight",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS01|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS01",
-   "name": "Sky Striker Ace - Raye",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENS02|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS02",
-   "name": "Nibiru, the Primal Being",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS03|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS03",
-   "name": "Sky Striker Ace - Roze",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS05|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS05",
-   "name": "Raigeki",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS07|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS07",
-   "name": "Upstart Goblin",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS10|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS10",
-   "name": "Sky Striker Mobilize - Engage!",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENS11|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS11",
-   "name": "Sky Striker Maneuver - Afterburners!",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS14|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS14",
-   "name": "Sky Striker Mecha - Widow Anchor",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS20|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS20",
-   "name": "Lightning Storm",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENS22|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS22",
-   "name": "Sky Striker Mobilize - Linkage!",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENS26|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS26",
-   "name": "Sky Striker Ace - Shizuku",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENS27|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS27",
-   "name": "Sky Striker Ace - Hayate",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
+   "siblings": [],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20582&request_locale=en",
+    "note": "Konami lists Ultra Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "L26D|L26D-ENS31|New||0",
@@ -1516,7 +257,16 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=19011&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "L26D|L26D-ENS33|New||0",
@@ -1528,86 +278,16 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENX04|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX04",
-   "name": "XX-Saber Faultroll",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENX07|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX07",
-   "name": "XX-Saber Garsem",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENX09|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX09",
-   "name": "XX-Saber Boggart Knight",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENX14|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX14",
-   "name": "X-Saber Pellina",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENX15|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX15",
-   "name": "X-Saber Bruno",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "L26D|L26D-ENX18|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX18",
-   "name": "Fire Formation - Tenki",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "L26D|L26D-ENX19|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX19",
-   "name": "Gottoms' Second Call",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Ultra Rare"
-   ]
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=19933&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "L26D|L26D-ENX25|New||0",
@@ -1619,7 +299,16 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22195&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "L26D|L26D-ENX42|New||0",
@@ -1631,7 +320,16 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22193&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "L26D|L26D-ENX43|New||0",
@@ -1643,334 +341,16 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
-  },
-  {
-   "key": "BLGG|BLGG-EN012|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN012",
-   "name": "Dragunity Falchion",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN015|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN015",
-   "name": "Dragunity Divine Wind",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN027|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN027",
-   "name": "Armament Reincarnation",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN030|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN030",
-   "name": "Poisonous Viper",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN036|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN036",
-   "name": "Gagaga Illusion",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN037|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN037",
-   "name": "Gagaga Escape",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN038|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN038",
-   "name": "Endless Bond",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN039|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN039",
-   "name": "Thorn Fangs of Violet Poison",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN040|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN040",
-   "name": "Penetration Fusion",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN042|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN042",
-   "name": "Genni, the Maid of Endymion",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN044|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN044",
-   "name": "Regulus' Arrow",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN045|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN045",
-   "name": "Fallin' Cheatah",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN046|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN046",
-   "name": "Black Jack the Shadow-Armored Knight",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN047|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN047",
-   "name": "Pair Bear Scare!!",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN048|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN048",
-   "name": "Early Palm Gets the Win",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "BLGG|BLGG-EN049|New||0",
-   "set": "BLGG",
-   "set_name": "Battles of Legend: Glorious Gallery",
-   "number": "BLGG-EN049",
-   "name": "Ebisu Shinsen Matsuri",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO01|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO01",
-   "name": "Droll & Lock Bird",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENL02|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL02",
-   "name": "Lunalight Black Sheep",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENS02|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS02",
-   "name": "Droll & Lock Bird",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO03|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO03",
-   "name": "Performapal Skullcrobat Joker",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENS03|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS03",
-   "name": "Speedroid Terrortop",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENO04|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO04",
-   "name": "Performapal Monkeyboard",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENL05|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL05",
-   "name": "Lunalight Kaleido Chick",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENS05|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS05",
-   "name": "Speedroid Taketomborg",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENS09|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS09",
-   "name": "Speedroid Marble Machine",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENS10|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS10",
-   "name": "Nibiru, the Primal Being",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENL11|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL11",
-   "name": "Lunalight Gold Leo",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO11|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO11",
-   "name": "Odd-Eyes Arc Pendulum Dragon",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENS11|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS11",
-   "name": "Speedroid CarTurbo",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENL12|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL12",
-   "name": "Lunalight Silver Hound",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO12|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO12",
-   "name": "Odd-Eyes Revolution Dragon",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22194&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "LAVD|LAVD-ENL13|New||0",
@@ -1982,17 +362,16 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENS14|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS14",
-   "name": "Speedroid Wing Synchron",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=23421&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "LAVD|LAVD-ENS15|New||0",
@@ -2004,136 +383,17 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENL16|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL16",
-   "name": "Fire Formation - Tenki",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENS16|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS16",
-   "name": "Speed Recovery",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENL17|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL17",
-   "name": "Luna Light Perfume",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO17|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO17",
-   "name": "Performapal Odd-Eyes Seer",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENO19|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO19",
-   "name": "Sky Iris",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENS19|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS19",
-   "name": "Speedroid Wheel",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENS20|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS20",
-   "name": "Speedroid Scratch",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO21|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO21",
-   "name": "Primite Lordly Lode",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENS21|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS21",
-   "name": "Infinite Impermanence",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO22|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO22",
-   "name": "Primite Roar",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENO23|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO23",
-   "name": "Primite Drillbeam",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENL26|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL26",
-   "name": "Lunalight Masquerade",
-   "source_rarity": "3",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
+   ],
+   "official": {
+    "konami": [
+     "Common",
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=23420&request_locale=en",
+    "note": "Konami lists Common, Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "LAVD|LAVD-ENO26|New||0",
@@ -2145,43 +405,16 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENL32|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL32",
-   "name": "Lunalight Leo Dancer",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": []
-  },
-  {
-   "key": "LAVD|LAVD-ENL34|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL34",
-   "name": "Lunalight Liger Dancer",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
-  },
-  {
-   "key": "LAVD|LAVD-ENL35|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL35",
-   "name": "Lunalight Perfume Dancer",
-   "source_rarity": "2",
-   "why": "not a rarity",
-   "siblings": [
-    "Secret Rare",
-    "Starlight Rare"
-   ]
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20473&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   },
   {
    "key": "LAVD|LAVD-ENO38|New||0",
@@ -2193,514 +426,139 @@
    "why": "not a rarity",
    "siblings": [
     "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN001|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN001",
-   "name": "Dark Magician, the Pharaoh's Servant",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN002|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN002",
-   "name": "Kuriboh - Multiply!",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN003|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN003",
-   "name": "Dark Magical Curtain",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN004|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN004",
-   "name": "Favorite HERO Shining Flare Wingman",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN005|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN005",
-   "name": "Favorite HERO Flame Wingman",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN006|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN006",
-   "name": "Winged Kuriboh Sabatiel LV10",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN007|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN007",
-   "name": "Stardust Dragon - Victim Sanctuary",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN008|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN008",
-   "name": "Starjunk Synchron",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN009|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN009",
-   "name": "Synchro Emergency",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN010|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN010",
-   "name": "Number 39: Utopia, Emissary of Light",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN011|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN011",
-   "name": "Gagaga Magician - Gagaga Magic",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN012|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN012",
-   "name": "Gagaga Girl - Cell Phone Subtraction",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN013|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN013",
-   "name": "Odd-Eyes Pendulum Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN014|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN014",
-   "name": "Horoscope Sorcerer, the Stargazer Magician",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN015|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN015",
-   "name": "Astrograph Sorcerer, the Starfrost Magician",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN016|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN016",
-   "name": "Decode Talker Integration",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN017|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN017",
-   "name": "Cyberse Code Magician",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMO|MAMO-EN018|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN018",
-   "name": "Cyberse Contract Witch",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN001|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN001",
-   "name": "Blue-Eyes White Dragon, the White Phantom Beast",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN002|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN002",
-   "name": "Deep-Eyes White Dragon, the Blue Abyss",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN003|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN003",
-   "name": "The Guiding Flute of Summoning Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN004|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN004",
-   "name": "Cyber End Dragon, the Final Strike Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN005|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN005",
-   "name": "Cyber Dragon, the Luminous Mech Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN006|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN006",
-   "name": "Future Fusion Nova",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN007|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN007",
-   "name": "Crimson Dragon Quetzalcoatl",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN008|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN008",
-   "name": "Red Nova Dragon - Burning Soul",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN009|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN009",
-   "name": "Red Dragon Archfiend's Chains",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN010|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN010",
-   "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN011|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN011",
-   "name": "Galaxy-Eyes Photon Change Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN012|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN012",
-   "name": "Galaxy Defense Robot Orbital 7",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN013|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN013",
-   "name": "Starving Venom Fusion Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN014|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN014",
-   "name": "Clear Wing Synchro Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN015|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN015",
-   "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN016|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN016",
-   "name": "Borreload Liberator Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN017|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN017",
-   "name": "Rokket Barrage",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
-  },
-  {
-   "key": "MAMS|MAMS-EN018|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN018",
-   "name": "Triple Borrel Launch",
-   "source_rarity": "New",
-   "why": "not a rarity",
-   "siblings": [
-    "Grand Master Rare",
-    "Starlight Rare",
-    "Ultra Rare"
-   ]
+   ],
+   "official": {
+    "konami": [
+     "Ultra Rare",
+     "Secret Rare",
+     "Starlight Rare"
+    ],
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=23419&request_locale=en",
+    "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
+   }
   }
  ],
  "dropped": [
+  {
+   "key": "WCPP|WCPP-EN009|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN009",
+   "name": "Red-Eyes Darkness Dragon",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN009 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6292&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN010|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN010",
+   "name": "Vampire Genesis",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN010 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6293&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN011|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN011",
+   "name": "Infernal Flame Emperor",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN011 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6368&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN012|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN012",
+   "name": "Ocean Dragon Lord - Neo-Daedalus",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN012 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6376&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN013|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN013",
+   "name": "Gilford the Legend",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN013 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6456&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN014|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN014",
+   "name": "Dark Eradicator Warlock",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN014 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6530&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN015|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN015",
+   "name": "Exxod, Master of The Guard",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN015 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6640&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN016|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN016",
+   "name": "Simorgh, Bird of Divinity",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN016 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6720&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN017|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN017",
+   "name": "Super Conductor Tyranno",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN017 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6816&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
+  {
+   "key": "WCPP|WCPP-EN018|Reprint||0",
+   "set": "WCPP",
+   "number": "WCPP-EN018",
+   "name": "Ancient Gear Gadjiltron Dragon",
+   "source_rarity": "Reprint",
+   "why": "QA audit BH-01: Konami lists WCPP-EN018 only as Rare, which the catalogue already has: this row is a duplicate",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6932&request_locale=en"
+   ],
+   "duplicate_of": "Rare"
+  },
   {
    "key": "2017|2017-EN001|Extra Secret||0",
    "set": "2017",
@@ -3173,6 +1031,2294 @@
     "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=34041788"
    ],
    "why": "QA audit BH-07: Konami's name is Empire of Endymion (YGOPRODeck has since corrected it); the old name stays searchable"
+  },
+  {
+   "key": "KC01|KC01-EN001|New||0",
+   "name": "Attack Guidance Armor",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5487&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists KC01-EN001 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "KC01|KC01-EN002|New||0",
+   "name": "Life Shaver",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5554&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists KC01-EN002 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "KC01|KC01-EN003|New||0",
+   "name": "Magical Trick Mirror",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5577&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists KC01-EN003 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "KC01|KC01-EN018|New||0",
+   "name": "Grappler",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4083&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists KC01-EN018 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "SDWD|SDWD-EN013|3||0",
+   "name": "Sage with Eyes of Blue",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12292&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists SDWD-EN013 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "SDWD|SDWD-EN015|2||0",
+   "name": "Dictator of D.",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=16810&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists SDWD-EN015 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "SDWD|SDWD-EN018|2||0",
+   "name": "Effect Veiler",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=8933&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists SDWD-EN018 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "SDWD|SDWD-EN021|2||0",
+   "name": "Ultimate Fusion",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=16856&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists SDWD-EN021 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "SDWD|SDWD-EN022|2||0",
+   "name": "The Melody of Awakening Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7508&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists SDWD-EN022 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "SDWD|SDWD-EN025|2||0",
+   "name": "Trade-In",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7248&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists SDWD-EN025 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN007|New||0",
+   "name": "Defense of the Temple",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21041&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN007 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN008|New||0",
+   "name": "Dangers of the Divine",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21042&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN008 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN012|New||0",
+   "name": "Tachyon Cloudragon",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20278&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN012 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN015|New||0",
+   "name": "Tachyon Spiral of Destruction",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20281&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN015 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN017|New||0",
+   "name": "Lord of the Tachyon Galaxy",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20283&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN017 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN019|New||0",
+   "name": "Y-Yare Head",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20285&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN019 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN020|New||0",
+   "name": "Z-Zillion Tank",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20286&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN020 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN027|New||0",
+   "name": "Trickstar Band Drumatis",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20293&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN027 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN030|New||0",
+   "name": "Trickstar Diffusion",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20296&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN030 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN031|New||0",
+   "name": "Maiden of Blue Tears",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20297&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN031 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN034|New||0",
+   "name": "Spirit Illusion",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20390&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN034 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN035|New||0",
+   "name": "Spirit Shield",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20391&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN035 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN038|New||0",
+   "name": "Clear Rage Golem",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20394&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN038 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN039|New||0",
+   "name": "Clear Cube",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20395&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN039 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN043|New||0",
+   "name": "Break the Seal",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20399&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN043 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN048|New||0",
+   "name": "Antidote Nurse",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20404&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN048 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN050|New||0",
+   "name": "Performage Water Dancer",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20406&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN050 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN051|New||0",
+   "name": "Performage Wind Drainer",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20407&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN051 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN052|New||0",
+   "name": "Performage Cup Tricker",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20408&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN052 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN056|New||0",
+   "name": "Rank-Up-Magic Magical Force",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20412&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN056 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "MZTM|MZTM-EN060|New||0",
+   "name": "Allure Dance",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20416&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MZTM-EN060 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "RA04|RA04-EN055|Cr||0",
+   "name": "Dragon Master Magia",
+   "change": {
+    "to_rarity": "Collector's Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=19718&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists RA04-EN055 as Ultimate Rare, Platinum Secret Rare, Collector's Rare; the catalogue already has Platinum Secret Rare, Ultimate Rare, so this row is the Collector's Rare printing"
+  },
+  {
+   "key": "JUSH|JUSH-EN041|New||0",
+   "name": "K9-EW Special Release Experiment",
+   "change": {
+    "to_rarity": "Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21386&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists JUSH-EN041 as Rare; the catalogue already has nothing else, so this row is the Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN012|New||0",
+   "name": "The Fabled Behilmoth",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20923&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN012 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN013|New||0",
+   "name": "Fabled Gammajin",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20924&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN013 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN015|New||0",
+   "name": "Fabled Realm's Revival",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20926&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN015 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN016|New||0",
+   "name": "Jurrac Megalo",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20927&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN016 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN017|New||0",
+   "name": "Jurrac Stego",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20928&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN017 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN027|New||0",
+   "name": "Nekroz Divinemirror",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20938&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN027 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN028|New||0",
+   "name": "Motor Kaiser",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7249&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN028 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN029|New||0",
+   "name": "Two-for-One Repair Job",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21061&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN029 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN030|New||0",
+   "name": "Scrap Garage",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7250&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN030 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN031|New||0",
+   "name": "Ice Doll",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=8873&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN031 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN032|New||0",
+   "name": "Twin Pillars of Ice",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7497&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN032 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN033|New||0",
+   "name": "Ice Doll Mirror",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=8889&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN033 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN034|New||0",
+   "name": "Bat, the Forest Ninja",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21062&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN034 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN035|New||0",
+   "name": "Wonko, Noble Knight of the Forest",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21063&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN035 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN036|New||0",
+   "name": "Fairy Tale Prologue: Journey's Dawn",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21064&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN036 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN037|New||0",
+   "name": "Number S37: Spider Shark",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21065&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN037 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN038|New||0",
+   "name": "Number S38: Titanic Galaxy",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21066&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN038 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN039|New||0",
+   "name": "Revelation of Hope",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21067&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN039 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN042|New||0",
+   "name": "D/D Scale Surveyor",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21070&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN042 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN043|New||0",
+   "name": "D/D Extra Surveyor",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21071&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN043 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN047|New||0",
+   "name": "Magia Magic - Thunder of Judgment",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21075&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN047 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLMM|BLMM-EN048|New||0",
+   "name": "Dragonmaid Cehrmba",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20943&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLMM-EN048 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "CH01|CH01-EN014|New artwork||0",
+   "name": "Dogmatika Ecclesia, the Virtuous",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15239&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH01-EN014 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "CH01|CH01-EN015|New artwork||0",
+   "name": "Dogmatika Fleurdelis, the Knighted",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15242&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH01-EN015 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "CH01|CH01-EN029|New artwork||0",
+   "name": "Fusion Deployment",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15057&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH01-EN029 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "CH01|CH01-EN030|New artwork||0",
+   "name": "Triple Tactics Thrust",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=18214&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH01-EN030 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA01|3||0",
+   "name": "Lonefire Blossom",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7568&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA01 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA06|2||0",
+   "name": "Ghost Ogre & Snow Rabbit",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=11708&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA06 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA07|3||0",
+   "name": "Red Rose Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14177&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA07 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA08|3||0",
+   "name": "White Rose Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14192&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA08 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA12|3||0",
+   "name": "Roxrose Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15970&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA12 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA13|3||0",
+   "name": "Ruddy Rose Witch",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15971&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA13 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA24|2||0",
+   "name": "Infinite Impermanence",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13631&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA24 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA30|2||0",
+   "name": "Crossrose Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14938&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA30 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENA32|2||0",
+   "name": "Ruddy Rose Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15996&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENA32 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC04|2||0",
+   "name": "Droll & Lock Bird",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9279&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC04 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC09|2||0",
+   "name": "Ash Blossom & Joyous Spring",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12950&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC09 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC10|3||0",
+   "name": "Blackwing - Simoon the Poison Wind",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13853&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC10 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC12|3||0",
+   "name": "Blackwing - Vata the Emblem of Wandering",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17757&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC12 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC13|3||0",
+   "name": "Blackwing - Shamal the Sandstorm",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17758&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC13 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC14|3||0",
+   "name": "Blackwing - Chinook the Snow Blast",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17759&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC14 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC15|3||0",
+   "name": "Blackwing - Sudri the Phantom Glimmer",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17760&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC15 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC19|2||0",
+   "name": "Black Whirlwind",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=8203&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC19 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC22|2||0",
+   "name": "Black Feather Whirlwind",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17807&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC22 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC33|2||0",
+   "name": "Black-Winged Assault Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17797&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC33 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENC34|2||0",
+   "name": "Blackwing - Boreastorm the Wicked Wind",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17798&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENC34 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY02|New||0",
+   "name": "Anchorbolt Hedgehog",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21902&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY02 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY03|New||0",
+   "name": "Crossroad Sonic Chick",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21903&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY03 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY06|New||0",
+   "name": "One-Way Synchro",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21906&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY06 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY07|2||0",
+   "name": "Junk Synchron",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7687&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY07 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY09|3||0",
+   "name": "Stardust Synchron",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=16191&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY09 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY14|3||0",
+   "name": "Junk Converter",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14916&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY14 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY16|2||0",
+   "name": "Effect Veiler",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=8933&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY16 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY19|2||0",
+   "name": "On Your Mark, Get Set, DUEL!",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17250&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY19 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L5DD|L5DD-ENY20|2||0",
+   "name": "Tuning",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9122&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L5DD-ENY20 as 2× Common; the catalogue already has Common, so this row is the Common printing"
+  },
+  {
+   "key": "CH02|CH02-EN001|New artwork||0",
+   "name": "Eria the Water Charmer",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6336&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH02-EN001 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "CH02|CH02-EN002|New artwork||0",
+   "name": "Hiita the Fire Charmer",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6337&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH02-EN002 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "CH02|CH02-EN003|New artwork||0",
+   "name": "Wynn the Wind Charmer",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6338&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH02-EN003 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "CH02|CH02-EN004|New artwork||0",
+   "name": "Aussa the Earth Charmer",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6335&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists CH02-EN004 as Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "L26D|L26D-ENM02|3||0",
+   "name": "Ash Blossom & Joyous Spring",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12950&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM02 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM05|3||0",
+   "name": "Mitsurugi no Mikoto, Saji",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21057&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM05 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM06|3||0",
+   "name": "Mitsurugi no Mikoto, Aramasa",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21347&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM06 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM08|3||0",
+   "name": "Ame no Murakumo no Mitsurugi",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21054&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM08 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM11|3||0",
+   "name": "Pre-Preparation of Rites",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12337&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM11 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM12|3||0",
+   "name": "Pot of Extravagance",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14144&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM12 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM13|3||0",
+   "name": "Forbidden Droplet",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15299&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM13 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM14|2||0",
+   "name": "Mitsurugi Prayers",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21058&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM14 as Common, Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, Ultra Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM15|2||0",
+   "name": "Mitsurugi Ritual",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21059&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM15 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM19|3||0",
+   "name": "Infinite Impermanence",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13631&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM19 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM29|2||0",
+   "name": "I:P Masquerena",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14676&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM29 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM30|2||0",
+   "name": "Dharc the Dark Charmer, Gloomy",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=16854&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM30 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM31|2||0",
+   "name": "Dyna Mondo",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=18195&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM31 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENM32|2||0",
+   "name": "S:P Little Knight",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=19188&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENM32 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS01|3||0",
+   "name": "Sky Striker Ace - Raye",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13670&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS01 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS02|2||0",
+   "name": "Nibiru, the Primal Being",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14741&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS02 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS03|2||0",
+   "name": "Sky Striker Ace - Roze",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14829&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS03 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS05|3||0",
+   "name": "Raigeki",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4343&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS05 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS07|3||0",
+   "name": "Upstart Goblin",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4895&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS07 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS10|3||0",
+   "name": "Sky Striker Mobilize - Engage!",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13671&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS10 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS11|2||0",
+   "name": "Sky Striker Maneuver - Afterburners!",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13672&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS11 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS14|3||0",
+   "name": "Sky Striker Mecha - Widow Anchor",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13675&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS14 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS20|2||0",
+   "name": "Lightning Storm",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14876&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS20 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS22|2||0",
+   "name": "Sky Striker Mobilize - Linkage!",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17034&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS22 as Common, Secret Rare; the catalogue already has Secret Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS26|2||0",
+   "name": "Sky Striker Ace - Shizuku",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13669&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS26 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENS27|2||0",
+   "name": "Sky Striker Ace - Hayate",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13763&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENS27 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENX04|3||0",
+   "name": "XX-Saber Faultroll",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=8326&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENX04 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENX07|2||0",
+   "name": "XX-Saber Garsem",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=8637&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENX07 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENX09|3||0",
+   "name": "XX-Saber Boggart Knight",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9030&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENX09 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENX14|New||0",
+   "name": "X-Saber Pellina",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22191&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENX14 as Common, Ultra Rare; the catalogue already has Ultra Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENX15|New||0",
+   "name": "X-Saber Bruno",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22192&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENX15 as Common, Ultra Rare; the catalogue already has Ultra Rare, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENX18|3||0",
+   "name": "Fire Formation - Tenki",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=10418&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENX18 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "L26D|L26D-ENX19|2||0",
+   "name": "Gottoms' Second Call",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=11576&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists L26D-ENX19 as Common, Ultra Rare; the catalogue already has Ultra Rare, so this row is the Common printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN012|New||0",
+   "name": "Dragunity Falchion",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22197&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN012 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN015|New||0",
+   "name": "Dragunity Divine Wind",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22200&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN015 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN027|New||0",
+   "name": "Armament Reincarnation",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6649&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN027 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN030|New||0",
+   "name": "Poisonous Viper",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7513&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN030 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN036|New||0",
+   "name": "Gagaga Illusion",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22313&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN036 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN037|New||0",
+   "name": "Gagaga Escape",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22314&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN037 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN038|New||0",
+   "name": "Endless Bond",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22315&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN038 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN039|New||0",
+   "name": "Thorn Fangs of Violet Poison",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22316&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN039 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN040|New||0",
+   "name": "Penetration Fusion",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22317&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN040 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN042|New||0",
+   "name": "Genni, the Maid of Endymion",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22320&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN042 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN044|New||0",
+   "name": "Regulus' Arrow",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22322&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN044 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN045|New||0",
+   "name": "Fallin' Cheatah",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22500&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN045 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN046|New||0",
+   "name": "Black Jack the Shadow-Armored Knight",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22501&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN046 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN047|New||0",
+   "name": "Pair Bear Scare!!",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22502&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN047 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN048|New||0",
+   "name": "Early Palm Gets the Win",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22503&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN048 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "BLGG|BLGG-EN049|New||0",
+   "name": "Ebisu Shinsen Matsuri",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22504&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists BLGG-EN049 as Ultra Rare; the catalogue already has nothing else, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO01|2||0",
+   "name": "Droll & Lock Bird",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9279&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO01 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL02|2||0",
+   "name": "Lunalight Black Sheep",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12283&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL02 as Common, Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, Ultra Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS02|2||0",
+   "name": "Droll & Lock Bird",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9279&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS02 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO03|2||0",
+   "name": "Performapal Skullcrobat Joker",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=11938&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO03 as Common, Secret Rare; the catalogue already has Secret Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS03|2||0",
+   "name": "Speedroid Terrortop",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12047&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS03 as Common, Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, Ultra Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO04|3||0",
+   "name": "Performapal Monkeyboard",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12111&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO04 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL05|2||0",
+   "name": "Lunalight Kaleido Chick",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12860&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL05 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS05|2||0",
+   "name": "Speedroid Taketomborg",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12052&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS05 as Common, Ultra Rare, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, Ultra Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS09|3||0",
+   "name": "Speedroid Marble Machine",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14339&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS09 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS10|2||0",
+   "name": "Nibiru, the Primal Being",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=14741&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS10 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL11|3||0",
+   "name": "Lunalight Gold Leo",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21416&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL11 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO11|3||0",
+   "name": "Odd-Eyes Arc Pendulum Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13359&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO11 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS11|2||0",
+   "name": "Speedroid CarTurbo",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15180&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS11 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL12|2||0",
+   "name": "Lunalight Silver Hound",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21417&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL12 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO12|3||0",
+   "name": "Odd-Eyes Revolution Dragon",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13462&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO12 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS14|2||0",
+   "name": "Speedroid Wing Synchron",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20746&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS14 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL16|3||0",
+   "name": "Fire Formation - Tenki",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=10418&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL16 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS16|2||0",
+   "name": "Speed Recovery",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12056&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS16 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL17|2||0",
+   "name": "Luna Light Perfume",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12453&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL17 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO17|3||0",
+   "name": "Performapal Odd-Eyes Seer",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17647&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO17 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO19|3||0",
+   "name": "Sky Iris",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=11939&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO19 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS19|3||0",
+   "name": "Speedroid Wheel",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=16381&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS19 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS20|3||0",
+   "name": "Speedroid Scratch",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=16429&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS20 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO21|3||0",
+   "name": "Primite Lordly Lode",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20534&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO21 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENS21|2||0",
+   "name": "Infinite Impermanence",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=13631&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENS21 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO22|2||0",
+   "name": "Primite Roar",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20535&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO22 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENO23|2||0",
+   "name": "Primite Drillbeam",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=20536&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENO23 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL26|3||0",
+   "name": "Lunalight Masquerade",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21464&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL26 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL32|2||0",
+   "name": "Lunalight Leo Dancer",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=12320&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL32 as Common; the catalogue already has nothing else, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL34|2||0",
+   "name": "Lunalight Liger Dancer",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21441&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL34 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "LAVD|LAVD-ENL35|2||0",
+   "name": "Lunalight Perfume Dancer",
+   "change": {
+    "to_rarity": "Common"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=21442&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists LAVD-ENL35 as Common, Secret Rare, Starlight Rare; the catalogue already has Secret Rare, Starlight Rare, so this row is the Common printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN001|New||0",
+   "name": "Dark Magician, the Pharaoh's Servant",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22690&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN001 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN002|New||0",
+   "name": "Kuriboh - Multiply!",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22691&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN002 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN003|New||0",
+   "name": "Dark Magical Curtain",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22692&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN003 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN004|New||0",
+   "name": "Favorite HERO Shining Flare Wingman",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22693&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN004 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN005|New||0",
+   "name": "Favorite HERO Flame Wingman",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22694&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN005 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN006|New||0",
+   "name": "Winged Kuriboh Sabatiel LV10",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22695&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN006 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN007|New||0",
+   "name": "Stardust Dragon - Victim Sanctuary",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22696&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN007 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN008|New||0",
+   "name": "Starjunk Synchron",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22697&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN008 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN009|New||0",
+   "name": "Synchro Emergency",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22698&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN009 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN010|New||0",
+   "name": "Number 39: Utopia, Emissary of Light",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22699&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN010 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN011|New||0",
+   "name": "Gagaga Magician - Gagaga Magic",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22700&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN011 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN012|New||0",
+   "name": "Gagaga Girl - Cell Phone Subtraction",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22701&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN012 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN013|New||0",
+   "name": "Odd-Eyes Pendulum Dragon, Four Heavenly Dragons",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22702&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN013 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN014|New||0",
+   "name": "Horoscope Sorcerer, the Stargazer Magician",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22703&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN014 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN015|New||0",
+   "name": "Astrograph Sorcerer, the Starfrost Magician",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22704&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN015 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN016|New||0",
+   "name": "Decode Talker Integration",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22705&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN016 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN017|New||0",
+   "name": "Cyberse Code Magician",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22706&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN017 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMO|MAMO-EN018|New||0",
+   "name": "Cyberse Contract Witch",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22707&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMO-EN018 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN001|New||0",
+   "name": "Blue-Eyes White Dragon, the White Phantom Beast",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22716&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN001 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN002|New||0",
+   "name": "Deep-Eyes White Dragon, the Blue Abyss",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22717&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN002 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN003|New||0",
+   "name": "The Guiding Flute of Summoning Dragons",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22718&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN003 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN004|New||0",
+   "name": "Cyber End Dragon, the Final Strike Dragon",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22719&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN004 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN005|New||0",
+   "name": "Cyber Dragon, the Luminous Mech Dragon",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22720&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN005 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN006|New||0",
+   "name": "Future Fusion Nova",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22721&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN006 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN007|New||0",
+   "name": "Crimson Dragon Quetzalcoatl",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22722&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN007 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN008|New||0",
+   "name": "Red Nova Dragon - Burning Soul",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22723&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN008 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN009|New||0",
+   "name": "Red Dragon Archfiend's Chains",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22724&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN009 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN010|New||0",
+   "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22725&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN010 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN011|New||0",
+   "name": "Galaxy-Eyes Photon Change Dragon",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22726&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN011 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN012|New||0",
+   "name": "Galaxy Defense Robot Orbital 7",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22727&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN012 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN013|New||0",
+   "name": "Starving Venom Fusion Dragon, Four Heavenly Dragons",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22728&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN013 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN014|New||0",
+   "name": "Clear Wing Synchro Dragon, Four Heavenly Dragons",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22729&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN014 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN015|New||0",
+   "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22730&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN015 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN016|New||0",
+   "name": "Borreload Liberator Dragon",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22731&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN016 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN017|New||0",
+   "name": "Rokket Barrage",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22732&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN017 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+  },
+  {
+   "key": "MAMS|MAMS-EN018|New||0",
+   "name": "Triple Borrel Launch",
+   "change": {
+    "to_rarity": "Ultra Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22733&request_locale=en"
+   ],
+   "why": "QA audit BH-01: Konami lists MAMS-EN018 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
   }
  ]
 }

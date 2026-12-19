@@ -15,8 +15,8 @@ test('the published alias files map the audited keys', () => {
   assert.ok(!('FB10|FB10-068|UC||0' in fw), 'the real FB10-068 (UC) keeps its key');
   const ygo = JSON.parse(fs.readFileSync('data/yugioh/aliases.json', 'utf8'));
   assert.equal(ygo['RA05|RA05-EN002|PLatinum Secret Rare||0'], 'RA05|RA05-EN002|Platinum Secret Rare||0');
-  // "Reprint" is not a rarity: the printing is kept with its rarity unconfirmed, not merged into the Rare one (BH-01)
-  assert.equal(ygo['WCPP|WCPP-EN009|Reprint||0'], 'WCPP|WCPP-EN009|||0');
+  // "Reprint": Konami lists WCPP-EN009 only as Rare, so it is a confirmed duplicate of that printing (BH-01)
+  assert.equal(ygo['WCPP|WCPP-EN009|Reprint||0'], 'WCPP|WCPP-EN009|Rare||0');
   const dm = JSON.parse(fs.readFileSync('data/dbsm/aliases.json', 'utf8'));
   assert.equal(dm['BT24|BT0-043|Uncommon||0'], 'BT24|BT24-043|Uncommon||0');
   assert.equal(fw['FB11|FB11-113|R|Great Ape|0'], 'FB11|FB11-113|R||0');

@@ -98,6 +98,7 @@ def validate(game, sets, cards, overrides=None):
     old_keys = keys_of(sets, cards)
     report = {"aliases": {}, "quarantine": [], "dropped": [], "fixed": [], "review": [], "names": {}}
     used = [False] * len(cards)
+    drop, dup_of = set(), {}
 
     # 0. Dragon Ball: card numbers are upper case (Bandai's "BT26-016", not "Bt26-016", QA audit BH-05), and words
     # of the publisher's name that an older parser moved into the version go back into the name (BH-04)
@@ -126,7 +127,7 @@ def validate(game, sets, cards, overrides=None):
     for o in ov.get("rows", []):
         hits = [i for i, c in enumerate(cards) if _match(o, sets, c)]
         done = {**o, "number": o.get("to_number", o["number"]), "name": o.get("to_name", o["name"]),
-                "rarity": o.get("to_rarity", o.get("rarity")), "version": o.get("to_version", o.get("version"))}
+                "rarity": o.get("to_rarity", o.get("duplicate_of", o.get("rarity"))), "version": o.get("to_version", o.get("version"))}
         if not hits and any(_match(done, sets, c) for c in cards):
             if "to_name" in o and o["to_name"] != o["name"]:
                 report["names"][o["name"]] = o["to_name"]      # the old name stays searchable after the source is corrected
@@ -136,6 +137,12 @@ def validate(game, sets, cards, overrides=None):
             continue
         c = cards[hits[0]]
         before = list(c)
+        if "duplicate_of" in o:
+            # the official list has no printing for this row besides one the catalogue already lists: a duplicate
+            drop.add(hits[0]); dup_of[hits[0]] = o["duplicate_of"]; used[hits[0]] = True
+            report["dropped"].append({"key": old_keys[hits[0]], "set": o["set"], "number": c[2], "name": c[0], "source_rarity": c[3],
+                                      "why": o.get("why"), "source": o.get("source"), "duplicate_of": o["duplicate_of"]})
+            continue
         for field, idx in (("to_number", 2), ("to_rarity", 3), ("to_version", 4), ("to_name", 0)):
             if field in o:
                 c[idx] = o[field]
@@ -168,7 +175,7 @@ def validate(game, sets, cards, overrides=None):
                                          "problem": "different cards share this number"})
 
     # 3. rarities (Yu-Gi-Oh!): canonical spelling; values that are not rarities are dropped or quarantined
-    drop = set()
+    pending = ov.get("pending", {})
     if game == "yugioh":
         real, exact = {}, set()
         for i, c in enumerate(cards):
@@ -178,6 +185,8 @@ def validate(game, sets, cards, overrides=None):
             if kind == "ok":
                 exact.add((c[1], c[2], c[0], c[4], r))
         for i, c in enumerate(cards):
+            if i in drop:
+                continue
             r, kind = canon_rarity(game, c[3])
             if kind == "fixed" and (c[1], c[2], c[0], c[4], r) in exact:
                 # another spelling of a printing that is already listed under the canonical name: a duplicate
@@ -191,11 +200,21 @@ def validate(game, sets, cards, overrides=None):
                 entry = {"key": old_keys[i], "set": sets[c[1]][0], "set_name": sets[c[1]][1], "number": c[2], "name": c[0], "source_rarity": c[3]}
                 # kept, with no rarity: the row may be a finish of its own whose rarity the source overwrote, so it is
                 # neither dropped nor given a sibling's rarity until the official database confirms one (QA audit BH-01)
-                report["quarantine"].append({**entry, "why": "not a rarity" if kind == "meta" else "unknown rarity", "siblings": sorted(sib or [])})
+                report["quarantine"].append({**entry, "why": "not a rarity" if kind == "meta" else "unknown rarity", "siblings": sorted(sib or []),
+                                             **({"official": pending[old_keys[i]]} if old_keys[i] in pending else {})})
                 c[3] = ""
 
     # 4. keys: every row whose key changed, and every dropped row, maps its old key to the new one
     keep = [i for i in range(len(cards)) if i not in drop]
+    # a corrected row whose new key base (set|number|rarity|version) is already used by unchanged rows goes after
+    # them, so it takes the next occurrence number and never the key existing listings use ("...|0" stays theirs)
+    base = lambda c: f"{sets[c[1]][0]}|{c[2]}|{c[3]}|{c[4]}"
+    unchanged = {i for i in keep if old_keys[i].rsplit("|", 1)[0] == base(cards[i])}
+    for i in [i for i in keep if i not in unchanged]:
+        b = base(cards[i])
+        after = [p for p, j in enumerate(keep) if j in unchanged and base(cards[j]) == b]
+        if after and keep.index(i) < after[-1]:
+            keep.remove(i); keep.insert(after[-1], i)          # after[-1] shifted left by one: lands right after it
     new_cards = [cards[i] for i in keep]
     new_keys = keys_of(sets, new_cards)
     new_of = dict(zip(keep, new_keys))
@@ -206,7 +225,9 @@ def validate(game, sets, cards, overrides=None):
         c = cards[i]
         cand = [new_of[j] for j in keep if cards[j][1] == c[1] and cards[j][2] == c[2] and cards[j][0] == c[0] and cards[j][4] == c[4]]
         r, kind = canon_rarity(game, c[3])
-        if kind == "fixed":                  # another spelling of one printing: exactly that printing
+        if i in dup_of:                      # confirmed duplicate: exactly the printing the official list names
+            cand = [k for j, k in zip(keep, new_keys) if k in cand and cards[j][3] == dup_of[i]]
+        elif kind == "fixed":                # another spelling of one printing: exactly that printing
             cand = [k for j, k in zip(keep, new_keys) if k in cand and cards[j][3] == r] or cand
         report["aliases"][old_keys[i]] = cand[0] if len(cand) == 1 else cand
     live_names = {c[0] for c in new_cards}
