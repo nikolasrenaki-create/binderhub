@@ -30,6 +30,9 @@ begin
     if n <> 1 then raise exception 'wishlist not moved to the unconfirmed-rarity key (%)', n; end if;
     select count(*) into n from public.wishlist where card_key = 'WCPP|WCPP-EN009|Rare||0' and max_price is null;
     if n <> 1 then raise exception 'wish for the Rare printing changed (%)', n; end if;
+    select count(*) into n from public.wishlist where card_name = 'Spelling test';
+    if n <> 1 or not exists (select 1 from public.wishlist where card_name = 'Spelling test' and card_key = '2017|2017-EN001|Extra Secret Rare||0' and max_price = 3.00)
+      then raise exception 'seeded spelling duplicates not merged (%)', n; end if;
     -- two wishes that become one printing merge, keeping the lower price limit
     insert into public.card_key_aliases (game, old_key, new_key) values ('yugioh', 'TEST|TEST-EN002|Old||0', 'TEST|TEST-EN002|Rare||0') on conflict do nothing;
     insert into public.wishlist (user_id, game, card_key, card_name, max_price)

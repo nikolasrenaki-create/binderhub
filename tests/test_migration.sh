@@ -29,5 +29,27 @@ for rev in "${REVS[@]}"; do
   check $db && echo "PASS upgrade from $rev keeps user data" || { echo "FAIL upgrade from $rev"; PGOPTIONS= psql -q -d $db -f tests/sql/check_upgrade.sql 2>&1 | grep ERROR; bad=1; }
   psql -q -v ON_ERROR_STOP=1 -d $db -f tests/sql/check_rls.sql | grep -q 'rls check passed' && echo "PASS row level security and permissions after upgrade from $rev" || { echo "FAIL row level security after upgrade from $rev"; bad=1; }
 done
+# rollback (supabase/rollback/2026-12-qa-audit.sql): user data back exactly as before the upgrade, new objects gone,
+# and the setup can be run again afterwards
+rev=${REVS[-1]}
+if git show "$rev:binderhub_setup.sql" > "$tmp" 2>/dev/null; then
+  db=bh_test_rollback
+  snap() { psql -qAt -d $db -c "select coalesce(json_agg(x order by x::text), '[]') from (
+    select 'l' t, id::text, card_key, number, null::numeric p from public.listings union all
+    select 'w', user_id::text || game, card_key, number, max_price from public.wishlist) x"; }
+  psql -qc "drop database if exists $db" && psql -qc "create database $db"
+  run -d $db -f tests/sql/supabase_stub.sql
+  run -d $db --single-transaction -f "$tmp"
+  run -d $db --single-transaction -f tests/sql/seed_legacy.sql
+  before=$(snap)
+  run -d $db --single-transaction -f binderhub_setup.sql
+  moved=$(snap)
+  run -d $db -f supabase/rollback/2026-12-qa-audit.sql
+  after=$(snap)
+  left=$(psql -qAt -d $db -c "select count(*) from pg_class where relnamespace = 'public'::regnamespace and relname in ('card_key_aliases','card_key_moves','card_key_review')")
+  if [ "$before" != "$moved" ] && [ "$before" = "$after" ] && [ "$left" = 0 ]; then echo "PASS rollback restores the user data and removes the new objects"
+  else echo "FAIL rollback (changed by upgrade: $([ "$before" != "$moved" ] && echo yes || echo no), restored: $([ "$before" = "$after" ] && echo yes || echo no), objects left: $left)"; bad=1; fi
+  run -d $db --single-transaction -f binderhub_setup.sql && check $db && echo "PASS setup runs again after the rollback" || { echo "FAIL setup after rollback"; bad=1; }
+fi
 rm -f "$tmp"
 exit $bad

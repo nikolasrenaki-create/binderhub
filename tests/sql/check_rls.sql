@@ -14,6 +14,11 @@ do $$ declare n int; begin
   begin select count(*) into n from public.saved_searches; if n > 0 then raise exception 'anon: sees saved searches'; end if; exception when insufficient_privilege then null; end;
   begin perform public.make_offer(1, 1, 1.00); raise exception 'anon: make_offer allowed'; exception when insufficient_privilege then null; end;
   begin perform public.admin_stats(30); raise exception 'anon: admin_stats allowed'; exception when insufficient_privilege then null; end;
+  select count(*) into n from public.card_key_aliases; if n < 1 then raise exception '%: cannot read card_key_aliases', current_user; end if;
+  begin select count(*) into n from public.card_key_moves; raise exception '%: reads card_key_moves', current_user; exception when insufficient_privilege then null; end;
+  begin select count(*) into n from public.card_key_review; raise exception '%: reads card_key_review', current_user; exception when insufficient_privilege then null; end;
+  begin perform public.apply_card_key_aliases(); raise exception '%: apply_card_key_aliases allowed', current_user; exception when insufficient_privilege then null; end;
+  begin insert into public.card_key_aliases (game, old_key, new_key) values ('yugioh', 'X|X|X||0', 'Y|Y|Y||0'); raise exception '%: wrote card_key_aliases', current_user; exception when insufficient_privilege then null; end;
 end $$;
 reset role;
 
@@ -29,6 +34,11 @@ do $$ declare n int; begin
     raise exception 'member: followed on behalf of someone else'; exception when insufficient_privilege or check_violation then null; when others then if sqlerrm like 'member:%' then raise; end if; end;
   begin update public.listings set price = 0.5 where seller_id = '00000000-0000-0000-0000-00000000000a';
     get diagnostics n = row_count; if n > 0 then raise exception 'member: changed another seller''s listing'; end if; exception when insufficient_privilege then null; end;
+  select count(*) into n from public.card_key_aliases; if n < 1 then raise exception '%: cannot read card_key_aliases', current_user; end if;
+  begin select count(*) into n from public.card_key_moves; raise exception '%: reads card_key_moves', current_user; exception when insufficient_privilege then null; end;
+  begin select count(*) into n from public.card_key_review; raise exception '%: reads card_key_review', current_user; exception when insufficient_privilege then null; end;
+  begin perform public.apply_card_key_aliases(); raise exception '%: apply_card_key_aliases allowed', current_user; exception when insufficient_privilege then null; end;
+  begin insert into public.card_key_aliases (game, old_key, new_key) values ('yugioh', 'X|X|X||0', 'Y|Y|Y||0'); raise exception '%: wrote card_key_aliases', current_user; exception when insufficient_privilege then null; end;
 end $$;
 reset role;
 select 'rls check passed';

@@ -8,4 +8,7 @@ insert into public.listings (seller_id, game, card_key, card_name, set_code, num
          ('00000000-0000-0000-0000-00000000000a', 'yugioh', 'CH01|CH01-EN014|New artwork||0', 'Dogmatika Ecclesia, the Virtuous', 'CH01', 'CH01-EN014', 'NM', 1.00, 1);
 insert into public.wishlist (user_id, game, card_key, card_name, max_price) values
   ('00000000-0000-0000-0000-00000000000b', 'yugioh', 'WCPP|WCPP-EN009|Reprint||0', 'Red-Eyes Darkness Dragon', 5.00),
-  ('00000000-0000-0000-0000-00000000000b', 'yugioh', 'WCPP|WCPP-EN009|Rare||0', 'Red-Eyes Darkness Dragon', null);
+  ('00000000-0000-0000-0000-00000000000b', 'yugioh', 'WCPP|WCPP-EN009|Rare||0', 'Red-Eyes Darkness Dragon', null),
+  -- two spellings of one printing (catalogue alias Extra Secret -> Extra Secret Rare): these merge on upgrade
+  ('00000000-0000-0000-0000-00000000000b', 'yugioh', '2017|2017-EN001|Extra Secret||0', 'Spelling test', 3.00),
+  ('00000000-0000-0000-0000-00000000000b', 'yugioh', '2017|2017-EN001|Extra Secret Rare||0', 'Spelling test', 7.00);

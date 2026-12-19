@@ -91,6 +91,45 @@ try {
       await ctx.close();
     }
   }
+  // the other filters and paging on a search with more than 3,000 results (Yu-Gi-Oh "dragon"), desktop and phone
+  for (const view of ['desktop', 'phone']) {
+    const { ctx, page, errors } = await open(browser, view, { game: 'yugioh' });
+    await loaded(page, 'yugioh');
+    await page.fill('#cq', 'dragon');
+    await page.waitForFunction(() => window.BH_TEST.search().results.length > 3000, null, { timeout: 30000 });
+    await page.keyboard.press('Escape'); await page.locator('#cq').blur(); await page.waitForTimeout(300);
+    const res = () => page.evaluate(() => { const s = window.BH_TEST.search(); return s.results.map(i => { const c = s.card(i); return { i, r: c[3], v: c[4], p: c[6] } }) });
+    const all = await res();
+    // every result can be reached by paging
+    await page.evaluate(async n => { const more = document.getElementById('more'); for (let k = 0; k < 200 && document.querySelectorAll('#grid .tile').length < n; k++) { more.click(); await new Promise(r => setTimeout(r, 0)) } }, all.length);
+    const tiles = await page.locator('#grid .tile').count();
+    const last = await page.locator('#grid .tile').last().getAttribute('data-i');
+    check(tiles === all.length && +last === all[all.length - 1].i, `${view}: paging reaches result ${tiles} of ${all.length}`);
+    if (await page.locator('#filters').evaluate(e => e.classList.contains('hide'))) await page.click('#fBtn');
+    await page.selectOption('#cRar', 'Secret Rare'); await page.waitForTimeout(200);
+    let got = await res();
+    check(got.length > 0 && got.length < all.length && got.every(x => x.r === 'Secret Rare'), `${view}: rarity filter (${got.length} Secret Rares)`);
+    await page.selectOption('#cRar', ''); await page.waitForTimeout(200);
+    for (const [so, ok] of [['hi', (a, b) => (a ?? -1) >= (b ?? -1)], ['lo', (a, b) => (a ?? 1e9) <= (b ?? 1e9)]]) {
+      await page.selectOption('#cSort', so); await page.waitForTimeout(200);
+      got = await res();
+      check(got.length === all.length && got.every((x, k) => !k || ok(got[k - 1].p, x.p)), `${view}: sort ${so} keeps all ${got.length} results in order`);
+    }
+    await page.selectOption('#cSort', 'set'); await page.waitForTimeout(200);
+    const band = async k => { await page.click(`#chips [data-pb="${k}"]`); await page.waitForTimeout(200); const r = await res(); await page.click(`#chips [data-pb="${k}"]`); await page.waitForTimeout(200); return r };
+    const u1 = await band('u1'), b1 = await band('b1');
+    const maxU1 = Math.max(...u1.map(x => x.p)), minB1 = Math.min(...b1.map(x => x.p));
+    check(u1.length && b1.length && u1.every(x => x.p != null) && maxU1 < minB1, `${view}: price bands split the results (${u1.length} under €1, ${b1.length} €1–10)`);
+    await page.selectOption('#cVar', '*'); await page.waitForTimeout(200);
+    got = await res();
+    check(got.every(x => x.v) && got.length === all.filter(x => x.v).length, `${view}: special versions only (${got.length})`);
+    await page.selectOption('#cVar', '-'); await page.waitForTimeout(200);
+    const reg = await res();
+    check(reg.every(x => !x.v) && reg.length + got.length === all.length, `${view}: regular versions only (${reg.length})`);
+    check((await res()).length === reg.length && (await page.locator('#cN').textContent()).includes('results'), `${view}: the count line follows the filters`);
+    check(!errors.length, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+    await ctx.close();
+  }
   // BH-13: Greek. A slow download shows a loading line, then the page in Greek; a failed one says so with a retry
   {
     const { ctx, page } = await open(browser, 'desktop', { lang: 'el', i18n: async r => { await new Promise(x => setTimeout(x, 1200)); r.continue() } });
@@ -101,6 +140,21 @@ try {
     const head = await page.locator('#cats a[data-cat="popular"]').textContent();
     check(head === 'Δημοφιλέστερες', `BH-13 header in Greek as soon as the page shows (${head})`);
     check(await page.locator('#i18nNote').count() === 0, 'BH-13 no notice once loaded');
+    await ctx.close();
+  }
+  // switching language in the page: English -> Greek -> English, no failed requests
+  {
+    const { ctx, page, failed, errors } = await open(browser, 'phone', { game: 'dbsfw' });
+    await loaded(page, 'dbsfw');
+    const head = () => page.locator('#cats a[data-cat="popular"]').textContent();
+    const en = await head();
+    const pick = async l => { await Promise.all([page.waitForNavigation(), page.evaluate(l => { const s = document.querySelector('.langsel'); s.value = l; s.dispatchEvent(new Event('change')) }, l)]); await page.waitForFunction(() => !document.documentElement.classList.contains('i18n-wait'), null, { timeout: 10000 }) };
+    await pick('el');
+    const el = await head();
+    await pick('en');
+    const back = await head();
+    check(en === 'Most popular' && el === 'Δημοφιλέστερες' && back === 'Most popular', `locale change en -> el -> en (${en} / ${el} / ${back})`);
+    check(!failed.length && !errors.length, `locale change: no failed requests or page errors ${failed.concat(errors).join(' | ')}`);
     await ctx.close();
   }
   {
