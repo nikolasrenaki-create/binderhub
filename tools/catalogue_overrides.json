@@ -1,0 +1,25 @@
+{
+  "_about": "Corrections confirmed against the publisher's official card list, applied by tools/catalogue_rules.py on every catalogue build and by tools/repair_catalogue.py. Each row matches exactly one printing by set, number, name (and rarity/version when given) and says what to change. to_img null: no picture until the next build supplies the product's own one. Add a row only with an official source.",
+  "dbsfw": {
+    "rows": [
+      {
+        "set": "FB12", "number": "FB12-112", "name": "Contingency Plan", "rarity": "C",
+        "to_number": "FB12-120", "to_img": "FB12-120.webp",
+        "source": ["https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-120", "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-112"],
+        "why": "QA audit BH-03: TCGplayer gives FB12-112, which is Frieza; Contingency Plan (Extra, Black, C) is FB12-120"
+      },
+      {
+        "set": "FB10", "number": "FB10-068", "name": "Piccolo - FB10-067", "rarity": "R",
+        "to_number": "FB10-067", "to_name": "Piccolo", "to_img": "FB10-067.webp",
+        "source": ["https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"],
+        "why": "QA audit BH-03: the product is Piccolo FB10-067 (R); FB10-068 is a different Piccolo (UC) with other artwork"
+      },
+      {
+        "set": "DBSFW_TPR", "number": "FB10-068", "name": "Piccolo - FB10-067", "rarity": "R", "version": "Limited Pack 26-27 WAVE2",
+        "to_number": "FB10-067", "to_name": "Piccolo", "to_img": null,
+        "source": ["https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"],
+        "why": "QA audit BH-03: promo of Piccolo FB10-067. Its picture was FB10-068_p1 (another card's parallel); the exact promo artwork is not confirmed, so none is shown until the build uses the product's own picture"
+      }
+    ]
+  }
+}

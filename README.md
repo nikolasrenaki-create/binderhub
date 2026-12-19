@@ -46,6 +46,35 @@ Card images are linked from each source's image host. Before launch, cache image
 (YGOPRODeck asks apps not to hotlink) and check each source's terms for commercial use.
 Serve the folder over HTTP (`python3 -m http.server`) because the app fetches `data/` files.
 
+## Catalogue checks
+
+Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA audit BH-01, BH-02, BH-03):
+
+- **Rarities** are mapped to one spelling (`CANON_YGO`: “PLatinum Secret Rare” → “Platinum Secret Rare”). Values that are
+  not rarities (print status such as “New”, “Reprint”, “New artwork”, “European debut”; copy counts such as “2”;
+  template words such as “force-SMW”) never reach the site. If the same printing already has a real rarity, the row is a
+  duplicate and is dropped. Otherwise it stays with an empty rarity and is listed in `data/<game>/quarantine.json`, to be
+  checked against the official database (https://www.db.yugioh-card.com/yugiohdb/). No rarity is guessed.
+- **Confirmed corrections** go in `tools/catalogue_overrides.json`, one row per printing, with the official source.
+  If the source changes so that a correction no longer matches, the build stops.
+- **Dragon Ball numbers**: a number is trusted for the official picture only if the number in the product name agrees and
+  no other card in the set has the same number. Promo versions keep their own product picture, never another card's
+  parallel. Doubtful numbers are listed in `quarantine.json` under `review`.
+- **Keys**: when a correction changes a printing's key, `data/<game>/aliases.json` keeps old key → new key. The site
+  reads old keys through it (browser stock, collections, wishlists, listings). `binderhub_setup.sql` moves active
+  listings, their offers and wishlists to the new key. Orders keep the key they were sold under. Old keys that could be
+  several printings are not moved: the owner sees them with `select * from card_key_review;` in the SQL Editor.
+  Price history follows renamed keys.
+
+```
+python3 tools/repair_catalogue.py yugioh     # apply the rules to the published files (no download, prices untouched)
+python3 tools/repair_catalogue.py --check    # are all games clean?
+python3 tools/build_setup.py                 # regenerate binderhub_setup.sql (+ supabase/card_key_aliases.sql)
+```
+
+Tests: `python3 -m unittest discover -s tests`, `node --test "tests/js/*.test.mjs"`, `tests/test_migration.sh` (a throwaway
+local PostgreSQL), and `tests/e2e/*.e2e.mjs` (Playwright). `.github/workflows/tests.yml` runs them all on every push.
+
 ## Accounts: sign up, buy, sell, wishlist
 
 - `js/backend.js`: one interface for accounts, listings, wishlist and orders, with two implementations.
@@ -77,7 +106,14 @@ Actions → Update database → Run workflow), in one transaction. It needs one 
    (forgot it? Project Settings → Database → Reset database password).
 2. GitHub → the repository → Settings → Secrets and variables → Actions → **New repository secret**: name `SUPABASE_DB_URL`, value the URI.
 
-Without the secret the workflow only warns, and the SQL Editor works as before.
+Without the secret the workflow fails (red) and says the database was not updated; run `binderhub_setup.sql` in the SQL
+Editor instead. (It used to pass with only a warning, which hid that the live database was several rounds behind the
+site: QA audit BH-08/BH-09.) `binderhub_setup.sql` is generated: edit `supabase/schema.sql`, then run
+`python3 tools/build_setup.py`, which also adds `supabase/card_key_aliases.sql` (see “Catalogue checks”).
+
+When the database is behind the site, the site asks for each newer column or table once per tab, then uses the older
+query or says the feature “starts with the next site update”. Only PostgREST's “not found” error codes count as
+behind; permission errors and other failures are shown as they are.
 
 ### Emails from binderhub.eu
 

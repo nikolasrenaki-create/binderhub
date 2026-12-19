@@ -20,13 +20,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      - name: binderhub_setup.sql matches supabase/schema.sql
+        run: python3 tools/build_setup.py --check
       - name: Run binderhub_setup.sql
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           if [ -z "$DB" ]; then
-            echo "::warning::SUPABASE_DB_URL is not set, so the database was not updated. Run binderhub_setup.sql in the Supabase SQL Editor, or add the secret."
-            exit 0
+            # Fail (red) rather than pass with a warning: a green tick here used to hide that the live database
+            # was several rounds behind the site, which made features fail for visitors (QA audit BH-08/BH-09).
+            echo "::error::SUPABASE_DB_URL is not set, so the database was NOT updated. Run binderhub_setup.sql in the Supabase SQL Editor, or add the secret."
+            echo "### Database not updated" >> "$GITHUB_STEP_SUMMARY"
+            echo "SUPABASE_DB_URL is not set. Run binderhub_setup.sql in the Supabase SQL Editor, or add the secret, then re-run this workflow." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
           command -v psql >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q postgresql-client; }
           psql "$DB" -q -v ON_ERROR_STOP=1 --single-transaction -f binderhub_setup.sql

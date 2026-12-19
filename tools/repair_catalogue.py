@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Applies tools/catalogue_rules.py to the catalogue files already in data/, without downloading anything or
+touching prices: the same checks every build now runs (QA audit BH-01, BH-02, BH-03).
+
+    python3 tools/repair_catalogue.py yugioh dbsfw     # rewrite those games' files
+    python3 tools/repair_catalogue.py --check          # exit 1 if any game's files would change (used by the tests)
+
+Writes data/<game>/cat.json, img.json, first.json, aliases.json (old key -> new key) and quarantine.json, and moves
+the price history of renamed printings (history/<game>/)."""
+import json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_catalogue as bc, catalogue_rules
+from catalogue_lib import read, GAMES
+
+STRUCT = {"game", "built", "sets", "names", "types", "rars", "vars", "nameType", "blocks", "stride", "c", "alts", "tags", "nameTags", "staples"}
+
+
+def decode(game):
+    """The inputs build_catalogue.write() takes, rebuilt from the published files."""
+    d, rows = read(game)
+    sets = [list(s[:-1]) for s in d["sets"]]                # write() appends the card count to each set
+    pos = {}
+    for si, _ in d["blocks"]:
+        pos.setdefault(si, si)
+    cards, r = [], 0
+    for si, n in d["blocks"]:
+        for _ in range(n):
+            x = rows[r]; r += 1
+            cards.append([x["name"], si, x["number"], x["rarity"], x["version"], x["img"], x["price"], x["type"]])
+    meta = {k: v for k, v in d.items() if k not in STRUCT}
+    if "alts" in d:
+        meta["alts"] = {n: [0] * k for n, k in d["alts"].items()}
+    if "tags" in d:
+        meta["tags"] = {n: [d["tags"][t] for t in ts] for n, ts in zip(d["names"], d["nameTags"]) if ts}
+        meta["_tagOrder"] = d["tags"]
+    if "staples" in d:
+        meta["staples"] = [d["names"][i] for i in d["staples"]]
+    return d, meta, sets, cards
+
+
+def repair(game):
+    d, meta, sets, cards = decode(game)
+    info = bc.write(game, d["game"], meta, sets, cards, prices=False, built=d["built"])
+    path = os.path.join(bc.OUT, "index.json")
+    index = json.load(open(path, encoding="utf-8"))
+    for g in index:
+        if g["key"] == game:
+            g["cards"], g["sets"] = info["cards"], info["sets"]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, indent=1)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--check" in sys.argv:
+        bad = []
+        for g in args or GAMES:
+            _, meta, sets, cards = decode(g)
+            new, rep = catalogue_rules.validate(g, sets, cards)
+            if len(new) != len(cards) or rep["aliases"] or rep["fixed"] or any(a != b for a, b in zip(new, cards)):
+                bad.append(g)
+        if bad:
+            sys.exit("catalogue rules would change: " + ", ".join(bad) + " (run python3 tools/repair_catalogue.py " + " ".join(bad) + ")")
+        print("catalogue files follow the rules")
+        return
+    for g in args:
+        print(g)
+        repair(g)
+
+
+if __name__ == "__main__":
+    main()

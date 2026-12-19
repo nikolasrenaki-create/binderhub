@@ -1,0 +1,36 @@
+-- After binderhub_setup.sql: every object the site calls exists, RLS is on, and the seeded data is intact.
+do $$
+declare missing text; n int;
+begin
+  select string_agg(t, ', ') into missing from unnest(array['shop_events','buy_prefs','notify_prefs','addresses','order_problems',
+    'offers','messages','follows','buyer_reviews','blocks','saved_searches']) t where to_regclass('public.' || t) is null;
+  if missing is not null then raise exception 'missing tables: %', missing; end if;
+  select string_agg(f, ', ') into missing from unnest(array['is_admin','admin_stats','admin_support','admin_set_support','contact_support',
+    'digest_preview','report_problem','answer_problem','escalate_problem','close_problem','admin_problems','admin_decide_problem',
+    'issue_invoice','make_offer','answer_offer','withdraw_offer','send_message','read_messages','set_tracking','follower_count',
+    'rate_buyer','buyer_stats','report_listing','admin_reports','admin_decide_report','save_search','offer_summary','offer_index','apply_card_key_aliases'
+  ]) f where not exists (select 1 from pg_proc where pronamespace = 'public'::regnamespace and proname = f);
+  if missing is not null then raise exception 'missing functions: %', missing; end if;
+  select string_agg(c, ', ') into missing from unnest(array['profiles.pro','profiles.pickup','profiles.pickup_info','listings.lot',
+    'listings.lot_cards','listings.lot_items','listings.photos']) c
+    where not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name || '.' || column_name = c);
+  if missing is not null then raise exception 'missing columns: %', missing; end if;
+  select string_agg(relname::text, ', ') into missing from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity;
+  if missing is not null then raise exception 'tables without row level security: %', missing; end if;
+  if to_regclass('public.profiles') is not null and (select count(*) from public.profiles where id::text like '00000000-0000-0000-0000-00000000000%') > 0 then
+    select count(*) into n from public.listings where card_name = 'PSY-Frame Driver' and quantity = 2 and price = 3.50;
+    if n <> 1 then raise exception 'seeded listing lost (%)', n; end if;
+    select count(*) into n from public.wishlist where card_name = 'Red-Eyes Darkness Dragon';
+    if n <> 1 then raise exception 'seeded wishlist entry lost (%)', n; end if;
+    -- corrected catalogue keys (BH-01/02): listings and wishlists follow; an ambiguous old key stays, for review
+    select count(*) into n from public.listings where card_key = 'RA05|RA05-EN002|Platinum Secret Rare||0';
+    if n <> 1 then raise exception 'listing not moved to the corrected rarity key (%)', n; end if;
+    select count(*) into n from public.wishlist where card_key = 'WCPP|WCPP-EN009|Rare||0' and max_price = 5.00;
+    if n <> 1 then raise exception 'wishlist not moved to the corrected rarity key (%)', n; end if;
+    select count(*) into n from public.listings where card_key = 'CH01|CH01-EN014|New artwork||0';
+    if n <> 1 then raise exception 'ambiguous listing should stay on its key (%)', n; end if;
+    select count(*) into n from public.card_key_review where card_key = 'CH01|CH01-EN014|New artwork||0';
+    if n <> 1 then raise exception 'ambiguous listing missing from card_key_review (%)', n; end if;
+  end if;
+  raise notice 'upgrade check passed';
+end $$;

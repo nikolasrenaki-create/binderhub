@@ -1,0 +1,48 @@
+name: Tests
+# Regression tests from the QA audit of 19 December 2026: catalogue accuracy, the database setup (fresh and
+# upgraded, on a throwaway PostgreSQL, never Supabase), the site against old and new database schemas, and the
+# "For sale" filter in a real browser. Runs on every push and pull request; changes nothing anywhere.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # the upgrade test builds databases from older versions of binderhub_setup.sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Catalogue rules and generated files
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+      - name: Site backend and filters
+        run: node --test "tests/js/*.test.mjs"
+      - name: Database setup, fresh and upgraded
+        env:
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          command -v psql >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q postgresql-client; }
+          tests/test_migration.sh
+      - name: In a browser ("For sale" filter, old database schema)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          node tests/e2e/offer_filter.e2e.mjs
+          node tests/e2e/old_schema.e2e.mjs

@@ -28,10 +28,17 @@ jobs:
         env:
           GAMES: ${{ github.event.inputs.games || 'dbsfw dbsm' }}
         run: python3 tools/build_catalogue.py $GAMES
+      # the build already applies tools/catalogue_rules.py; this stops anything that slipped past it
+      - name: Check the catalogue
+        run: |
+          python3 tools/repair_catalogue.py --check
+          python3 tools/build_setup.py
+          python3 -m unittest tests.test_catalogue -v
+          cat data/*/quarantine.json > /dev/null 2>&1 && echo "::notice::Printings waiting for an official check: see data/<game>/quarantine.json" || true
       - name: Save on the catalogue branch
         env:
           TOKEN: ${{ github.token }}
         run: |
-          git add -A data
+          git add -A data supabase/card_key_aliases.sql binderhub_setup.sql
           git -c user.name="Binderhub catalogue" -c user.email="noreply@github.com" commit -q -m "Catalogue rebuilt $(date -u +%F): ${{ github.event.inputs.games || 'dbsfw dbsm' }}" || echo "nothing changed"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" HEAD:catalogue

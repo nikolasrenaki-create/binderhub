@@ -954,6 +954,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <script src="config.js"></script>
 <script src="js/shipping.js"></script>
 <script src="js/backend.js"></script>
+<script src="js/offers.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1008,7 +1009,7 @@ function attachSpr(d,sp){
 function loadGame(g){
   if(CAT[g])return Promise.resolve(CAT[g]);
   if(loading[g])return loading[g];
-  return loading[g]=Promise.all([getJSON(`data/${g}/cat.json`,(got,total)=>{const est=total||({magic:3.5e6,yugioh:1.7e6,pokemon:5e5,onepiece:1.5e5,dbsfw:4e5,dbsm:1.5e6}[g]);LP[g]=Math.min(99,Math.round(got/est*100));if(g===G&&!CAT[g]&&cq.value.trim())$('#cN').textContent=`Loading all ${GN[g][1]} cards for search… ${LP[g]}%`}),getSpr(g),getInfo(g)]).then(([raw,sp,info])=>{
+  return loading[g]=Promise.all([getJSON(`data/${g}/cat.json`,(got,total)=>{const est=total||({magic:3.5e6,yugioh:1.7e6,pokemon:5e5,onepiece:1.5e5,dbsfw:4e5,dbsm:1.5e6}[g]);LP[g]=Math.min(99,Math.round(got/est*100));if(g===G&&!CAT[g]&&cq.value.trim())$('#cN').textContent=`Loading all ${GN[g][1]} cards for search… ${LP[g]}%`}),getSpr(g),getInfo(g),getAliases(g)]).then(([raw,sp,info,al])=>{
     const t=performance.now(),f=raw.c,k=raw.stride,n=f.length/k,N=raw.names,Rr=raw.rars,V=raw.vars,T=raw.types,NT=raw.nameType;
     const d={...raw,c:null,key:g,cards:new Array(n)};
     let r=0;for(const [si,cnt] of raw.blocks)for(let e=r+cnt;r<e;r++){const j=r*k,ni=f[j];d.cards[r]=[N[ni],si,String(f[j+1]),Rr[f[j+2]],V[f[j+3]],null,f[j+4],T[f[j+5]?f[j+5]-1:NT[ni]],ni]}
@@ -1018,6 +1019,7 @@ function loadGame(g){
     d.order=d.sets.map((s,i)=>i).sort((a,b)=>(d.sets[b][2]||'0').localeCompare(d.sets[a][2]||'0')||b-a);
     d.rank=new Map(d.order.map((i,k)=>[i,k]));const MAIN={magic:['expansion','core','masters','draft innovation'],onepiece:['Booster'],dbsfw:['Booster'],dbsm:['Booster']}[g];
     d.cur0=d.cur=d.order.find(i=>(!d.sets[i][2]||d.sets[i][2]<=today)&&(!MAIN||MAIN.includes(d.sets[i][3])))??d.order[0];
+    d.aliases=al;if(BH.setAliases)BH.setAliases(g,al);
     d.stapleSet=new Set(raw.staples||[]);d.rar=raw.rars.filter(Boolean);d.vars=[...new Set(raw.vars.flatMap(v=>v?v.split(' · '):[]))].slice(0,20);
     attachSpr(d,sp);
     d.prep=performance.now()-t;
@@ -1033,7 +1035,11 @@ function idxStep(d,x,lim){for(;x.i<lim;x.i++){const i=x.i,c=d.cards[i],s=d.sets[
   const b=`${s[0]}|${c[2]}|${c[3]}|${c[4]}`,m=x.seen.get(b)||0;x.seen.set(b,m+1);const k=x.keys[i]=b+'|'+m;
   x.hay[i]=(c[0]+' '+s[0]+' '+c[2]+' '+s[0]+'-'+c[2]+' '+c[4]+(d.nameTags?' '+d.nameTags[c[8]].map(t=>d.tags[t]).join(' '):'')).toLowerCase();
   let a=x.byName.get(c[0]);if(!a)x.byName.set(c[0],a=[]);a.push(i);x.byKey.set(k,i);const nk=(s[0]+'|'+c[2]).toLowerCase();if(!x.byNum.has(nk))x.byNum.set(nk,i);const nn=c[2].toLowerCase();if(!x.byNum.has(nn))x.byNum.set(nn,i)}}
-function idxDone(d,x){d.keys=x.keys;d.hay=x.hay;d.byName=x.byName;d.byNum=x.byNum;d.byKey=x.byKey;return d}
+/* retired keys of corrected printings (data/<game>/aliases.json) open the printing they became; wishlists, stock and
+   collections saved in this browser under an old key keep working. Keys that could be several printings are left out. */
+function getAliases(g){return fetch(`data/${g}/aliases.json`).then(r=>r.ok?r.json():{}).catch(()=>({}))}
+function idxDone(d,x){if(d.aliases)for(const [o,n] of Object.entries(d.aliases))if(typeof n==='string'&&!x.byKey.has(o)&&x.byKey.has(n))x.byKey.set(o,x.byKey.get(n));
+  d.keys=x.keys;d.hay=x.hay;d.byName=x.byName;d.byNum=x.byNum;d.byKey=x.byKey;return d}
 function ensureIdx(d){
   if(d.byKey)return d;
   const x=d.idxX||idxNew(d);d.idxX=null;idxStep(d,x,d.cards.length);return idxDone(d,x);
@@ -1132,13 +1138,17 @@ $('#deckClose').onclick=()=>$('#deckDlg').classList.add('hide');
 $('#deckDlg').addEventListener('click',e=>{if(e.target.id==='deckDlg')$('#deckDlg').classList.add('hide')});
 $('#stapleBtn').onclick=()=>{STAPLE=!STAPLE;shown=PAGE;runQuery();scrollTo({top:0})};
 $('#clrBtn').onclick=()=>{DECK=null;STAPLE=false;PB='';FO=false;AO=false;$('#cRar').value='';shown=PAGE;runQuery()};
-let RCH=[],PB='',FO=false,AO=false,FOWAIT=false,foRun=0,QX=null;
+let RCH=[],PB='',FO=false,AO=false,FOWAIT=false,FOERR=null,foRun=0,QX=null;
+function foRetry(){OIX.clearError(G);runQuery()}
+/* read-only view of the search for automated tests (tests/e2e); only when a test defines window.BH_TEST before load */
+if(window.BH_TEST)window.BH_TEST.search=()=>({game:G,results:results.slice(),wait:FOWAIT,error:FOERR&&FOERR.message,key:i=>ck(view,i),card:i=>view.cards[i]});
 const PBANDS={u1:[0,1],b1:[1,10],b10:[10,50],b50:[50,1e9]},PBL={u1:'Under €1',b1:'€1–10',b10:'€10–50',b50:'€50+'};
 function paintChips(d){const box=$('#chips');if(!box)return;const rar=$('#cRar').value,on=x=>`aria-pressed="${x?'true':'false'}"`;
   box.innerHTML=`<button type="button" data-fo ${on(FO)}>${FOWAIT&&FO?'…':'For sale'}</button><button type="button" data-ao ${on(AO)}>${FOWAIT&&AO?'…':'Accepts offers'}</button>`
     +(d.currency?'<i></i>'+Object.keys(PBANDS).map(k=>`<button type="button" data-pb="${k}" ${on(PB===k)}>${PBL[k]}</button>`).join(''):'')
     +(RCH.length>1||rar?'<i></i>'+RCH.map(r=>{const a=rarBadge(d.key,r).replace(/<[^>]+>/g,'')||r;return `<button type="button" data-rc="${esc(r)}" title="${esc(r)}" translate="no" ${on(rar===r)}>${esc(a)}</button>`}).join(''):'');requestAnimationFrame(()=>tabFade(box))}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-fo')||b.hasAttribute('data-ao'))OIX.clearError(G);
   if(b.hasAttribute('data-fo'))FO=!FO;else if(b.hasAttribute('data-ao'))AO=!AO;else if(b.dataset.pb)PB=PB===b.dataset.pb?'':b.dataset.pb;else if(b.dataset.rc!=null){const r=$('#cRar');r.value=r.value===b.dataset.rc?'':b.dataset.rc}
   shown=PAGE;runQuery()});
 /* card names in other languages (data/<game>/names-<lang>.json, made by tools/build_names.py): a search in the
@@ -1176,16 +1186,20 @@ function runQuery(){
   if(rar&&!RCH.includes(rar))RCH.push(rar);
   if(rar)idx=idx.filter(i=>C[i][3]===rar);
   if(PB&&d.currency){const [a,b]=PBANDS[PB];idx=idx.filter(i=>{const v=refEUR(d,C[i][6]);return v!=null&&v>=a&&v<b})}
-  FOWAIT=false;
-  if(FO||AO){const kOf=i=>d.lk?d.lk[i]:ck(d,i),miss=[...new Set(idx.slice(0,3000).map(kOf).filter(k=>offerOf(G,k)===undefined))];
-    if(miss.length){FOWAIT=true;const g=G,run=++foRun;(async()=>{const m=OFF[g]||(OFF[g]=new Map());for(let a=0;a<miss.length;a+=300){const ks=miss.slice(a,a+300);let r;try{r=await BH.offerSummary(g,ks)}catch(e){r={}}const t=Date.now();ks.forEach(k=>m.set(k,{v:r[k]||null,t}))}if(run===foRun&&g===G&&(FO||AO))runQuery()})()}
-    idx=idx.filter(i=>{const o=offerOf(G,kOf(i));return o&&(!AO||o.ao==null||o.ao>0)})}
+  FOWAIT=false;FOERR=null;
+  /* "For sale" / "Accepts offers": every matching card is checked against one index of the printings for sale
+     (js/offers.js), however many results there are. While it loads the list waits; if it fails, the error shows. */
+  if(FO||AO){const kOf=i=>d.lk?d.lk[i]:ck(d,i),g=G,ix=OIX.get(g);
+    if(ix)idx=BHOffers.filter(idx,kOf,ix,AO);
+    else{FOERR=OIX.error(g);idx=[];
+      if(!FOERR){FOWAIT=true;const run=++foRun;OIX.load(g).then(()=>{},()=>{}).then(()=>{if(run===foRun&&g===G&&(FO||AO))runQuery()})}}}
   paintChips(d);
   results=idx;
   const s=d.sets[d.cur];
   const nl=[DECK!=null?d.tags[DECK]:'',STAPLE?d.stapleLabel:''].filter(Boolean).join(' · ');
   $('#cT').textContent=q?`Results for “${cq.value.trim()}”${nl?' in '+nl:''}`:narrow?nl:s[1];
   $('#cN').textContent=q?`${idx.length.toLocaleString(LOC)} results in all sets`:narrow?`${idx.length.toLocaleString(LOC)} ${idx.length===1?'card':'cards'} · one printing of each, open a card for all`:`${s[0]} · ${idx.length} cards${s[2]?' · '+new Date(s[2]+'T12:00').toLocaleDateString(LOC,{month:'short',year:'numeric'}):''}`;
+  if(FOWAIT)$('#cN').textContent='Checking which cards are for sale…';
   $('#setBtn').textContent=q||narrow?'Browse sets':'Change set';setDeckUI(d);$('#saveQ').classList.toggle('hide',!q||q.length<2);
   renderGrid();
 }
@@ -1198,7 +1212,7 @@ function artHTML(d,i,big){
   return `<div class="art"><div class="fb">${big?`<strong>${esc(c[0])}</strong>`:''}<span class="no">${esc(c[2])}</span></div>${img}</div>`;
 }
 /* short rarity badge on the tile's picture: UC, SR, SCR… (low, mid and high tiers get their own colour) */
-const RAR={Common:'C',Uncommon:'UC',Rare:'R','Super Rare':'SR','Ultra Rare':'UR','Secret Rare':'SCR','Ultimate Rare':'UTR','Ghost Rare':'GR','Gold Rare':'GLR','Gold Secret Rare':'GSR','Ghost/Gold Rare':'GGR','Prismatic Secret Rare':'PSR','Platinum Secret Rare':'PLS','PLatinum Secret Rare':'PLS','Platinum Rare':'PLR','Starlight Rare':'STR',"Collector's Rare":'CR','Quarter Century Secret Rare':'QCR','Ultra Secret Rare':'USR','Extra Secret':'ESR','Extra Secret Rare':'ESR','10000 Secret Rare':'10K','Premium Gold Rare':'PGR',"Ultra Rare (Pharaoh's Rare)":'PHR','Short Print':'SP','Super Short Print':'SSP','Normal Parallel Rare':'NPR','Super Parallel Rare':'SPR','Ultra Parallel Rare':'UPR','Starfoil Rare':'SFR',Starfoil:'SFR','Shatterfoil Rare':'SHR','Mosaic Rare':'MSR','Grand Master Rare':'GMR',
+const RAR={Common:'C',Uncommon:'UC',Rare:'R','Super Rare':'SR','Ultra Rare':'UR','Secret Rare':'SCR','Ultimate Rare':'UTR','Ghost Rare':'GR','Gold Rare':'GLR','Gold Secret Rare':'GSR','Ghost/Gold Rare':'GGR','Prismatic Secret Rare':'PSR','Platinum Secret Rare':'PLS','Platinum Rare':'PLR','Starlight Rare':'STR',"Collector's Rare":'CR','Quarter Century Secret Rare':'QCR','Ultra Secret Rare':'USR','Extra Secret':'ESR','Extra Secret Rare':'ESR','10000 Secret Rare':'10K','Premium Gold Rare':'PGR',"Ultra Rare (Pharaoh's Rare)":'PHR','Short Print':'SP','Super Short Print':'SSP','Normal Parallel Rare':'NPR','Super Parallel Rare':'SPR','Ultra Parallel Rare':'UPR','Starfoil Rare':'SFR',Starfoil:'SFR','Shatterfoil Rare':'SHR','Mosaic Rare':'MSR','Grand Master Rare':'GMR',
   Mythic:'MR',Special:'SP',
   'Rare Holo':'RH',Promo:'PR','Rare Secret':'SCR','Rare Shining':'SHN','Rare Holo EX':'EX','Rare Holo Star':'★','Rare Holo LV.X':'LVX','Rare Prime':'PRM',LEGEND:'LEG','Rare Ultra':'UR','Rare ACE':'ACE','Rare BREAK':'BRK','Rare Holo GX':'GX','Rare Rainbow':'RNB','Rare Prism Star':'PS','Rare Shiny':'SHR','Rare Shiny GX':'SGX','Rare Holo V':'V','Rare Holo VMAX':'VM','Amazing Rare':'AMR','Classic Collection':'CC','Rare Holo VSTAR':'VS','Trainer Gallery Rare Holo':'TG','Radiant Rare':'RAD','Double Rare':'RR','Illustration Rare':'IR','Special Illustration Rare':'SIR','Hyper Rare':'HR','Shiny Rare':'SR','Shiny Ultra Rare':'SSR','ACE SPEC Rare':'ACE','Black White Rare':'BWR','Mega Hyper Rare':'MHR',MEGA_ATTACK_RARE:'MAR','Rare Holo ex':'EX','Holo Rare VMAX':'VM','Holo Rare VSTAR':'VS','Holo Rare V':'V'};
 const RAR_LO=new Set(['C','UC']),RAR_HI=new Set(['SCR','UTR','GR','GSR','GGR','PSR','PLS','STR','CR','QCR','USR','ESR','10K','PGR','SEC','SIR','HR','MHR','BWR','RNB','GMR','MR','SSR','TR','AMR','SHN']);
@@ -1210,8 +1224,8 @@ function rarBadge(g,r){if(!r)return '';const a=g==='onepiece'?(r.length<=3?r:'')
 function tileHTML(d,i,line){const c=d.cards[i],ref=refEUR(d,c[6]),k=d.lk?d.lk[i]:ck(d,i);
   return `<button class="tile" data-i="${i}" data-ck="${esc(k)}"><span class="rbw">${rarBadge(d.key,c[3])}</span>${artHTML(d,i)}<span class="nm">${esc(c[0])}</span><span class="sub"><span>${esc(c[2])}</span>${d.currency&&ref!=null?`<span title="Market trend: ${esc(d.priceNote||'')}${d.currency==='USD'?', converted to euros':''}">Trend <b>${fmt(ref,'EUR')}</b></span>`:''}</span>${c[4]?`<span><span class="tag v">${esc(c[4])}</span></span>`:''}${line?`<span class="sub"><span class="ln">${line}</span></span>`:''}<span class="sub of">${offTxt(offerOf(d.key,k))}</span></button>`}
 /* offers per printing, fetched for the tiles on screen and kept for a minute: OFF[game] = Map(key -> {v, t}) */
-const OFF={},OFF_TTL=60e3;
-function offerOf(g,k){const e=OFF[g]&&OFF[g].get(k);return e&&Date.now()-e.t<OFF_TTL?e.v:undefined}
+const OFF={},OFF_TTL=60e3,OIX=BHOffers.createIndex(g=>BH.offerIndex(g),OFF_TTL);
+function offerOf(g,k){const e=OFF[g]&&OFF[g].get(k);if(e&&Date.now()-e.t<OFF_TTL)return e.v;const ix=OIX.get(g);return ix?ix.get(k)||null:undefined}
 const offTxt=o=>o===undefined?'<span>&nbsp;</span>':o===null?'<span>&nbsp;</span>':`<b class="from">From ${fmt(o.min,'EUR')}</b><span>${o.offers} ${o.offers===1?'offer':'offers'}</span>`;
 let offRun=0;
 async function fillOffers(){const g=G,run=++offRun,tiles=[...document.querySelectorAll('#grid .tile[data-ck],#catGrid .tile[data-ck]')];
@@ -1221,12 +1235,12 @@ async function fillOffers(){const g=G,run=++offRun,tiles=[...document.querySelec
   if(run!==offRun||g!==G)return;
   tiles.forEach(t=>{const o=offerOf(g,t.dataset.ck),el=t.querySelector('.of');if(el&&o!==undefined)el.innerHTML=offTxt(o)})}
 /* a new listing, sale or change shows on the tiles straight away */
-['addListing','updateListing','removeListing','buyCart','checkout','setStatus'].forEach(n=>{const f=BH[n];if(f)BH[n]=function(){for(const g in OFF)delete OFF[g];const r=f.apply(this,arguments);Promise.resolve(r).then(()=>{fillOffers();if(dc&&CAT[dc.g]){fillFrom(dc.g,ck(CAT[dc.g],dc.i));fillPrints(dc.g)}},()=>{});return r}});
+['addListing','updateListing','removeListing','buyCart','checkout','setStatus'].forEach(n=>{const f=BH[n];if(f)BH[n]=function(){for(const g in OFF)delete OFF[g];OIX.invalidate();const r=f.apply(this,arguments);Promise.resolve(r).then(()=>{fillOffers();if(dc&&CAT[dc.g]){fillFrom(dc.g,ck(CAT[dc.g],dc.i));fillPrints(dc.g)}},()=>{});return r}});
 let drawn=0;
 function renderGrid(append){
   const d=view;if(!d)return;
   if(append&&drawn){$('#grid').insertAdjacentHTML('beforeend',results.slice(drawn,shown).map(i=>tileHTML(d,i)).join(''))}
-  else $('#grid').innerHTML=results.slice(0,shown).map(i=>tileHTML(d,i)).join('')||`<div class="empty"><h3>No cards match</h3>Try fewer words, another rarity or another set.</div>`;
+  else $('#grid').innerHTML=results.slice(0,shown).map(i=>tileHTML(d,i)).join('')||(FOWAIT?`<div class="empty"><h3>Checking which cards are for sale…</h3></div>`:FOERR?`<div class="empty"><h3>Could not check which cards are for sale</h3>${esc(FOERR.message||'')}<p><button class="btn" type="button" data-foretry>Try again</button></p></div>`:`<div class="empty"><h3>No cards match</h3>Try fewer words, another rarity or another set.</div>`);
   drawn=Math.min(shown,results.length);fillOffers();
   $('#cInfo').textContent=results.length>shown?`Showing ${drawn.toLocaleString(LOC)} of ${results.length.toLocaleString(LOC)}`:'';
   $('#more').classList.toggle('hide',shown>=results.length);
@@ -1269,7 +1283,7 @@ paintTheme();
 let qt;cq.addEventListener('input',()=>{clearTimeout(sgT);sgT=setTimeout(paintSugg,60);if(CATG)location.hash='cards/all';clearTimeout(qt);qt=setTimeout(()=>{shown=PAGE;if(!$('#setsDlg').classList.contains('hide'))renderSets();runQuery()},120)});
 ['#cRar','#cVar','#cSort'].forEach(s=>$(s).addEventListener('input',()=>{shown=PAGE;runQuery()}));
 $('#more').onclick=()=>{shown+=PAGE;renderGrid(true)};
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;if(BULK){pickTile(b);return}const g=G,i=+b.dataset.i;if(CAT[g])openCard(g,i);else{b.style.opacity=.5;loadGame(g).then(()=>{b.style.opacity='';if(g===G)openCard(g,i)})}});
+$('#grid').addEventListener('click',e=>{if(e.target.closest('[data-foretry]')){foRetry();return}const b=e.target.closest('.tile');if(!b)return;if(BULK){pickTile(b);return}const g=G,i=+b.dataset.i;if(CAT[g])openCard(g,i);else{b.style.opacity=.5;loadGame(g).then(()=>{b.style.opacity='';if(g===G)openCard(g,i)})}});
 
 /* ---------- browse categories: #cards/popular, /new, /upcoming, /deals, /listed ---------- */
 let CATG='',catTok=0;
@@ -1346,7 +1360,9 @@ function renderCat(){
           h+=`<h3 class="gh">Top cards of ${esc(s[1])}<button data-set="${si}">See the set</button></h3>`+L.map(i=>catTile(d,i)).join('');
           }}
       return out(hits.length?`${hits.length} ${hits.length===1?'card':'cards'} with activity on Binderhub`:'',h,note)}
-    if(cat==='lots'){const L=await BH.lots(g).catch(()=>[]);if(tok!==catTok)return;
+    if(cat==='lots'){let L;try{L=await BH.lots(g)}catch(e){if(tok===catTok)out('',empty('Could not load lots',esc(e.message)));return}if(tok!==catTok)return;
+      /* null: this database has no lots yet (binderhub_setup.sql not run again), which is not the same as none for sale */
+      if(L===null)return out('',empty('Lots and bundles are not available yet','<p class="st">They start with the next site update.</p>'),'');
       return out(L.length?`${L.length} ${L.length===1?'lot':'lots'} for sale`:'',L.length?L.map(lotTile).join(''):empty('No lots for sale yet','<p class="st">A lot is many cards sold together for one price.</p><button class="btn" data-act="lotnew">Sell a lot</button>'),L.length?'Postage not included':'')}
     const L=await BH.recentListings(g,500).catch(e=>{out('',empty('Could not load listings',esc(e.message)));return null});
     if(!L||tok!==catTok)return;

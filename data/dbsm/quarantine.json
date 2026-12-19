@@ -1,0 +1,31 @@
+{
+ "review": [
+  {
+   "set": "BT26",
+   "number": "BT26-126",
+   "names": [
+    "Golden Cooler, Golden Fighting Spirit",
+    "Trunks, Escape"
+   ],
+   "problem": "different cards share this number"
+  },
+  {
+   "set": "PR",
+   "number": "P-424",
+   "names": [
+    "Shroom & Salsa, Tag Team of Terror",
+    "Trunks, Future Protector"
+   ],
+   "problem": "different cards share this number"
+  },
+  {
+   "set": "TPR",
+   "number": "P-649",
+   "names": [
+    "Pan, Showing Talent",
+    "SS Son Goku, Journey Through Time"
+   ],
+   "problem": "different cards share this number"
+  }
+ ]
+}

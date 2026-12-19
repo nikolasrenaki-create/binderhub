@@ -1,0 +1,252 @@
+"""Validation and correction rules for catalogue rows, shared by tools/build_catalogue.py (every import) and
+tools/repair_catalogue.py (to correct already published files without a full rebuild). QA audit BH-01, BH-02, BH-03.
+
+A row is [name, set_index, number, rarity, version, img, price, type], as in build_catalogue.py.
+
+validate(game, sets, cards) returns (cards, report):
+  - rarities are mapped to one canonical spelling (CANON_YGO, RARITY_ALIASES);
+  - values that are not rarities at all (print status such as "New" or "Reprint", copy counts such as "2",
+    template words such as "force-SMW") are never published as a rarity: when the same card and number already
+    has a real rarity in the set, the row is only a duplicate of that printing and is dropped; otherwise the row
+    stays with an empty rarity and goes to the quarantine list, to be checked against the official database;
+  - corrections confirmed against an official source (catalogue_overrides.json) are applied;
+  - Fusion World / Masters numbers are checked against the number written in the product name.
+report = {"aliases": {old key: new key or [candidate keys]}, "quarantine": [...], "dropped": [...], "fixed": [...], "review": [...]}
+Old keys are the keys of the uncorrected rows, i.e. the keys existing listings, wishlists and price history use.
+"""
+import json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# Yu-Gi-Oh! TCG rarities, as Konami names them (plus the long-standing names the source uses for the same thing)
+CANON_YGO = {
+    "Common", "Rare", "Super Rare", "Ultra Rare", "Secret Rare", "Ultimate Rare", "Ghost Rare", "Gold Rare", "Gold Secret Rare",
+    "Ghost/Gold Rare", "Premium Gold Rare", "Platinum Rare", "Platinum Secret Rare", "Prismatic Secret Rare", "Starlight Rare",
+    "Collector's Rare", "Quarter Century Secret Rare", "Ultra Secret Rare", "Extra Secret Rare", "10000 Secret Rare",
+    "Starfoil Rare", "Shatterfoil Rare", "Mosaic Rare", "Short Print", "Super Short Print", "Ultra Rare (Pharaoh's Rare)",
+    "Grand Master Rare", "Normal Parallel Rare", "Super Parallel Rare", "Ultra Parallel Rare",
+    "Duel Terminal Normal Parallel Rare", "Duel Terminal Rare Parallel Rare", "Duel Terminal Super Parallel Rare",
+    "Duel Terminal Ultra Parallel Rare", "Duel Terminal Normal Rare Parallel Rare",
+}
+# other spellings of a canonical rarity (compared case-insensitively, spaces collapsed)
+RARITY_ALIASES = {
+    "yugioh": {"starfoil": "Starfoil Rare", "extra secret": "Extra Secret Rare"},
+}
+# source values that are not a rarity: print status, copy counts in a deck list, wiki template words
+NOT_RARITY = re.compile(r"^(\d+|new|reprint|new artwork|new art|(european|oceanian|european & oceanian|north american|worldwide) debut|force-.*)$", re.I)
+
+
+def _norm(s):
+    return " ".join(str(s or "").split()).lower()
+
+
+def canon_rarity(game, r):
+    """(canonical rarity, kind): kind is "ok", "fixed" (spelling corrected), "meta" (not a rarity), "unknown" or "empty"."""
+    if not r:
+        return "", "empty"
+    if game != "yugioh":
+        return r, "ok"
+    if r in CANON_YGO:
+        return r, "ok"
+    n = _norm(r)
+    for c in CANON_YGO:
+        if _norm(c) == n:
+            return c, "fixed"
+    if n in RARITY_ALIASES.get(game, {}):
+        return RARITY_ALIASES[game][n], "fixed"
+    if NOT_RARITY.match(r.strip()):
+        return r, "meta"
+    return r, "unknown"
+
+
+def load_overrides(path=None):
+    path = path or os.path.join(HERE, "catalogue_overrides.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def keys_of(sets, cards):
+    seen, out = {}, []
+    for c in cards:
+        k = f"{sets[c[1]][0]}|{c[2]}|{c[3]}|{c[4]}"
+        n = seen.get(k, 0); seen[k] = n + 1
+        out.append(f"{k}|{n}")
+    return out
+
+
+def _match(o, sets, c):
+    return (sets[c[1]][0] == o["set"] and c[2] == o["number"] and c[0] == o["name"]
+            and (o.get("rarity") is None or c[3] == o["rarity"]) and (o.get("version") is None or c[4] == o["version"]))
+
+
+NAME_NO = re.compile(r"\s*-\s*([A-Z]{1,4}\d{0,3}[A-Z]?-[A-Z]?\d{2,4}[A-Z]?)$")
+
+
+def validate(game, sets, cards, overrides=None):
+    overrides = load_overrides() if overrides is None else overrides
+    ov = overrides.get(game, {})
+    cards = [list(c) for c in cards]
+    old_keys = keys_of(sets, cards)
+    report = {"aliases": {}, "quarantine": [], "dropped": [], "fixed": [], "review": []}
+    used = [False] * len(cards)
+
+    # 1. corrections confirmed against an official source: number, name, rarity, picture of one exact row
+    for o in ov.get("rows", []):
+        hits = [i for i, c in enumerate(cards) if _match(o, sets, c)]
+        done = {**o, "number": o.get("to_number", o["number"]), "name": o.get("to_name", o["name"]),
+                "rarity": o.get("to_rarity", o.get("rarity")), "version": o.get("to_version", o.get("version"))}
+        if not hits and any(_match(done, sets, c) for c in cards):
+            continue                     # already corrected earlier in the build (Dragon Ball: before pictures are chosen)
+        if len(hits) != 1:
+            report["review"].append({"override": o, "problem": f"matches {len(hits)} rows (expected 1): not applied"})
+            continue
+        c = cards[hits[0]]
+        before = list(c)
+        for field, idx in (("to_number", 2), ("to_rarity", 3), ("to_version", 4), ("to_name", 0)):
+            if field in o:
+                c[idx] = o[field]
+        if "to_img" in o:
+            c[5] = o["to_img"] if o["to_img"] is not None else ""
+        used[hits[0]] = True
+        report["fixed"].append({"key": old_keys[hits[0]], "name": before[0], "change": {k: v for k, v in o.items() if k.startswith("to_")},
+                                "source": o.get("source"), "why": o.get("why")})
+
+    # 2. Dragon Ball: a number written in the product name ("Piccolo - FB10-067") must agree with the number field
+    if game in ("dbsfw", "dbsm"):
+        for i, c in enumerate(cards):
+            m = NAME_NO.search(c[0])
+            if m and m.group(1) != c[2] and not used[i]:
+                report["review"].append({"key": old_keys[i], "name": c[0], "problem": f"the name says {m.group(1)}, the number field says {c[2]}"})
+        # different cards sharing one number in one set (spelling variants and judge/championship copies are fine)
+        def words(n):
+            n = re.sub(r"\s*[(\[].*$", "", NAME_NO.sub("", n))       # judge / championship copies: "Raditz (Judge Pack ...)"
+            return frozenset(re.sub(r"[^a-z0-9 ]", " ", n.lower()).split())
+        by = {}
+        for i, c in enumerate(cards):
+            by.setdefault((c[1], c[2]), []).append(i)
+        for (si, no), ix in by.items():
+            ws = list({words(cards[i][0]) for i in ix})
+            far = [(a, b) for k, a in enumerate(ws) for b in ws[k + 1:] if len(a & b) / max(1, len(a | b)) < 0.5]
+            if far:
+                report["review"].append({"set": sets[si][0], "number": no, "names": sorted({cards[i][0] for i in ix}),
+                                         "problem": "different cards share this number"})
+
+    # 3. rarities (Yu-Gi-Oh!): canonical spelling; values that are not rarities are dropped or quarantined
+    drop = set()
+    if game == "yugioh":
+        real, exact = {}, set()
+        for i, c in enumerate(cards):
+            r, kind = canon_rarity(game, c[3])
+            if kind in ("ok", "fixed"):
+                real.setdefault((c[1], c[2], c[0], c[4]), set()).add(r)
+            if kind == "ok":
+                exact.add((c[1], c[2], c[0], c[4], r))
+        for i, c in enumerate(cards):
+            r, kind = canon_rarity(game, c[3])
+            if kind == "fixed" and (c[1], c[2], c[0], c[4], r) in exact:
+                # another spelling of a printing that is already listed under the canonical name: a duplicate
+                drop.add(i)
+                report["dropped"].append({"key": old_keys[i], "set": sets[c[1]][0], "set_name": sets[c[1]][1], "number": c[2], "name": c[0],
+                                          "source_rarity": c[3], "why": f"duplicate of the same printing listed as {r}"})
+            elif kind == "fixed":
+                c[3] = r
+            elif kind in ("meta", "unknown"):
+                sib = real.get((c[1], c[2], c[0], c[4]))
+                entry = {"key": old_keys[i], "set": sets[c[1]][0], "set_name": sets[c[1]][1], "number": c[2], "name": c[0], "source_rarity": c[3]}
+                if kind == "meta" and sib:
+                    drop.add(i)
+                    report["dropped"].append({**entry, "why": "not a rarity; the same printing is already listed as " + ", ".join(sorted(sib))})
+                else:
+                    report["quarantine"].append({**entry, "why": "not a rarity" if kind == "meta" else "unknown rarity", "siblings": sorted(sib or [])})
+                    c[3] = ""
+
+    # 4. keys: every row whose key changed, and every dropped row, maps its old key to the new one
+    keep = [i for i in range(len(cards)) if i not in drop]
+    new_cards = [cards[i] for i in keep]
+    new_keys = keys_of(sets, new_cards)
+    new_of = dict(zip(keep, new_keys))
+    for i in keep:
+        if old_keys[i] != new_of[i]:
+            report["aliases"][old_keys[i]] = new_of[i]
+    for i in drop:
+        c = cards[i]
+        cand = [new_of[j] for j in keep if cards[j][1] == c[1] and cards[j][2] == c[2] and cards[j][0] == c[0] and cards[j][4] == c[4]]
+        r, kind = canon_rarity(game, c[3])
+        if kind == "fixed":                  # another spelling of one printing: exactly that printing
+            cand = [k for j, k in zip(keep, new_keys) if k in cand and cards[j][3] == r] or cand
+        report["aliases"][old_keys[i]] = cand[0] if len(cand) == 1 else cand
+    live = set(new_keys)
+    for k in [k for k in report["aliases"] if k in live]:      # an old key that is now another row's key stays that row's
+        report["review"].append({"key": k, "problem": "old key is reused by another printing; alias not kept", "was": report["aliases"].pop(k)})
+    return new_cards, report
+
+
+def merge_aliases(path, new):
+    """data/<game>/aliases.json keeps every old key ever retired, pointing at today's key."""
+    old = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+    out = dict(old)
+    for k, v in new.items():
+        out[k] = v
+    # follow chains (a -> b, b -> c becomes a -> c)
+    for k, v in list(out.items()):
+        seen = {k}
+        while isinstance(v, str) and v in out and v not in seen:
+            seen.add(v); v = out[v]
+        out[k] = v
+    return dict(sorted(out.items()))
+
+
+def rekey_history(game, aliases, root):
+    """Price history snapshots (history/<game>/*.json.gz) follow renamed keys, so a corrected printing keeps its chart."""
+    import gzip
+    d = os.path.join(root, "history", game)
+    moves = {k: v for k, v in aliases.items() if isinstance(v, str)}
+    if not os.path.isdir(d) or not moves:
+        return 0
+    n = 0
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".json.gz"):
+            continue
+        path = os.path.join(d, f)
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            snap = json.load(fh)
+        hit = [k for k in snap if k in moves]
+        if not hit:
+            continue
+        for k in hit:
+            v = snap.pop(k)
+            snap.setdefault(moves[k], v)
+        with gzip.open(path, "wb") as fh:
+            fh.write(json.dumps(snap, separators=(",", ":"), sort_keys=True).encode())
+        n += len(hit)
+    return n
+
+
+def publish_report(game, report, out_dir, root):
+    """data/<game>/aliases.json (old key -> today's key, kept across builds) and data/<game>/quarantine.json
+    (rows needing a check against the official database), then a summary line. Raises when a confirmed
+    correction no longer matches anything, so a changed source cannot silently undo it."""
+    base = os.path.join(out_dir, game)
+    os.makedirs(base, exist_ok=True)
+    apath = os.path.join(base, "aliases.json")
+    aliases = merge_aliases(apath, report["aliases"])
+    with open(apath, "w", encoding="utf-8") as f:   # always written (also empty): the site loads it for every game
+        json.dump(aliases, f, ensure_ascii=False, indent=0, sort_keys=True)
+    qpath = os.path.join(base, "quarantine.json")
+    q = {k: report[k] for k in ("quarantine", "dropped", "fixed", "review") if report[k]}
+    if q:
+        with open(qpath, "w", encoding="utf-8") as f:
+            json.dump(q, f, ensure_ascii=False, indent=1)
+    elif os.path.exists(qpath):
+        os.remove(qpath)
+    moved = rekey_history(game, report["aliases"], root)
+    print(f"  checked: {len(report['fixed'])} corrected, {len(report['dropped'])} duplicates dropped, {len(report['quarantine'])} quarantined, "
+          f"{len(report['review'])} to review, {len(report['aliases'])} keys renamed ({moved} price history entries moved)")
+    stale = [r for r in report["review"] if "override" in r]
+    if stale:
+        raise SystemExit(f"{game}: {len(stale)} confirmed corrections in tools/catalogue_overrides.json no longer match the source: {stale}")

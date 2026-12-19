@@ -24,8 +24,14 @@
   const cleanShipping = v => v == null ? null : window.BHShip.clean(v);
   const PROFILE_FIELDS = ['username', 'country', 'bio', 'country_code', 'shipping', 'away', 'away_until', 'pickup', 'pickup_info'];
   const PUBLIC_PROFILE_OLD = 'id,username,country,bio,created_at', PUBLIC_PROFILE_R9 = PUBLIC_PROFILE_OLD + ',away,away_until', PUBLIC_PROFILE = PUBLIC_PROFILE_R9 + ',pro,pickup,pickup_info';
-  // a column the database does not have yet (binderhub_setup.sql not run again)
-  const noCol = e => /column|away|pickup|schema cache/i.test((e && e.message) || '');
+  /* Schema compatibility. The site can be newer than the database (binderhub_setup.sql not run again yet).
+     PostgREST and PostgreSQL say exactly what is missing with an error code, so only those codes count as
+     "not there yet"; anything else (permissions, a failed check, a network error) is a genuine failure and is
+     passed on. The message test is only for errors that come without a code. */
+  const MISSING_COL = new Set(['PGRST204', '42703']);                   // unknown column (in the schema cache / in SQL)
+  const MISSING_OBJ = new Set(['PGRST202', 'PGRST205', '42P01', '42883', 'PGRST200']); // function, table, relation, embed
+  const errCode = e => (e && e.code) || '';
+  const noCol = e => MISSING_COL.has(errCode(e)) || (!errCode(e) && /column .* does not exist|Could not find the '[^']+' column/i.test((e && e.message) || ''));
   /* store pickup (professional sellers) and lots: the same rules as schema.sql */
   const checkPickup = p => {
     if (p.pickup_info !== undefined) { p.pickup_info = String(p.pickup_info || '').trim() || null; if (p.pickup_info && p.pickup_info.length > 500) fail('Keep the store details under 500 characters') }
@@ -117,7 +123,9 @@
     checkPhotos(photos || []); return [body, want];
   };
   const checkNote = n => { n = (n || '').trim(); if (n.length > 1000) fail('Keep it under 1,000 characters'); return n || null };
-  const notYet = e => /schema cache|does not exist|Could not find|function|relation/i.test((e && e.message) || '');
+  // a table, function or column the database does not have yet; never a permission error or a raised exception
+  const notYet = e => MISSING_OBJ.has(errCode(e)) || noCol(e) ||
+    (!errCode(e) && /Could not find the (function|table)|(relation|function) .* does not exist/i.test((e && e.message) || ''));
   // a seller's short note on a listing
   const cleanLNote = n => { n = String(n || '').trim().replace(/\s+/g, ' '); if (n.length > 200) fail('Keep the note under 200 characters'); return n || null };
   // events at a store: the same rules as public.shop_events in schema.sql
@@ -144,6 +152,24 @@
     if (p.from && p.from.length) out.from = [...new Set(p.from)].filter(x => /^[A-Z]{2}$/.test(x)).slice(0, 40);
     return out;
   };
+  /* Corrected catalogue printings (data/<game>/aliases.json): listings saved under a retired key still count for
+     the printing it became, also before the database has moved them (binderhub_setup.sql, apply_card_key_aliases). */
+  const ALIAS = {}, OLDS = {};
+  const setAliases = (game, map) => {
+    ALIAS[game] = {}; OLDS[game] = {};
+    for (const [o, n] of Object.entries(map || {})) if (typeof n === 'string') { ALIAS[game][o] = n; (OLDS[game][n] = OLDS[game][n] || []).push(o) }
+  };
+  const withOld = (game, keys) => { const o = OLDS[game]; if (!o) return keys; const out = [...keys]; keys.forEach(k => (o[k] || []).forEach(x => out.push(x))); return out };
+  const newKey = (game, k) => (ALIAS[game] && ALIAS[game][k]) || k;
+  // offer summaries {key: {min, offers, copies, ao}} with retired keys added into the key they became
+  const foldSum = (game, sum) => {
+    if (!ALIAS[game]) return sum; const out = {};
+    for (const [k, v] of Object.entries(sum)) {
+      const t = newKey(game, k), o = out[t];
+      out[t] = o ? { min: Math.min(o.min, v.min), offers: o.offers + v.offers, copies: o.copies + v.copies, ao: o.ao == null || v.ao == null ? null : o.ao + v.ao } : { ...v };
+    }
+    return out;
+  };
   const checkListing = r => {
     if (!(r.price >= 0.02 && r.price <= 100000)) fail('Price must be between €0.02 and €100,000');
     if (!(Number.isInteger(r.quantity) && r.quantity >= 0 && r.quantity <= 9999)) fail('Quantity must be 0 to 9,999');
@@ -163,8 +189,31 @@
       if (/'(first_ed|signed|altered)' column/.test(m)) return new Error('First edition, signed and altered can be used after the next site update');
       return new Error(m.replace(/^.*?exception:\s*/i, ''));
     };
-    const q = async p => { const { data, error } = await p; if (error) throw nice(error); return data };
+    // keep the database's error code on the friendly error, so callers can tell "not there yet" from a real failure
+    const tag = (e, x) => { if (e && e.code) x.code = e.code; if (e && e.details) x.details = e.details; if (e && e.code && notYet(e)) x.notYet = true; return x };
+    const q = async p => { const { data, error } = await p; if (error) throw tag(error, notYet(error) && !noCol(error) ? new Error('This feature starts with the next site update') : nice(error)); return data };
     const uid = () => me ? me.id : fail('Sign in first');
+    /* What this database lacks, remembered for the tab's session, so an unsupported column or table is asked
+       for once and not on every card opened. Reset by reloading in a new tab after binderhub_setup.sql runs. */
+    const CAPS_KEY = 'bh-caps:' + (cfg.supabaseUrl || '');
+    let caps = {}; try { caps = JSON.parse(sessionStorage.getItem(CAPS_KEY)) || {} } catch (e) { }
+    const setCap = (k, v) => { if (caps[k] === v) return; caps[k] = v; try { sessionStorage.setItem(CAPS_KEY, JSON.stringify(caps)) } catch (e) { } };
+    // run newer() unless the database is known to lack `cap`; when it turns out to lack it, remember and use older()
+    // (while the first such request is out, others for the same feature wait for its answer instead of failing too)
+    const probing = {};
+    async function compat(cap, newer, older) {
+      if (caps[cap] === undefined && probing[cap]) await probing[cap];
+      if (caps[cap] !== false) {
+        let done; const first = caps[cap] === undefined && !probing[cap];
+        if (first) probing[cap] = new Promise(r => done = r);
+        try { const r = await newer(); setCap(cap, true); return r }
+        catch (e) { if (!notYet(e)) throw e; setCap(cap, false) }
+        finally { if (first) { delete probing[cap]; done() } }
+      }
+      return older();
+    }
+    // a background extra (badges, counts) that must not break the page: logged, not shown, and never a missing feature
+    const soft = (fallback, what) => e => { if (!notYet(e)) console.warn('Binderhub: could not load ' + what, e); return fallback };
     function load() {
       return ready || (ready = new Promise((res, rej) => {
         if (window.supabase) return res();
@@ -188,7 +237,7 @@
       return j;
     }
     const api = {
-      mode: 'supabase', LANGS, providers: cfg.providers || [], apiBase: API_BASE, payments: !!cfg.payments, feePercent: cfg.feePercent ?? 3,
+      mode: 'supabase', setAliases, LANGS, providers: cfg.providers || [], apiBase: API_BASE, payments: !!cfg.payments, feePercent: cfg.feePercent ?? 3,
       async init(onChange) {
         await load();
         sb.auth.onAuthStateChange((ev, session) => {
@@ -228,40 +277,41 @@
         catch (e) { if (/duplicate|unique/i.test(e.message)) fail('That username is taken'); if ('pickup' in row && /pickup/i.test(e.message) && /column|schema/i.test(e.message)) fail('Store pickup starts with the next site update'); throw e }
       },
       async cardListings(game, key) {
-        const get = f => q(sb.from('listings').select('*, seller:profiles(' + f + ')').eq('game', game).eq('card_key', key).eq('status', 'active').gt('quantity', 0).order('price').limit(50));
-        return get('username,country,pro,pickup').catch(e => { if (!noCol(e)) throw e; return get('username,country') });
+        const ks = withOld(game, [key]);
+        const get = f => q(sb.from('listings').select('*, seller:profiles(' + f + ')').eq('game', game).in('card_key', ks).eq('status', 'active').gt('quantity', 0).order('price').limit(50));
+        return compat('r10', () => get('username,country,pro,pickup'), () => get('username,country'));
       },
       /* stores with pickup, events at stores, buying preferences */
       async stores() {
-        try { return await q(sb.from('profiles').select('id,username,country,country_code,pickup_info,created_at').eq('pro', true).eq('pickup', true).order('username').limit(1000)) }
-        catch (e) { if (noCol(e)) return []; throw e }
+        return compat('r10', () => q(sb.from('profiles').select('id,username,country,country_code,pickup_info,created_at').eq('pro', true).eq('pickup', true).order('username').limit(1000)), () => [])
       },
       async events(seller) {
         let qq = sb.from('shop_events').select('*, seller:profiles(username,country,country_code,pickup_info)').gte('starts_at', new Date(Date.now() - 3 * 36e5).toISOString()).order('starts_at').limit(300);
         if (seller) qq = qq.eq('seller_id', seller);
-        try { return await q(qq) } catch (e) { if (notYet(e)) return []; throw e }
+        return compat('shop_events', () => q(qq), () => []);
       },
-      async addEvent(e) { const row = { ...cleanEvent(e), seller_id: uid() }; try { return await q(sb.from('shop_events').insert(row).select().single()) } catch (x) { if (notYet(x)) fail('Events start with the next site update'); throw x } },
+      async addEvent(e) { const row = { ...cleanEvent(e), seller_id: uid() }; return compat('shop_events', () => q(sb.from('shop_events').insert(row).select().single()), () => fail('Events start with the next site update')) },
       async removeEvent(id) { await q(sb.from('shop_events').delete().eq('id', id).eq('seller_id', uid())) },
-      async buyPrefs() { if (!me) return null; try { const r = await q(sb.from('buy_prefs').select('prefs').eq('user_id', uid()).maybeSingle()); return r ? r.prefs : null } catch (e) { return null } },
-      async saveBuyPrefs(p) { const prefs = cleanPrefs(p); try { await q(sb.from('buy_prefs').upsert({ user_id: uid(), prefs })) } catch (e) { if (!notYet(e)) throw e } return prefs },
-      /* lots: newest first per game; the lots that list a card; one listing with its seller */
+      // null: nothing saved, or the database has no buying preferences yet (they then stay in this browser)
+      async buyPrefs() { if (!me) return null; const r = await compat('buy_prefs', () => q(sb.from('buy_prefs').select('prefs').eq('user_id', uid()).maybeSingle()), () => null).catch(soft(null, 'buying preferences')); return r ? r.prefs : null },
+      async saveBuyPrefs(p) { const prefs = cleanPrefs(p); await compat('buy_prefs', () => q(sb.from('buy_prefs').upsert({ user_id: uid(), prefs })), () => null); return prefs },
+      /* lots: newest first per game; the lots that list a card; one listing with its seller.
+         lots() answers null when the database has no lots yet (not the same as "no lots for sale"), and throws on a real failure. */
       async lots(game) {
-        try { return await q(sb.from('listings').select('*, seller:profiles(username,country,pro,pickup)').eq('game', game).eq('lot', true).eq('status', 'active').gt('quantity', 0).order('created_at', { ascending: false }).limit(200)) }
-        catch (e) { if (noCol(e)) return []; throw e }
+        return compat('r10', () => q(sb.from('listings').select('*, seller:profiles(username,country,pro,pickup)').eq('game', game).eq('lot', true).eq('status', 'active').gt('quantity', 0).order('created_at', { ascending: false }).limit(200)), () => null);
       },
       async lotsWith(game, name) {
-        try { return await q(sb.from('listings').select('id,card_name,lot_cards,price,photos,seller_id').eq('game', game).eq('lot', true).eq('status', 'active').gt('quantity', 0).contains('lot_items', [name]).order('price').limit(10)) }
-        catch (e) { return [] }
+        return compat('r10', () => q(sb.from('listings').select('id,card_name,lot_cards,price,photos,seller_id').eq('game', game).eq('lot', true).eq('status', 'active').gt('quantity', 0).contains('lot_items', [name]).order('price').limit(10)), () => [])
+          .catch(soft([], 'lots with this card'));
       },
       async listing(id) {
         const get = f => q(sb.from('listings').select('*, seller:profiles(' + f + ')').eq(String(id).startsWith('lot:') ? 'card_key' : 'id', String(id).startsWith('lot:') ? String(id) : +id).limit(1).maybeSingle());
-        return get('username,country,pro,pickup,pickup_info').catch(e => { if (!noCol(e)) throw e; return get('username,country') });
+        return compat('r10', () => get('username,country,pro,pickup,pickup_info'), () => get('username,country'));
       },
-      async addLot(r) { const row = { ...cleanLot(r), seller_id: uid() }; try { return await q(sb.from('listings').insert(row).select().single()) } catch (e) { if (noCol(e)) fail('Lots start with the next site update'); throw e } },
+      async addLot(r) { const row = { ...cleanLot(r), seller_id: uid() }; return compat('r10', () => q(sb.from('listings').insert(row).select().single()), () => fail('Lots start with the next site update')) },
       /* browse categories */
       /* owner dashboard: only accounts in the admins table (the database refuses everyone else) */
-      async isAdmin() { if (!uid()) return false; try { return !!(await q(sb.rpc('is_admin'))) } catch (e) { return false } },
+      async isAdmin() { if (!me) return false; return !!(await compat('admins', () => q(sb.rpc('is_admin')), () => false).catch(soft(false, 'admin status'))) },
       async adminStats(days) { return q(sb.rpc('admin_stats', { p_days: days })) },
       async adminSupport(status) { return q(sb.rpc('admin_support', { p_status: status || null })) },
       async adminSetSupport(id, status) { await q(sb.rpc('admin_set_support', { p_id: +id, p_status: status })) },
@@ -278,8 +328,29 @@
       },
       /* cheapest offer and number of offers for up to 300 printings: {card_key: {min, offers, copies}} */
       async offerSummary(game, keys) {
-        const rows = await q(sb.rpc('offer_summary', { p_game: game, p_keys: keys.slice(0, 300) }));
-        return Object.fromEntries(rows.map(r => [r.card_key, { min: +r.min_price, offers: r.offers, copies: r.copies, ao: r.offerable ?? null }]))
+        const ks = withOld(game, keys.slice(0, 300)), out = {};
+        for (let i = 0; i < ks.length; i += 300) {
+          const rows = await q(sb.rpc('offer_summary', { p_game: game, p_keys: ks.slice(i, i + 300) }));
+          rows.forEach(r => out[r.card_key] = { min: +r.min_price, offers: r.offers, copies: r.copies, ao: r.offerable ?? null });
+        }
+        return foldSum(game, out);
+      },
+      /* every printing of a game that has at least one active listing: {card_key: {min, offers, copies, ao}}.
+         One call (offer_index), or, on a database without it, the active listings read page by page. Used by the
+         "For sale" / "Accepts offers" filters, which must see every matching card, not only the first few thousand. */
+      async offerIndex(game) {
+        const sum = r => ({ min: +r.min_price, offers: r.offers, copies: r.copies, ao: r.offerable ?? null });
+        return foldSum(game, await compat('offer_index', async () => {
+          const out = {}; for (let from = 0; from < 200000; from += 1000) {
+            const rows = await q(sb.rpc('offer_index', { p_game: game }).range(from, from + 999)); rows.forEach(r => out[r.card_key] = sum(r)); if (rows.length < 1000) break;
+          } return out;
+        }, async () => {
+          const out = {}; for (let from = 0; from < 200000; from += 1000) {
+            const rows = await q(sb.from('listings').select('id,card_key,price,quantity,accepts_offers').eq('game', game).eq('status', 'active').gt('quantity', 0).order('id').range(from, from + 999));
+            rows.forEach(l => { const o = out[l.card_key] || (out[l.card_key] = { min: Infinity, offers: 0, copies: 0, ao: 0 }); o.min = Math.min(o.min, +l.price); o.offers++; o.copies += l.quantity; if (l.accepts_offers !== false) o.ao++ });
+            if (rows.length < 1000) break;
+          } return out;
+        }));
       },
       async popular(game) { return (await q(sb.rpc('popular_cards', { p_game: game, p_days: 30, p_limit: 48 }))).map(r => ({ ...r, score: +r.score })) },
       async recentListings(game, limit) {
@@ -330,35 +401,35 @@
       emails: !!cfg.emails,
       async mailPrefs() {
         const get = f => q(sb.from('notify_prefs').select(f).eq('user_id', uid()).maybeSingle());
-        // email_digest: null when the database has no weekly email yet
-        try { return { email_alerts: true, email_orders: true, email_digest: true, lang: null, ...((await get('email_alerts,email_orders,email_digest,lang')) || {}) } }
-        catch (e) { try { return { email_alerts: true, email_orders: true, lang: null, ...((await get('email_alerts,email_orders,lang')) || {}), email_digest: null } } catch (x) { return null } }
+        // email_digest: null when the database has no weekly email yet; null for all when it has no notify_prefs
+        return compat('notify_prefs', () => compat('digest', async () => ({ email_alerts: true, email_orders: true, email_digest: true, lang: null, ...((await get('email_alerts,email_orders,email_digest,lang')) || {}) }),
+          async () => ({ email_alerts: true, email_orders: true, lang: null, ...((await get('email_alerts,email_orders,lang')) || {}), email_digest: null })), () => null);
       },
       async saveMailPrefs(p) { await q(sb.from('notify_prefs').upsert({ ...pick(p, ['email_alerts', 'email_orders', 'email_digest', 'lang']), user_id: uid() })) },
-      async digestPreview() { try { return await q(sb.rpc('digest_preview')) } catch (e) { if (notYet(e)) fail('The weekly email starts with the next site update'); throw e } },
+      async digestPreview() { return compat('digest', () => q(sb.rpc('digest_preview')), () => fail('The weekly email starts with the next site update')) },
       /* postal address: undefined while the database has no addresses yet */
       async address() {
-        try { return await q(sb.from('addresses').select('*').eq('user_id', uid()).maybeSingle()) } catch (e) { if (notYet(e)) return undefined; throw e }
+        return compat('addresses', () => q(sb.from('addresses').select('*').eq('user_id', uid()).maybeSingle()), () => undefined);
       },
       async saveAddress(a) {
         const r = cleanAddress(a);
-        try { return await q(sb.from('addresses').upsert({ ...r, user_id: uid() }).select().single()) } catch (e) { if (notYet(e)) fail('Addresses can be saved after the next site update'); throw e }
+        return compat('addresses', () => q(sb.from('addresses').upsert({ ...r, user_id: uid() }).select().single()), () => fail('Addresses can be saved after the next site update'));
       },
       /* problems with an order (both sides see their own) */
       async problems() {
-        try { return await q(sb.from('order_problems').select('*').or(`buyer_id.eq.${uid()},seller_id.eq.${uid()}`).order('created_at', { ascending: false }).limit(300)) } catch (e) { if (notYet(e)) return []; throw e }
+        return compat('order_problems', () => q(sb.from('order_problems').select('*').or(`buyer_id.eq.${uid()},seller_id.eq.${uid()}`).order('created_at', { ascending: false }).limit(300)), () => []);
       },
       async reportProblem(orderId, reason, body, want, photos) {
         const [b, w] = checkProblem(reason, body, want, photos);
-        try { return await q(sb.rpc('report_problem', { p_order: +orderId, p_reason: reason, p_body: b, p_want: w, p_photos: photos || [] })) } catch (e) { if (notYet(e)) fail('Problems can be reported after the next site update. Use Contact support for now'); throw e }
+        return compat('order_problems', () => q(sb.rpc('report_problem', { p_order: +orderId, p_reason: reason, p_body: b, p_want: w, p_photos: photos || [] })), () => fail('Problems can be reported after the next site update. Use Contact support for now'));
       },
       async answerProblem(id, accept, note) { return q(sb.rpc('answer_problem', { p_id: +id, p_accept: !!accept, p_note: checkNote(note) })) },
       async escalateProblem(id) { return q(sb.rpc('escalate_problem', { p_id: +id })) },
       async closeProblem(id) { return q(sb.rpc('close_problem', { p_id: +id })) },
-      async adminProblems(status) { try { return await q(sb.rpc('admin_problems', { p_status: status || 'active' })) } catch (e) { if (notYet(e)) return []; throw e } },
+      async adminProblems(status) { return compat('order_problems', () => q(sb.rpc('admin_problems', { p_status: status || 'active' })), () => []) },
       async adminDecideProblem(id, refund, note) { return q(sb.rpc('admin_decide_problem', { p_id: +id, p_refund: +(+refund).toFixed(2), p_note: checkNote(note) })) },
       /* invoices: one per parcel, made the first time either side opens it */
-      async invoice(orderId) { try { return await q(sb.rpc('issue_invoice', { p_order: +orderId })) } catch (e) { if (notYet(e)) fail('Invoices start with the next site update'); throw e } },
+      async invoice(orderId) { return compat('invoices', () => q(sb.rpc('issue_invoice', { p_order: +orderId })), () => fail('Invoices start with the next site update')) },
       async removeListing(id) { await q(sb.from('listings').update({ status: 'removed' }).eq('id', id)) },
       async wishlist() { return q(sb.from('wishlist').select('*').eq('user_id', uid()).order('created_at', { ascending: false })) },
       async addWish(r) { await q(sb.from('wishlist').upsert({ ...pick(r, [...CARD_FIELDS, 'max_price']), user_id: uid() })) },
@@ -393,10 +464,10 @@
         return { root, orders: os, msgs, role: o.buyer_id === me_ ? 'buyer' : 'seller', other: o.buyer_id === me_ ? o.seller?.username : o.buyer?.username };
       },
       async sendMessage(orderId, body) { return q(sb.rpc('send_message', { p_order: +orderId, p_body: checkMsg(body) })) },
-      async readMessages(orderId) { try { await q(sb.rpc('read_messages', { p_order: +orderId })) } catch (e) { } },
+      async readMessages(orderId) { await compat('messages', () => q(sb.rpc('read_messages', { p_order: +orderId })), () => null).catch(soft(null, 'message read marks')) },
       async unreadMessages() {
-        if (!me) return {}; let rows = [];
-        try { rows = await q(sb.from('messages').select('order_id').is('read_at', null).neq('sender_id', me.id).limit(1000)) } catch (e) { return {} }
+        if (!me) return {};
+        const rows = await compat('messages', () => q(sb.from('messages').select('order_id').is('read_at', null).neq('sender_id', me.id).limit(1000)), () => []).catch(soft([], 'unread messages'));
         const out = {}; rows.forEach(r => out[r.order_id] = (out[r.order_id] || 0) + 1); return out;
       },
       // the postal presets the database charges by (falls back to the file before shipping_data.sql is loaded)
@@ -409,7 +480,7 @@
         ids = [...new Set(ids)].filter(Boolean).slice(0, 1000); const out = {};
         for (let i = 0; i < ids.length; i += 100) {
           const get = f => q(sb.from('profiles').select(f).in('id', ids.slice(i, i + 100)));
-          (await get('id,country_code,shipping,pro,pickup,pickup_info').catch(e => { if (!noCol(e)) throw e; return get('id,country_code,shipping') }))
+          (await compat('r10', () => get('id,country_code,shipping,pro,pickup,pickup_info'), () => get('id,country_code,shipping')))
             .forEach(p => out[p.id] = { country: p.country_code, shipping: p.shipping, pickup: !!(p.pro && p.pickup), pickup_info: p.pickup_info || null });
         }
         return out;
@@ -453,35 +524,35 @@
         return out;
       },
       async sellerReviews(id) { return q(sb.from('reviews').select('stars,comment,created_at,card_name,buyer:profiles!reviews_buyer_id_fkey(username)').eq('seller_id', id).order('created_at', { ascending: false }).limit(50)) },
-      async sellerProfile(id) { const get = f => q(sb.from('profiles').select(f).eq('id', id).single()); return get(PUBLIC_PROFILE).catch(e => { if (!noCol(e)) throw e; return get(PUBLIC_PROFILE_R9) }).catch(e => { if (!noCol(e)) throw e; return get(PUBLIC_PROFILE_OLD) }) },
+      async sellerProfile(id) { const get = f => q(sb.from('profiles').select(f).eq('id', id).single()); return compat('r10', () => get(PUBLIC_PROFILE), () => compat('away', () => get(PUBLIC_PROFILE_R9), () => get(PUBLIC_PROFILE_OLD))) },
       async sellerByName(name) {
         if (!USER_RE.test(name || '')) return null; const get = f => q(sb.from('profiles').select(f).ilike('username', name.replace(/_/g, '\\_')).maybeSingle());
         // a database without holiday mode yet (binderhub_setup.sql not run again) has no away columns
-        return get(PUBLIC_PROFILE).catch(e => { if (!noCol(e)) throw e; return get(PUBLIC_PROFILE_R9) }).catch(e => { if (!noCol(e)) throw e; return get(PUBLIC_PROFILE_OLD) });
+        return compat('r10', () => get(PUBLIC_PROFILE), () => compat('away', () => get(PUBLIC_PROFILE_R9), () => get(PUBLIC_PROFILE_OLD)));
       },
       async sellerListings(id) { return q(sb.from('listings').select('*').eq('seller_id', id).eq('status', 'active').gt('quantity', 0).order('created_at', { ascending: false }).limit(500)) },
       async leaveReview(orderId, stars, comment) { checkReview(stars, comment); return q(sb.rpc('leave_review', { p_order: orderId, p_stars: stars, p_comment: comment || '' })) },
       /* the seller rates the buyer; buyer ratings are public */
-      async rateBuyer(orderId, stars, comment) { checkReview(stars, comment); try { return await q(sb.rpc('rate_buyer', { p_order: +orderId, p_stars: stars, p_comment: comment || '' })) } catch (e) { if (notYet(e)) fail('Buyer ratings start with the next site update'); throw e } },
-      async buyerReviewsGiven() { try { return await q(sb.from('buyer_reviews').select('order_id,stars,comment').eq('seller_id', uid())) } catch (e) { return [] } },
+      async rateBuyer(orderId, stars, comment) { checkReview(stars, comment); return compat('buyer_reviews', () => q(sb.rpc('rate_buyer', { p_order: +orderId, p_stars: stars, p_comment: comment || '' })), () => fail('Buyer ratings start with the next site update')) },
+      async buyerReviewsGiven() { return compat('buyer_reviews', () => q(sb.from('buyer_reviews').select('order_id,stars,comment').eq('seller_id', uid())), () => []).catch(soft([], 'buyer ratings')) },
       async buyerStats(ids) {
         const out = {}; ids = [...new Set(ids)].filter(Boolean).slice(0, 200);
         if (!ids.length) return out;
-        try { (await q(sb.rpc('buyer_stats', { p_ids: ids }))).forEach(r => out[r.buyer_id] = { rating: r.rating === null ? null : +r.rating, ratings: r.ratings, parcels: r.parcels }) } catch (e) { }
+        (await compat('buyer_reviews', () => q(sb.rpc('buyer_stats', { p_ids: ids })), () => []).catch(soft([], 'buyer ratings'))).forEach(r => out[r.buyer_id] = { rating: r.rating === null ? null : +r.rating, ratings: r.ratings, parcels: r.parcels });
         return out;
       },
-      async buyerReviews(id) { try { return await q(sb.from('buyer_reviews').select('stars,comment,created_at,seller:profiles!buyer_reviews_seller_id_fkey(username)').eq('buyer_id', id).order('created_at', { ascending: false }).limit(50)) } catch (e) { return [] } },
+      async buyerReviews(id) { return compat('buyer_reviews', () => q(sb.from('buyer_reviews').select('stars,comment,created_at,seller:profiles!buyer_reviews_seller_id_fkey(username)').eq('buyer_id', id).order('created_at', { ascending: false }).limit(50)), () => []).catch(soft([], 'buyer ratings')) },
       /* blocking members */
-      async blocks() { if (!me) return []; try { return await q(sb.from('blocks').select('blocked_id, created_at, member:profiles!blocks_blocked_id_fkey(username)').eq('blocker_id', uid()).order('created_at', { ascending: false })) } catch (e) { if (notYet(e)) return undefined; throw e } },
-      async block(id) { const me_ = uid(); if (id === me_) fail('That is you'); try { await q(sb.from('blocks').insert({ blocked_id: id })) } catch (e) { if (notYet(e)) fail('Blocking starts with the next site update'); if (!/duplicate|unique/i.test(e.message)) throw e } },
+      async blocks() { if (!me) return []; return compat('blocks', () => q(sb.from('blocks').select('blocked_id, created_at, member:profiles!blocks_blocked_id_fkey(username)').eq('blocker_id', uid()).order('created_at', { ascending: false })), () => undefined) },
+      async block(id) { const me_ = uid(); if (id === me_) fail('That is you'); try { await compat('blocks', () => q(sb.from('blocks').insert({ blocked_id: id })), () => fail('Blocking starts with the next site update')) } catch (e) { if (!/duplicate|unique/i.test(e.message)) throw e } },
       async unblock(id) { await q(sb.from('blocks').delete().eq('blocker_id', uid()).eq('blocked_id', id)) },
       /* reporting a listing; the owner decides */
-      async reportListing(id, reason, body) { uid(); body = checkReport(reason, body); try { return await q(sb.rpc('report_listing', { p_listing: +id, p_reason: reason, p_body: body })) } catch (e) { if (notYet(e)) fail('Reports start with the next site update. Use Contact support for now'); throw e } },
-      async adminReports(status) { try { return await q(sb.rpc('admin_reports', { p_status: status || 'open' })) } catch (e) { if (notYet(e)) return undefined; throw e } },
+      async reportListing(id, reason, body) { uid(); body = checkReport(reason, body); return compat('listing_reports', () => q(sb.rpc('report_listing', { p_listing: +id, p_reason: reason, p_body: body })), () => fail('Reports start with the next site update. Use Contact support for now')) },
+      async adminReports(status) { return compat('listing_reports', () => q(sb.rpc('admin_reports', { p_status: status || 'open' })), () => undefined) },
       async adminDecideReport(listingId, remove, note) { return q(sb.rpc('admin_decide_report', { p_listing: +listingId, p_remove: !!remove, p_note: (note || '').trim().slice(0, 300) || null })) },
       /* saved searches */
-      async savedSearches() { if (!me) return []; try { return await q(sb.from('saved_searches').select('*').eq('user_id', uid()).order('created_at', { ascending: false })) } catch (e) { if (notYet(e)) return undefined; throw e } },
-      async saveSearch(s) { uid(); const c = cleanSearch(s); try { return await q(sb.rpc('save_search', { p_game: c.game, p_q: c.q, p_names: c.names, p_set: c.set_code, p_max: c.max_price, p_cond: c.min_cond, p_lang: c.lang, p_first_ed: c.first_ed })) } catch (e) { if (notYet(e)) fail('Saved searches start with the next site update'); throw e } },
+      async savedSearches() { if (!me) return []; return compat('saved_searches', () => q(sb.from('saved_searches').select('*').eq('user_id', uid()).order('created_at', { ascending: false })), () => undefined) },
+      async saveSearch(s) { uid(); const c = cleanSearch(s); return compat('saved_searches', () => q(sb.rpc('save_search', { p_game: c.game, p_q: c.q, p_names: c.names, p_set: c.set_code, p_max: c.max_price, p_cond: c.min_cond, p_lang: c.lang, p_first_ed: c.first_ed })), () => fail('Saved searches start with the next site update')) },
       async deleteSearch(id) { await q(sb.from('saved_searches').delete().eq('id', +id).eq('user_id', uid())) },
       /* two-step sign-in with an authenticator app (Supabase Auth TOTP) */
       async mfaStatus() {
@@ -608,7 +679,7 @@
     const set = u => { const was = me && me.id; me = u ? { id: u.id, email: u.email } : null; try { u ? localStorage.setItem(SES, u.id) : localStorage.removeItem(SES); if (!u || localStorage.getItem(AAL) !== u.id) localStorage.removeItem(AAL) } catch (e) { } return was };
     const fresh = () => { db = read() || db };
     const api = {
-      mode: 'demo', LANGS, providers: cfg.providers || [], apiBase: API_BASE,
+      mode: 'demo', setAliases, LANGS, providers: cfg.providers || [], apiBase: API_BASE,
       async init(onChange) {
         cb = onChange; let id = null; try { id = localStorage.getItem(SES) } catch (e) { }
         const u = db.users.find(x => x.id === id); set(u || null); return me;
@@ -647,7 +718,8 @@
         Object.assign(u, row); save(); return pub(u);
       },
       async cardListings(game, key) {
-        fresh(); return db.listings.filter(l => l.game === game && l.card_key === key && vis(l) && l.quantity > 0)
+        const ks = new Set(withOld(game, [key]));
+        fresh(); return db.listings.filter(l => l.game === game && ks.has(l.card_key) && vis(l) && l.quantity > 0)
           .sort((a, b) => a.price - b.price).slice(0, 50).map(l => ({ ...l, seller: prof(l.seller_id) }));
       },
       async stores() { fresh(); return db.users.filter(u => u.pickup && proOf(u.id)).map(u => ({ id: u.id, username: u.username, country: u.country || null, country_code: u.country_code || null, pickup_info: u.pickup_info || null, created_at: u.created_at })).sort((a, b) => a.username.localeCompare(b.username)) },
@@ -669,13 +741,22 @@
         db.listings.push(l); searchAlerts(l, null); followAlerts([l]); save(); return l;
       },
       async offerSummary(game, keys) {
-        fresh(); const want = new Set(keys.slice(0, 300)), out = {};
+        fresh(); const want = new Set(withOld(game, keys.slice(0, 300))), out = {};
         for (const l of db.listings) {
           if (l.game !== game || !vis(l) || !(l.quantity > 0) || !want.has(l.card_key)) continue;
           const r = out[l.card_key] || (out[l.card_key] = { min: l.price, offers: 0, copies: 0, ao: 0 });
           r.min = Math.min(r.min, l.price); r.offers++; r.copies += l.quantity; if (l.accepts_offers !== false) r.ao++;
         }
-        return out;
+        return foldSum(game, out);
+      },
+      async offerIndex(game) {
+        fresh(); const out = {};
+        for (const l of db.listings) {
+          if (l.game !== game || !vis(l) || !(l.quantity > 0) || l.lot) continue;
+          const r = out[l.card_key] || (out[l.card_key] = { min: l.price, offers: 0, copies: 0, ao: 0 });
+          r.min = Math.min(r.min, l.price); r.offers++; r.copies += l.quantity; if (l.accepts_offers !== false) r.ao++;
+        }
+        return foldSum(game, out);
       },
       /* owner dashboard, the same numbers as admin_stats in schema.sql. In demo mode the data is the visitor's own, so any signed-in visitor may see it */
       async isAdmin() { return !!uid() },

@@ -1232,6 +1232,22 @@ $$;
 revoke all on function public.offer_summary(text, text[]) from public;
 grant execute on function public.offer_summary(text, text[]) to anon, authenticated;
 
+-- Every printing of a game that is for sale, with the same numbers as offer_summary. The search filters
+-- "For sale" and "Accepts offers" use it so they see every matching card in one call (not only the first
+-- few thousand). Its size is bounded by the active listings, not by the catalogue; lots are left out.
+drop function if exists public.offer_index(text);
+create or replace function public.offer_index(p_game text)
+returns table (card_key text, min_price numeric, offers int, copies int, offerable int)
+language sql stable set search_path = public as $$
+  select l.card_key, min(l.price), count(*)::int, sum(l.quantity)::int, count(*) filter (where l.accepts_offers)::int
+  from public.listings l
+  where l.game = p_game and l.status = 'active' and l.quantity > 0 and l.card_key not like 'lot:%'
+  group by l.card_key
+  order by l.card_key;
+$$;
+revoke all on function public.offer_index(text) from public;
+grant execute on function public.offer_index(text) to anon, authenticated;
+
 -- ---------- owner dashboard ----------
 -- Who may see site-wide numbers. Nobody can add themselves from the site: there is no insert policy.
 -- Add the owner once in the SQL Editor (it runs as the database owner):
@@ -2563,3 +2579,64 @@ begin
     execute format('alter table public.%I add constraint %I check (game in (''yugioh'', ''pokemon'', ''magic'', ''onepiece'', ''dbsfw'', ''dbsm''))', t, t || '_game_check');
   end loop;
 end $$;
+
+-- ---------- corrected catalogue printings (QA audit BH-01, BH-02, BH-03) ----------
+-- When a catalogue correction changes a printing's key (set|number|rarity|version|n), the old key is kept here
+-- (from data/<game>/aliases.json, see supabase/card_key_aliases.sql) and active listings, their open offers and
+-- wishlists are moved to the new key, so they stay on the right card. Orders are records of what was sold and
+-- keep the key they were sold under; the site reads old keys through the same aliases. An old key that could be
+-- one of several printings (new_key null, candidates listed) is not moved: card_key_review lists who has one.
+create table if not exists public.card_key_aliases (
+  game text not null check (game in ('yugioh', 'pokemon', 'magic', 'onepiece', 'dbsfw', 'dbsm')),
+  old_key text not null check (length(old_key) <= 300),
+  new_key text check (length(new_key) <= 300),
+  candidates text[],
+  created_at timestamptz not null default now(),
+  primary key (game, old_key),
+  check (new_key is not null or candidates is not null)
+);
+alter table public.card_key_aliases enable row level security;
+revoke all on public.card_key_aliases from anon, authenticated;
+grant select on public.card_key_aliases to anon, authenticated;
+drop policy if exists "aliases are public" on public.card_key_aliases;
+create policy "aliases are public" on public.card_key_aliases for select using (true);
+
+-- moves rows from old keys to new ones; safe to run again (nothing left to move the second time)
+create or replace function public.apply_card_key_aliases() returns table (moved_from text, rows_moved int)
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  update public.listings l set card_key = a.new_key,
+         number = case when l.number = split_part(a.old_key, '|', 2) then split_part(a.new_key, '|', 2) else l.number end
+    from public.card_key_aliases a
+   where a.new_key is not null and l.game = a.game and l.card_key = a.old_key;
+  get diagnostics n = row_count; moved_from := 'listings'; rows_moved := n; return next;
+  update public.offers o set card_key = a.new_key
+    from public.card_key_aliases a
+   where a.new_key is not null and o.game = a.game and o.card_key = a.old_key;
+  get diagnostics n = row_count; moved_from := 'offers'; rows_moved := n; return next;
+  -- a member who already wishes for the new printing keeps that row (and the lower price limit of the two)
+  update public.wishlist w set max_price = least(w.max_price, o.max_price)
+    from public.wishlist o join public.card_key_aliases a on a.game = o.game and a.old_key = o.card_key and a.new_key is not null
+   where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key and o.max_price is not null;
+  delete from public.wishlist o using public.card_key_aliases a
+   where a.new_key is not null and o.game = a.game and o.card_key = a.old_key
+     and exists (select 1 from public.wishlist w where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key);
+  update public.wishlist w set card_key = a.new_key,
+         number = case when w.number = split_part(a.old_key, '|', 2) then split_part(a.new_key, '|', 2) else w.number end
+    from public.card_key_aliases a
+   where a.new_key is not null and w.game = a.game and w.card_key = a.old_key;
+  get diagnostics n = row_count; moved_from := 'wishlist'; rows_moved := n; return next;
+end $$;
+revoke all on function public.apply_card_key_aliases() from public, anon, authenticated;
+
+-- for the owner (SQL editor): listings and wishlists on an old key that could be one of several printings
+create or replace view public.card_key_review with (security_invoker = true) as
+  select 'listing' as kind, l.id::text as id, l.seller_id as user_id, l.game, l.card_key, l.card_name, a.candidates
+    from public.listings l join public.card_key_aliases a on a.game = l.game and a.old_key = l.card_key
+   where a.new_key is null and l.status = 'active'
+  union all
+  select 'wishlist', null, w.user_id, w.game, w.card_key, w.card_name, a.candidates
+    from public.wishlist w join public.card_key_aliases a on a.game = w.game and a.old_key = w.card_key
+   where a.new_key is null;
+revoke all on public.card_key_review from public, anon, authenticated;

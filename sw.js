@@ -1,7 +1,7 @@
 /* Binderhub service worker: lets the installed app open quickly and work offline with what it has seen.
    Network first, so prices and listings are always current when online; the saved copy is used only offline.
    Other sites (the database, card images, payments) are never touched. */
-const CACHE = 'bh-v1', SHELL = ['./', 'index.html', 'config.js', 'js/i18n.js', 'js/backend.js', 'manifest.webmanifest', 'icons/icon-192.png'];
+const CACHE = 'bh-v1', SHELL = ['./', 'index.html', 'config.js', 'js/i18n.js', 'js/backend.js', 'js/offers.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
 self.addEventListener('fetch', e => {

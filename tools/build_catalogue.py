@@ -19,6 +19,8 @@ Usage: python3 tools/build_catalogue.py [--cache DIR] [--offline] [game ...]
 """
 import argparse, datetime, gzip, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue_rules
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data")
@@ -302,7 +304,7 @@ def dragonball(cache, offline, category, kind):
             no = ext(p, "Number")
             if not no:      # boxes, packs and decks have no number
                 continue
-            name, var = re.sub(rf"\s+-\s+{re.escape(no)}\b", "", p.get("name") or "").strip(), []
+            name, var = re.sub(rf"\s*-\s*{re.escape(no)}\b", "", p.get("name") or "").strip(), []
             while (m := DBS_VARIANT.search(name)) and m.group(1) != "Mini":
                 var.insert(0, m.group(1)); name = name[:m.start()].strip()
             sub = pr.get(p["productId"], {})
@@ -321,8 +323,34 @@ def dragonball(cache, offline, category, kind):
         sets.append([code, nm, (g.get("publishedOn") or "")[:10], series])
         rows.append(cards)
     imgs = official(fw_images if kind == "fw" else masters_images, kind)
+    # Corrections confirmed against the official list (tools/catalogue_overrides.json) come first, so the picture is
+    # chosen by the right number. Then a number is trusted for the official picture only when it is consistent:
+    # the number written in the product name agrees, and no other card in the set has the same number (QA audit BH-03).
+    fixes = catalogue_rules.load_overrides().get("dbsfw" if kind == "fw" else "dbsm", {}).get("rows", [])
+    for si, cards in enumerate(rows):
+        for k, c in enumerate(cards):
+            for o in fixes:
+                if sets[si][0] == o["set"] and c[2] == o["number"] and c[1] == o["name"] and o.get("rarity", c[3]) == c[3] and o.get("version", c[4]) == c[4]:
+                    c = list(c)
+                    c[2], c[1] = o.get("to_number", c[2]), o.get("to_name", c[1])
+                    cards[k] = tuple(c)
+    def doubtful(cards):
+        out, by = set(), {}
+        for c in cards:
+            m = catalogue_rules.NAME_NO.search(c[1])
+            if m and m.group(1) != c[2]:
+                out.add(c[0])
+            by.setdefault(c[2].upper(), set()).add(re.sub(r"\s*[(\[].*$", "", c[1]).lower())
+        for c in cards:
+            if len(by[c[2].upper()]) > 1:
+                out.add(c[0])
+        return out
     out = []
     for si, cards in enumerate(rows):
+        bad = doubtful(cards)
+        if bad:
+            print(f"  {sets[si][0]}: {len(bad)} printings with a doubtful number keep TCGplayer's picture")
+        promo = sets[si][3] == "Promo"
         if kind == "fw":
             # parallels: the special versions of a number take the official _p1, _p2 ... in TCGplayer's order
             by_no = {}
@@ -335,7 +363,9 @@ def dragonball(cache, offline, category, kind):
                 for c in vs:
                     if not c[4] and no in imgs:
                         pic[c[0]] = imgs[no]
-                if len(special) == len(pars):
+                # parallels by order only in the card's own set: a promo version (event packs, judge packs) is not
+                # known to be any particular official parallel, so it keeps its own product picture
+                if len(special) == len(pars) and not promo:
                     for c, k in zip(special, pars):
                         pic[c[0]] = imgs[k]
         else:
@@ -345,7 +375,7 @@ def dragonball(cache, offline, category, kind):
             pic = {c[0]: imgs[c[2].upper()] for c in cards
                    if c[2].upper() in imgs and (count[c[2].upper()] == 1 or not c[4])}
         for c in cards:
-            out.append([c[1], si, c[2], c[3], c[4], pic.get(c[0]) or str(c[0]), c[5], c[6]])
+            out.append([c[1], si, c[2], c[3], c[4], (None if c[0] in bad else pic.get(c[0])) or str(c[0]), c[5], c[6]])
     name = "Dragon Ball Super Fusion World" if kind == "fw" else "Dragon Ball Super Card Game (Masters)"
     meta = {"source": "TCGCSV (TCGplayer)", "sourceUrl": "https://tcgcsv.com", "currency": "USD",
             "priceNote": "TCGplayer market price, via TCGCSV", "fullName": name}
@@ -398,7 +428,7 @@ def dump(path, obj):
     return os.path.getsize(path)
 
 
-def write(key, title, meta, sets, cards):
+def write(key, title, meta, sets, cards, prices=True, built=None):
     """Write the files the app loads, all under data/<key>/:
     cat.json    compact catalogue: names, types, rarities and versions stored once, rows as indexes
     first.json  the default set only, for an instant first screen
@@ -406,6 +436,10 @@ def write(key, title, meta, sets, cards):
     hist/s<set>.json, movers.json    price history per set and the week's biggest movers (tools/update_prices.py)
     The price history itself is kept as daily snapshots in history/<key>/ (not served)."""
     cards.sort(key=natural)
+    # validation (tools/catalogue_rules.py): canonical rarities, no non-rarity values, confirmed corrections,
+    # old keys of corrected printings kept as aliases so listings, wishlists and price history still find them
+    cards, report = catalogue_rules.validate(key, sets, cards)
+    catalogue_rules.publish_report(key, report, OUT, ROOT)
     counts = [0] * len(sets)
     for c in cards:
         counts[c[1]] += 1
@@ -432,17 +466,19 @@ def write(key, title, meta, sets, cards):
             blocks.append([c[1], 1])
     meta = dict(meta)
     alts = meta.pop("alts", None)
-    tags, staples = meta.pop("tags", None), meta.pop("staples", None)
+    tags, staples, tag_order = meta.pop("tags", None), meta.pop("staples", None), meta.pop("_tagOrder", None)
     out = os.path.join(OUT, key)
     if os.path.isdir(os.path.join(out, "hist")):  # the other files are rewritten; sets.json is build_setinfo.py's
         import shutil; shutil.rmtree(os.path.join(out, "hist"))
-    doc = {"game": title, "built": TODAY, **meta, "sets": sets, **{t: list(d) for t, d in tabs.items()}, "nameType": name_type,
+    doc = {"game": title, "built": built or TODAY, **meta, "sets": sets, **{t: list(d) for t, d in tabs.items()}, "nameType": name_type,
            "blocks": blocks, "stride": 6, "c": flat}
     if alts:
         doc["alts"] = {n: len(v) for n, v in alts.items()}
     names = list(tabs["names"])
     if tags:  # decks: archetypes (Yu-Gi-Oh!) or types (One Piece), per card name
         tl = sorted({t for v in tags.values() for t in v}, key=lambda t: (t.lower(), t))
+        if tag_order and set(tag_order) >= set(tl):   # tools/repair_catalogue.py: keep the published order
+            tl = [t for t in tag_order if t in set(tl)]
         ti = {t: i for i, t in enumerate(tl)}
         doc["tags"] = tl
         doc["nameTags"] = [[ti[t] for t in tags.get(n, [])] for n in names]
@@ -452,15 +488,15 @@ def write(key, title, meta, sets, cards):
     size = dump(os.path.join(out, "cat.json"), doc)
     dump(os.path.join(out, "img.json"), [c[5] for c in cards])
     si = default_set(key, sets)
-    dump(os.path.join(out, "first.json"), {"built": TODAY, "set": si, "info": sets[si], "currency": meta.get("currency"),
+    dump(os.path.join(out, "first.json"), {"built": built or TODAY, "set": si, "info": sets[si], "currency": meta.get("currency"),
                                            "rows": [[i, *c] for i, c in enumerate(cards) if c[1] == si]})
     # price history: one snapshot per day in history/<key>/, then the served prices, history slices and movers
-    if meta.get("currency"):
+    if meta.get("currency") and prices:
         import update_prices
         update_prices.record(key, TODAY, {k: c[6] for c, k in zip(cards, keys) if c[6] is not None})
         update_prices.apply(key)
     print(f"  {title}: {len(sets)} sets, {len(cards)} printings, catalogue {size / 1e6:.1f} MB")
-    return {"key": key, "game": title, "sets": len(sets), "cards": len(cards), "built": TODAY, "source": meta["source"], "currency": meta.get("currency")}
+    return {"key": key, "game": title, "sets": len(sets), "cards": len(cards), "built": built or TODAY, "source": meta["source"], "currency": meta.get("currency")}
 
 
 def main():

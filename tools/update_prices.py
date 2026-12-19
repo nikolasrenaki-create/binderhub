@@ -34,9 +34,24 @@ def snapshots(game):
     return sorted(os.path.basename(p)[:10] for p in glob.glob(os.path.join(HISTORY, game, "????-??-??.json.gz")))
 
 
+def aliases(game):
+    """Retired printing keys -> today's key (data/<game>/aliases.json, written by the catalogue checks)."""
+    p = os.path.join(DATA, game, "aliases.json")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return {k: v for k, v in json.load(f).items() if isinstance(v, str)}
+
+
 def read(game, date):
+    """One day's prices, with retired keys read as today's, so a corrected printing keeps its history."""
     with gzip.open(os.path.join(HISTORY, game, date + ".json.gz"), "rt", encoding="utf-8") as f:
-        return json.load(f)
+        snap = json.load(f)
+    moves = aliases(game)
+    for k in [k for k in snap if k in moves]:
+        v = snap.pop(k)
+        snap.setdefault(moves[k], v)
+    return snap
 
 
 def record(game, date, prices):
@@ -59,6 +74,7 @@ def fetch(game):
     print(title)
     meta, sets, cards = fn(os.path.join(ROOT, ".cache"), False)
     cards.sort(key=bc.natural)
+    cards, _ = bc.catalogue_rules.validate(game, sets, cards)   # the same printings and keys as the catalogue
     keys = bc.row_keys(sets, cards)
     record(game, bc.TODAY, {k: c[6] for c, k in zip(cards, keys) if c[6] is not None})
 

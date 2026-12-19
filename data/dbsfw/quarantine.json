@@ -1,0 +1,43 @@
+{
+ "fixed": [
+  {
+   "key": "FB12|FB12-112|C||0",
+   "name": "Contingency Plan",
+   "change": {
+    "to_number": "FB12-120",
+    "to_img": "FB12-120.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-120",
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-112"
+   ],
+   "why": "QA audit BH-03: TCGplayer gives FB12-112, which is Frieza; Contingency Plan (Extra, Black, C) is FB12-120"
+  },
+  {
+   "key": "FB10|FB10-068|R||0",
+   "name": "Piccolo - FB10-067",
+   "change": {
+    "to_number": "FB10-067",
+    "to_name": "Piccolo",
+    "to_img": "FB10-067.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
+   ],
+   "why": "QA audit BH-03: the product is Piccolo FB10-067 (R); FB10-068 is a different Piccolo (UC) with other artwork"
+  },
+  {
+   "key": "DBSFW_TPR|FB10-068|R|Limited Pack 26-27 WAVE2|0",
+   "name": "Piccolo - FB10-067",
+   "change": {
+    "to_number": "FB10-067",
+    "to_name": "Piccolo",
+    "to_img": null
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
+   ],
+   "why": "QA audit BH-03: promo of Piccolo FB10-067. Its picture was FB10-068_p1 (another card's parallel); the exact promo artwork is not confirmed, so none is shown until the build uses the product's own picture"
+  }
+ ]
+}
