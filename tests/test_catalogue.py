@@ -127,6 +127,21 @@ class PublishedNames(unittest.TestCase):
         live = {r["key"] for r in rs}
         self.assertTrue(all(v in live for v in al.values() if isinstance(v, str)))
 
+    def test_pictures_confirmed_by_variant(self):
+        # Bandai's detail pages: <no> is the booster card, <no>_p1 the release event (or WAVE2 promo) version
+        rs = rows("dbsfw")
+        img = {r["key"]: r["img"] for r in rs}
+        for no in ("FB11-100", "FB11-107", "FB11-109", "FB11-117"):
+            k = [r["key"] for r in rs if r["number"] == no and r["set"] == "FB11"][0]
+            self.assertEqual(img[k], f"{no}.webp")
+            k = [r["key"] for r in rs if r["number"] == no and r["set"] == "FB11_PR"][0]
+            self.assertEqual(img[k], f"{no}_p1.webp")
+        self.assertEqual(img["FB11|FB11-113|R||0"], "FB11-113.webp")
+        self.assertEqual(img["FB10|FB10-050|UC||0"], "FB10-050.webp")
+        self.assertEqual(img["FB10_PR|FB10-050|UC||0"], "FB10-050_p1.webp")
+        self.assertEqual(img["DBSFW_TPR|FB10-067|R|Limited Pack 26-27 WAVE2|0"], "FB10-067_p1.webp")
+        self.assertNotIn("review", load("data/dbsfw/quarantine.json"), "nothing left to check")
+
     def test_masters_numbers(self):
         rs = rows("dbsm")
         self.assertFalse([r["key"] for r in rs if r["number"] != r["number"].upper() or r["number"].startswith("BT0-")])

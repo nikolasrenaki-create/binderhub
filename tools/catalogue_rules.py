@@ -100,6 +100,7 @@ def validate(game, sets, cards, overrides=None):
     used = [False] * len(cards)
     drop, dup_of = set(), {}
 
+    par_review, img_ok = [], set()
     # 0. Dragon Ball: card numbers are upper case (Bandai's "BT26-016", not "Bt26-016", QA audit BH-05), and words
     # of the publisher's name that an older parser moved into the version go back into the name (BH-04)
     if game in ("dbsfw", "dbsm"):
@@ -116,8 +117,8 @@ def validate(game, sets, cards, overrides=None):
                 c[4] = " · ".join(terms)
                 if re.fullmatch(re.escape(c[2]) + r"_p\d+\.\w+", c[5] or ""):
                     # its picture was chosen as a special version's parallel: not confirmed for this printing
-                    report["review"].append({"key": old_keys[i], "name": c[0], "img": c[5],
-                                             "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"})
+                    # (listed for review below unless a confirmed correction sets its picture)
+                    par_review.append(i)
             if c != before:
                 report["fixed"].append({"key": old_keys[i], "name": before[0],
                                         "change": {k: v for k, v, w in (("to_number", c[2], before[2]), ("to_name", c[0], before[0]), ("to_version", c[4], before[4])) if v != w},
@@ -149,10 +150,19 @@ def validate(game, sets, cards, overrides=None):
         if "to_img" in o:
             c[5] = o["to_img"] if o["to_img"] is not None else ""
         used[hits[0]] = True
+        if "to_img" in o:
+            img_ok.add(hits[0])
+        if c == before:
+            continue                     # already as confirmed (a correction that only confirms a value, or applied before)
         if "to_name" in o and o["to_name"] != before[0]:
             report["names"][before[0]] = o["to_name"]
         report["fixed"].append({"key": old_keys[hits[0]], "name": before[0], "change": {k: v for k, v in o.items() if k.startswith("to_")},
                                 "source": o.get("source"), "why": o.get("why")})
+
+    for i in par_review:
+        if i not in img_ok:
+            report["review"].append({"key": old_keys[i], "name": cards[i][0], "img": cards[i][5],
+                                     "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"})
 
     # 2. Dragon Ball: a number written in the product name ("Piccolo - FB10-067") must agree with the number field
     if game in ("dbsfw", "dbsm"):

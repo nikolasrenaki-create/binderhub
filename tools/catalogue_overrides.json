@@ -36,11 +36,143 @@
         "version": "Limited Pack 26-27 WAVE2",
         "to_number": "FB10-067",
         "to_name": "Piccolo",
-        "to_img": null,
+        "to_img": "FB10-067_p1.webp",
         "source": [
-          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067&p=_p1"
         ],
-        "why": "QA audit BH-03: promo of Piccolo FB10-067. Its picture was FB10-068_p1 (another card's parallel); the exact promo artwork is not confirmed, so none is shown until the build uses the product's own picture"
+        "why": "QA audit BH-03: promo of Piccolo FB10-067. Bandai's FB10-067_p1 is the Limited Pack 26-27 WAVE2 version (its picture was FB10-068_p1, another card's parallel)"
+      },
+      {
+        "set": "FB11",
+        "number": "FB11-100",
+        "name": "Fasha (Great Ape)",
+        "rarity": "C",
+        "version": "",
+        "to_img": "FB11-100.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-100"
+        ],
+        "why": "QA audit BH-04: Bandai's FB11-100 picture is the booster card; the row showed FB11-100_p1, which Bandai lists as the release event version"
+      },
+      {
+        "set": "FB11_PR",
+        "number": "FB11-100",
+        "name": "Fasha (Great Ape)",
+        "rarity": "C",
+        "version": "",
+        "to_img": "FB11-100_p1.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-100&p=_p1"
+        ],
+        "why": "QA audit BH-04: confirmed; Bandai lists FB11-100_p1 as the release event version"
+      },
+      {
+        "set": "FB11",
+        "number": "FB11-107",
+        "name": "Tora (Great Ape)",
+        "rarity": "UC",
+        "version": "",
+        "to_img": "FB11-107.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-107"
+        ],
+        "why": "QA audit BH-04: Bandai's FB11-107 picture is the booster card; the row showed FB11-107_p1, which Bandai lists as the release event version"
+      },
+      {
+        "set": "FB11_PR",
+        "number": "FB11-107",
+        "name": "Tora (Great Ape)",
+        "rarity": "UC",
+        "version": "",
+        "to_img": "FB11-107_p1.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-107&p=_p1"
+        ],
+        "why": "QA audit BH-04: confirmed; Bandai lists FB11-107_p1 as the release event version"
+      },
+      {
+        "set": "FB11",
+        "number": "FB11-109",
+        "name": "Borgos (Great Ape)",
+        "rarity": "C",
+        "version": "",
+        "to_img": "FB11-109.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-109"
+        ],
+        "why": "QA audit BH-04: Bandai's FB11-109 picture is the booster card; the row showed FB11-109_p1, which Bandai lists as the release event version"
+      },
+      {
+        "set": "FB11_PR",
+        "number": "FB11-109",
+        "name": "Borgos (Great Ape)",
+        "rarity": "C",
+        "version": "",
+        "to_img": "FB11-109_p1.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-109&p=_p1"
+        ],
+        "why": "QA audit BH-04: confirmed; Bandai lists FB11-109_p1 as the release event version"
+      },
+      {
+        "set": "FB11",
+        "number": "FB11-117",
+        "name": "Shugesh (Great Ape)",
+        "rarity": "C",
+        "version": "",
+        "to_img": "FB11-117.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-117"
+        ],
+        "why": "QA audit BH-04: Bandai's FB11-117 picture is the booster card; the row showed FB11-117_p1, which Bandai lists as the release event version"
+      },
+      {
+        "set": "FB11_PR",
+        "number": "FB11-117",
+        "name": "Shugesh (Great Ape)",
+        "rarity": "C",
+        "version": "",
+        "to_img": "FB11-117_p1.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-117&p=_p1"
+        ],
+        "why": "QA audit BH-04: confirmed; Bandai lists FB11-117_p1 as the release event version"
+      },
+      {
+        "set": "FB10",
+        "number": "FB10-050",
+        "name": "Son Gohan (Great Ape)",
+        "rarity": "UC",
+        "version": "",
+        "to_img": "FB10-050.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-050"
+        ],
+        "why": "QA audit BH-04: Bandai's FB10-050 picture is the booster card; the row showed FB10-050_p1, which Bandai lists as the release event version"
+      },
+      {
+        "set": "FB10_PR",
+        "number": "FB10-050",
+        "name": "Son Gohan (Great Ape)",
+        "rarity": "UC",
+        "version": "",
+        "to_img": "FB10-050_p1.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-050&p=_p1"
+        ],
+        "why": "QA audit BH-04: confirmed; Bandai lists FB10-050_p1 as the release event version"
+      },
+      {
+        "set": "FB11",
+        "number": "FB11-113",
+        "name": "Bardock (Great Ape)",
+        "rarity": "R",
+        "version": "",
+        "to_img": "FB11-113.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-113"
+        ],
+        "why": "QA audit BH-04: Bandai's FB11-113 picture is the booster card (no other version exists); the row showed TCGplayer's product photo"
       }
     ]
   },

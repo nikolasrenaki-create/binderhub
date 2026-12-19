@@ -131,74 +131,78 @@
    "change": {
     "to_number": "FB10-067",
     "to_name": "Piccolo",
-    "to_img": null
+    "to_img": "FB10-067_p1.webp"
    },
    "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067&p=_p1"
    ],
-   "why": "QA audit BH-03: promo of Piccolo FB10-067. Its picture was FB10-068_p1 (another card's parallel); the exact promo artwork is not confirmed, so none is shown until the build uses the product's own picture"
-  }
- ],
- "review": [
+   "why": "QA audit BH-03: promo of Piccolo FB10-067. Bandai's FB10-067_p1 is the Limited Pack 26-27 WAVE2 version (its picture was FB10-068_p1, another card's parallel)"
+  },
   {
    "key": "FB11|FB11-100|C|Great Ape|0",
    "name": "Fasha (Great Ape)",
-   "img": "FB11-100_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+   "change": {
+    "to_img": "FB11-100.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-100"
+   ],
+   "why": "QA audit BH-04: Bandai's FB11-100 picture is the booster card; the row showed FB11-100_p1, which Bandai lists as the release event version"
   },
   {
    "key": "FB11|FB11-107|UC|Great Ape|0",
    "name": "Tora (Great Ape)",
-   "img": "FB11-107_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+   "change": {
+    "to_img": "FB11-107.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-107"
+   ],
+   "why": "QA audit BH-04: Bandai's FB11-107 picture is the booster card; the row showed FB11-107_p1, which Bandai lists as the release event version"
   },
   {
    "key": "FB11|FB11-109|C|Great Ape|0",
    "name": "Borgos (Great Ape)",
-   "img": "FB11-109_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+   "change": {
+    "to_img": "FB11-109.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-109"
+   ],
+   "why": "QA audit BH-04: Bandai's FB11-109 picture is the booster card; the row showed FB11-109_p1, which Bandai lists as the release event version"
   },
   {
    "key": "FB11|FB11-117|C|Great Ape|0",
    "name": "Shugesh (Great Ape)",
-   "img": "FB11-117_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
-  },
-  {
-   "key": "FB11_PR|FB11-100|C|Great Ape|0",
-   "name": "Fasha (Great Ape)",
-   "img": "FB11-100_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
-  },
-  {
-   "key": "FB11_PR|FB11-107|UC|Great Ape|0",
-   "name": "Tora (Great Ape)",
-   "img": "FB11-107_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
-  },
-  {
-   "key": "FB11_PR|FB11-109|C|Great Ape|0",
-   "name": "Borgos (Great Ape)",
-   "img": "FB11-109_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
-  },
-  {
-   "key": "FB11_PR|FB11-117|C|Great Ape|0",
-   "name": "Shugesh (Great Ape)",
-   "img": "FB11-117_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+   "change": {
+    "to_img": "FB11-117.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-117"
+   ],
+   "why": "QA audit BH-04: Bandai's FB11-117 picture is the booster card; the row showed FB11-117_p1, which Bandai lists as the release event version"
   },
   {
    "key": "FB10|FB10-050|UC|Great Ape|0",
    "name": "Son Gohan (Great Ape)",
-   "img": "FB10-050_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+   "change": {
+    "to_img": "FB10-050.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-050"
+   ],
+   "why": "QA audit BH-04: Bandai's FB10-050 picture is the booster card; the row showed FB10-050_p1, which Bandai lists as the release event version"
   },
   {
-   "key": "FB10_PR|FB10-050|UC|Great Ape|0",
-   "name": "Son Gohan (Great Ape)",
-   "img": "FB10-050_p1.webp",
-   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+   "key": "FB11|FB11-113|R|Great Ape|0",
+   "name": "Bardock (Great Ape)",
+   "change": {
+    "to_img": "FB11-113.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-113"
+   ],
+   "why": "QA audit BH-04: Bandai's FB11-113 picture is the booster card (no other version exists); the row showed TCGplayer's product photo"
   }
  ]
 }
