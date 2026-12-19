@@ -1667,5 +1667,19 @@
 "🔔 Alert under": "🔔 Ειδοποίηση κάτω από",
 "🔔 Price alert": "🔔 Ειδοποίηση τιμής",
 "🔔 Save search": "🔔 Αποθήκευση αναζήτησης",
-"🗓 Shop events": "🗓 Εκδηλώσεις καταστήματος"
+"🗓 Shop events": "🗓 Εκδηλώσεις καταστήματος",
+"Find a version": "Αναζήτηση έκδοσης",
+"No version matches": "Καμία έκδοση δεν ταιριάζει",
+"{0} printings in all sets": "{0} εκτυπώσεις σε όλα τα σετ",
+"Rarity not confirmed yet": "Η σπανιότητα δεν έχει επιβεβαιωθεί ακόμα",
+"The source gave no valid rarity for this printing; it is waiting for a check against the official card database": "Η πηγή δεν δίνει έγκυρη σπανιότητα για αυτή την εκτύπωση· αναμένεται έλεγχος στην επίσημη βάση δεδομένων καρτών",
+"Checking which cards are for sale…": "Έλεγχος για κάρτες προς πώληση…",
+"Could not check which cards are for sale": "Δεν ήταν δυνατός ο έλεγχος για κάρτες προς πώληση",
+"Try again": "Δοκιμάστε ξανά",
+"Lots and bundles are not available yet": "Τα πακέτα και οι συλλογές δεν είναι ακόμα διαθέσιμα",
+"Could not load lots": "Δεν ήταν δυνατή η φόρτωση των πακέτων",
+"They start with the next site update.": "Έρχονται με την επόμενη ενημέρωση του ιστότοπου.",
+"This feature starts with the next site update": "Αυτή η λειτουργία έρχεται με την επόμενη ενημέρωση του ιστότοπου",
+"Your latest stock changes are not saved in this browser (storage is full or blocked). Export them so nothing is lost.": "Οι τελευταίες αλλαγές στο απόθεμά σας δεν αποθηκεύτηκαν σε αυτόν τον browser (ο χώρος είναι γεμάτος ή μπλοκαρισμένος). Εξαγάγετέ τες για να μη χαθεί τίποτα.",
+"Export": "Εξαγωγή"
 }

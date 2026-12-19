@@ -1667,5 +1667,19 @@
 "🔔 Alert under": "🔔 Alerte sous",
 "🔔 Price alert": "🔔 Alerte prix",
 "🔔 Save search": "🔔 Enregistrer la recherche",
-"🗓 Shop events": "🗓 Événements de la boutique"
+"🗓 Shop events": "🗓 Événements de la boutique",
+"Find a version": "Rechercher une version",
+"No version matches": "Aucune version ne correspond",
+"{0} printings in all sets": "{0} impressions dans tous les sets",
+"Rarity not confirmed yet": "Rareté pas encore confirmée",
+"The source gave no valid rarity for this printing; it is waiting for a check against the official card database": "La source n’indique pas de rareté valide pour cette impression ; elle doit encore être vérifiée dans la base de cartes officielle",
+"Checking which cards are for sale…": "Vérification des cartes en vente…",
+"Could not check which cards are for sale": "Impossible de vérifier quelles cartes sont en vente",
+"Try again": "Réessayer",
+"Lots and bundles are not available yet": "Les lots ne sont pas encore disponibles",
+"Could not load lots": "Impossible de charger les lots",
+"They start with the next site update.": "Ils arrivent avec la prochaine mise à jour du site.",
+"This feature starts with the next site update": "Cette fonction arrive avec la prochaine mise à jour du site",
+"Your latest stock changes are not saved in this browser (storage is full or blocked). Export them so nothing is lost.": "Vos dernières modifications du stock ne sont pas enregistrées dans ce navigateur (stockage plein ou bloqué). Exportez-les pour ne rien perdre.",
+"Export": "Exporter"
 }
