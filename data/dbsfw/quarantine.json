@@ -1,6 +1,105 @@
 {
  "fixed": [
   {
+   "key": "FB11|FB11-100|C|Great Ape|0",
+   "name": "Fasha",
+   "change": {
+    "to_name": "Fasha (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11|FB11-107|UC|Great Ape|0",
+   "name": "Tora",
+   "change": {
+    "to_name": "Tora (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11|FB11-109|C|Great Ape|0",
+   "name": "Borgos",
+   "change": {
+    "to_name": "Borgos (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11|FB11-113|R|Great Ape|0",
+   "name": "Bardock",
+   "change": {
+    "to_name": "Bardock (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11|FB11-117|C|Great Ape|0",
+   "name": "Shugesh",
+   "change": {
+    "to_name": "Shugesh (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11_PR|FB11-100|C|Great Ape|0",
+   "name": "Fasha",
+   "change": {
+    "to_name": "Fasha (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11_PR|FB11-107|UC|Great Ape|0",
+   "name": "Tora",
+   "change": {
+    "to_name": "Tora (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11_PR|FB11-109|C|Great Ape|0",
+   "name": "Borgos",
+   "change": {
+    "to_name": "Borgos (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB11_PR|FB11-117|C|Great Ape|0",
+   "name": "Shugesh",
+   "change": {
+    "to_name": "Shugesh (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB10|FB10-050|UC|Great Ape|0",
+   "name": "Son Gohan",
+   "change": {
+    "to_name": "Son Gohan (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "FB10_PR|FB10-050|UC|Great Ape|0",
+   "name": "Son Gohan",
+   "change": {
+    "to_name": "Son Gohan (Great Ape)",
+    "to_version": ""
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
    "key": "FB12|FB12-112|C||0",
    "name": "Contingency Plan",
    "change": {
@@ -38,6 +137,68 @@
     "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
    ],
    "why": "QA audit BH-03: promo of Piccolo FB10-067. Its picture was FB10-068_p1 (another card's parallel); the exact promo artwork is not confirmed, so none is shown until the build uses the product's own picture"
+  }
+ ],
+ "review": [
+  {
+   "key": "FB11|FB11-100|C|Great Ape|0",
+   "name": "Fasha (Great Ape)",
+   "img": "FB11-100_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB11|FB11-107|UC|Great Ape|0",
+   "name": "Tora (Great Ape)",
+   "img": "FB11-107_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB11|FB11-109|C|Great Ape|0",
+   "name": "Borgos (Great Ape)",
+   "img": "FB11-109_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB11|FB11-117|C|Great Ape|0",
+   "name": "Shugesh (Great Ape)",
+   "img": "FB11-117_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB11_PR|FB11-100|C|Great Ape|0",
+   "name": "Fasha (Great Ape)",
+   "img": "FB11-100_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB11_PR|FB11-107|UC|Great Ape|0",
+   "name": "Tora (Great Ape)",
+   "img": "FB11-107_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB11_PR|FB11-109|C|Great Ape|0",
+   "name": "Borgos (Great Ape)",
+   "img": "FB11-109_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB11_PR|FB11-117|C|Great Ape|0",
+   "name": "Shugesh (Great Ape)",
+   "img": "FB11-117_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB10|FB10-050|UC|Great Ape|0",
+   "name": "Son Gohan (Great Ape)",
+   "img": "FB10-050_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
+  },
+  {
+   "key": "FB10_PR|FB10-050|UC|Great Ape|0",
+   "name": "Son Gohan (Great Ape)",
+   "img": "FB10-050_p1.webp",
+   "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"
   }
  ]
 }

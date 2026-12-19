@@ -305,7 +305,8 @@ def dragonball(cache, offline, category, kind):
             if not no:      # boxes, packs and decks have no number
                 continue
             name, var = re.sub(rf"\s*-\s*{re.escape(no)}\b", "", p.get("name") or "").strip(), []
-            while (m := DBS_VARIANT.search(name)) and m.group(1) != "Mini":
+            # trailing "(...)" is a special version, unless it is part of the publisher's name ("(Mini)", "(Great Ape)")
+            while (m := DBS_VARIANT.search(name)) and m.group(1) not in catalogue_rules.NAME_PARTS["dbsfw"]:
                 var.insert(0, m.group(1)); name = name[:m.start()].strip()
             sub = pr.get(p["productId"], {})
             price = sub.get("Normal") or sub.get("Foil") or next(iter(sub.values()), None)
@@ -472,6 +473,8 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
         import shutil; shutil.rmtree(os.path.join(out, "hist"))
     doc = {"game": title, "built": built or TODAY, **meta, "sets": sets, **{t: list(d) for t, d in tabs.items()}, "nameType": name_type,
            "blocks": blocks, "stride": 6, "c": flat}
+    if report["names"]:   # former names of corrected cards, so searches and imports with the old name still find them
+        doc["formerNames"] = report["names"]
     if alts:
         doc["alts"] = {n: len(v) for n, v in alts.items()}
     names = list(tabs["names"])

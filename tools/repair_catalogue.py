@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_catalogue as bc, catalogue_rules
 from catalogue_lib import read, GAMES
 
-STRUCT = {"game", "built", "sets", "names", "types", "rars", "vars", "nameType", "blocks", "stride", "c", "alts", "tags", "nameTags", "staples"}
+STRUCT = {"game", "built", "sets", "names", "types", "rars", "vars", "nameType", "blocks", "stride", "c", "alts", "tags", "nameTags", "staples", "formerNames"}
 
 
 def decode(game):
@@ -56,9 +56,9 @@ def main():
     if "--check" in sys.argv:
         bad = []
         for g in args or GAMES:
-            _, meta, sets, cards = decode(g)
+            d, meta, sets, cards = decode(g)
             new, rep = catalogue_rules.validate(g, sets, cards)
-            if len(new) != len(cards) or rep["aliases"] or rep["fixed"] or any(a != b for a, b in zip(new, cards)):
+            if len(new) != len(cards) or rep["aliases"] or rep["fixed"] or rep["names"] != d.get("formerNames", {}) or any(a != b for a, b in zip(new, cards)):
                 bad.append(g)
         if bad:
             sys.exit("catalogue rules would change: " + ", ".join(bad) + " (run python3 tools/repair_catalogue.py " + " ".join(bad) + ")")

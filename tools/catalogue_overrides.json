@@ -3,22 +3,251 @@
   "dbsfw": {
     "rows": [
       {
-        "set": "FB12", "number": "FB12-112", "name": "Contingency Plan", "rarity": "C",
-        "to_number": "FB12-120", "to_img": "FB12-120.webp",
-        "source": ["https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-120", "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-112"],
+        "set": "FB12",
+        "number": "FB12-112",
+        "name": "Contingency Plan",
+        "rarity": "C",
+        "to_number": "FB12-120",
+        "to_img": "FB12-120.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-120",
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-112"
+        ],
         "why": "QA audit BH-03: TCGplayer gives FB12-112, which is Frieza; Contingency Plan (Extra, Black, C) is FB12-120"
       },
       {
-        "set": "FB10", "number": "FB10-068", "name": "Piccolo - FB10-067", "rarity": "R",
-        "to_number": "FB10-067", "to_name": "Piccolo", "to_img": "FB10-067.webp",
-        "source": ["https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"],
+        "set": "FB10",
+        "number": "FB10-068",
+        "name": "Piccolo - FB10-067",
+        "rarity": "R",
+        "to_number": "FB10-067",
+        "to_name": "Piccolo",
+        "to_img": "FB10-067.webp",
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
+        ],
         "why": "QA audit BH-03: the product is Piccolo FB10-067 (R); FB10-068 is a different Piccolo (UC) with other artwork"
       },
       {
-        "set": "DBSFW_TPR", "number": "FB10-068", "name": "Piccolo - FB10-067", "rarity": "R", "version": "Limited Pack 26-27 WAVE2",
-        "to_number": "FB10-067", "to_name": "Piccolo", "to_img": null,
-        "source": ["https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"],
+        "set": "DBSFW_TPR",
+        "number": "FB10-068",
+        "name": "Piccolo - FB10-067",
+        "rarity": "R",
+        "version": "Limited Pack 26-27 WAVE2",
+        "to_number": "FB10-067",
+        "to_name": "Piccolo",
+        "to_img": null,
+        "source": [
+          "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
+        ],
         "why": "QA audit BH-03: promo of Piccolo FB10-067. Its picture was FB10-068_p1 (another card's parallel); the exact promo artwork is not confirmed, so none is shown until the build uses the product's own picture"
+      }
+    ]
+  },
+  "dbsm": {
+    "rows": [
+      {
+        "set": "BT24_PR",
+        "number": "BT0-043",
+        "name": "Minotia, Overcoming Destiny",
+        "rarity": "Uncommon",
+        "to_number": "BT24-043",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428024&search=true"
+        ],
+        "why": "QA audit BH-05: BT0-043 is not a card number; Bandai's Beyond Generations list has Minotia, Overcoming Destiny as BT24-043"
+      },
+      {
+        "set": "BT24",
+        "number": "BT0-043",
+        "name": "Minotia, Overcoming Destiny",
+        "rarity": "Uncommon",
+        "to_number": "BT24-043",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428024&search=true"
+        ],
+        "why": "QA audit BH-05: BT0-043 is not a card number; Bandai's Beyond Generations list has Minotia, Overcoming Destiny as BT24-043"
+      },
+      {
+        "set": "BT31",
+        "number": "BT31-047",
+        "name": "SS4 San Goku & SS4 Vegeta, Hopes Intertwined",
+        "rarity": "Rare",
+        "to_name": "SS4 Son Goku & SS4 Vegeta, Hopes Intertwined",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-047 \"SS4 Son Goku & SS4 Vegeta, Hopes Intertwined\""
+      },
+      {
+        "set": "BT31",
+        "number": "BT31-105",
+        "name": "Female Warrior in Black, Thist for Power",
+        "rarity": "Rare",
+        "to_name": "Female Warrior in Black, Thirst for Power",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-105 \"Female Warrior in Black, Thirst for Power\""
+      },
+      {
+        "set": "BT31_PR",
+        "number": "BT31-047",
+        "name": "SS4 San Goku & SS4 Vegeta, Hopes Intertwined",
+        "rarity": "Rare",
+        "to_name": "SS4 Son Goku & SS4 Vegeta, Hopes Intertwined",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-047 \"SS4 Son Goku & SS4 Vegeta, Hopes Intertwined\""
+      },
+      {
+        "set": "BT31_PR",
+        "number": "BT31-105",
+        "name": "Female Warrior in Black, Thist for Power",
+        "rarity": "Rare",
+        "to_name": "Female Warrior in Black, Thirst for Power",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-105 \"Female Warrior in Black, Thirst for Power\""
+      },
+      {
+        "set": "BT30_PR",
+        "number": "BT30-092",
+        "name": "Master Rashi, Backing Up Comrades",
+        "rarity": "Uncommon",
+        "to_name": "Master Roshi, Backing Up Comrades",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428030&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT30-092 \"Master Roshi, Backing Up Comrades\""
+      },
+      {
+        "set": "BT29",
+        "number": "BT29-060",
+        "name": "Ginyo Force, All Members Present",
+        "rarity": "Rare",
+        "to_name": "Ginyu Force, All Members Present",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428029&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT29-060 \"Ginyu Force, All Members Present\""
+      },
+      {
+        "set": "BT29_PR",
+        "number": "BT29-060",
+        "name": "Ginyo Force, All Members Present",
+        "rarity": "Rare",
+        "to_name": "Ginyu Force, All Members Present",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428029&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT29-060 \"Ginyu Force, All Members Present\""
+      },
+      {
+        "set": "BT27",
+        "number": "BT27-072",
+        "name": "Lucifer, Confrentation",
+        "rarity": "Uncommon",
+        "to_name": "Lucifer, Confrontation",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-072 \"Lucifer, Confrontation\""
+      },
+      {
+        "set": "BT27",
+        "number": "BT27-077",
+        "name": "Frieza, Grotesque Transfornation",
+        "rarity": "Uncommon",
+        "to_name": "Frieza, Grotesque Transformation",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-077 \"Frieza, Grotesque Transformation\""
+      },
+      {
+        "set": "BT27_PR",
+        "number": "BT27-049",
+        "name": "Son goku, Enegry Build-Up",
+        "rarity": "Rare",
+        "to_name": "Son Goku, Energy Build-Up",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-049 \"Son Goku, Energy Build-Up\""
+      },
+      {
+        "set": "BT27_PR",
+        "number": "BT27-072",
+        "name": "Lucifer, Confrentation",
+        "rarity": "Uncommon",
+        "to_name": "Lucifer, Confrontation",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-072 \"Lucifer, Confrontation\""
+      },
+      {
+        "set": "BT27_PR",
+        "number": "BT27-077",
+        "name": "Frieza, Grotesque Transfornation",
+        "rarity": "Uncommon",
+        "to_name": "Frieza, Grotesque Transformation",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-077 \"Frieza, Grotesque Transformation\""
+      },
+      {
+        "set": "BT26",
+        "number": "BT26-012",
+        "name": "SS Son Goku, Begining of Deadly Combat",
+        "rarity": "Common",
+        "to_name": "SS Son Goku, Beginning of Deadly Combat",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428026&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT26-012 \"SS Son Goku, Beginning of Deadly Combat\""
+      },
+      {
+        "set": "BT25_PR",
+        "number": "BT25-030",
+        "name": "Krillian, Tournament Entry",
+        "rarity": "Uncommon",
+        "to_name": "Krillin, Tournament Entry",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428025&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT25-030 \"Krillin, Tournament Entry\""
+      },
+      {
+        "set": "DBS-B19",
+        "number": "BT19-045",
+        "name": "Son Goku, Interplanitary Training",
+        "rarity": "Uncommon",
+        "to_name": "Son Goku, Interplanetary Training",
+        "source": [
+          "https://www.dbs-cardgame.com/us-en/cardlist/?category=428019&search=true"
+        ],
+        "why": "QA audit BH-06: misspelt name; Bandai's card list names BT19-045 \"Son Goku, Interplanetary Training\""
+      }
+    ]
+  },
+  "yugioh": {
+    "rows": [
+      {
+        "set": "BLGG",
+        "number": "BLGG-EN043",
+        "name": "Endymion Empire",
+        "rarity": "Secret Rare",
+        "to_name": "Empire of Endymion",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=22321&ope=2&request_locale=en",
+          "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=34041788"
+        ],
+        "why": "QA audit BH-07: Konami's name is Empire of Endymion (YGOPRODeck has since corrected it); the old name stays searchable"
       }
     ]
   }

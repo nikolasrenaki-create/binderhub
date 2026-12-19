@@ -6,12 +6,14 @@ A row is [name, set_index, number, rarity, version, img, price, type], as in bui
 validate(game, sets, cards) returns (cards, report):
   - rarities are mapped to one canonical spelling (CANON_YGO, RARITY_ALIASES);
   - values that are not rarities at all (print status such as "New" or "Reprint", copy counts such as "2",
-    template words such as "force-SMW") are never published as a rarity: when the same card and number already
-    has a real rarity in the set, the row is only a duplicate of that printing and is dropped; otherwise the row
-    stays with an empty rarity and goes to the quarantine list, to be checked against the official database;
+    template words such as "force-SMW") are never published as a rarity: the row stays, with an empty rarity, and
+    goes to the quarantine list, to be checked against the official database (never guessed from a sibling);
+  - another spelling of a rarity the same printing already has ("Starfoil" next to "Starfoil Rare") is a duplicate
+    and is dropped;
   - corrections confirmed against an official source (catalogue_overrides.json) are applied;
   - Fusion World / Masters numbers are checked against the number written in the product name.
-report = {"aliases": {old key: new key or [candidate keys]}, "quarantine": [...], "dropped": [...], "fixed": [...], "review": [...]}
+report = {"aliases": {old key: new key or [candidate keys]}, "quarantine": [...], "dropped": [...], "fixed": [...], "review": [...],
+          "names": {former name: today's name}}   (published as cat.json "formerNames", so old names are still found)
 Old keys are the keys of the uncorrected rows, i.e. the keys existing listings, wishlists and price history use.
 """
 import json, os, re
@@ -81,6 +83,11 @@ def _match(o, sets, c):
             and (o.get("rarity") is None or c[3] == o["rarity"]) and (o.get("version") is None or c[4] == o["version"]))
 
 
+# Parenthesised words that are part of the publisher's card name, not a special version: Bandai lists
+# "Fasha (Great Ape)" and "Son Goku (Mini)" as the names (QA audit BH-04). Everything else in trailing
+# parentheses ("(Alternate Art)", "(Judge Pack Vol.14)") is a version.
+NAME_PARTS = {"dbsfw": {"Mini", "Great Ape"}, "dbsm": {"Mini", "Great Ape"}}
+
 NAME_NO = re.compile(r"\s*-\s*([A-Z]{1,4}\d{0,3}[A-Z]?-[A-Z]?\d{2,4}[A-Z]?)$")
 
 
@@ -89,8 +96,31 @@ def validate(game, sets, cards, overrides=None):
     ov = overrides.get(game, {})
     cards = [list(c) for c in cards]
     old_keys = keys_of(sets, cards)
-    report = {"aliases": {}, "quarantine": [], "dropped": [], "fixed": [], "review": []}
+    report = {"aliases": {}, "quarantine": [], "dropped": [], "fixed": [], "review": [], "names": {}}
     used = [False] * len(cards)
+
+    # 0. Dragon Ball: card numbers are upper case (Bandai's "BT26-016", not "Bt26-016", QA audit BH-05), and words
+    # of the publisher's name that an older parser moved into the version go back into the name (BH-04)
+    if game in ("dbsfw", "dbsm"):
+        for i, c in enumerate(cards):
+            before = list(c)
+            if c[2] != c[2].upper():
+                c[2] = c[2].upper()
+            terms = c[4].split(" · ") if c[4] else []
+            moved = []
+            while terms and terms[0] in NAME_PARTS[game]:
+                moved.append(terms.pop(0))
+            if moved:
+                c[0] = c[0] + "".join(f" ({t})" for t in moved)
+                c[4] = " · ".join(terms)
+                if re.fullmatch(re.escape(c[2]) + r"_p\d+\.\w+", c[5] or ""):
+                    # its picture was chosen as a special version's parallel: not confirmed for this printing
+                    report["review"].append({"key": old_keys[i], "name": c[0], "img": c[5],
+                                             "problem": "picture was chosen as a parallel while the printing is the card itself; check against the official list"})
+            if c != before:
+                report["fixed"].append({"key": old_keys[i], "name": before[0],
+                                        "change": {k: v for k, v, w in (("to_number", c[2], before[2]), ("to_name", c[0], before[0]), ("to_version", c[4], before[4])) if v != w},
+                                        "why": "QA audit BH-04/BH-05: publisher name and number format"})
 
     # 1. corrections confirmed against an official source: number, name, rarity, picture of one exact row
     for o in ov.get("rows", []):
@@ -98,6 +128,8 @@ def validate(game, sets, cards, overrides=None):
         done = {**o, "number": o.get("to_number", o["number"]), "name": o.get("to_name", o["name"]),
                 "rarity": o.get("to_rarity", o.get("rarity")), "version": o.get("to_version", o.get("version"))}
         if not hits and any(_match(done, sets, c) for c in cards):
+            if "to_name" in o and o["to_name"] != o["name"]:
+                report["names"][o["name"]] = o["to_name"]      # the old name stays searchable after the source is corrected
             continue                     # already corrected earlier in the build (Dragon Ball: before pictures are chosen)
         if len(hits) != 1:
             report["review"].append({"override": o, "problem": f"matches {len(hits)} rows (expected 1): not applied"})
@@ -110,6 +142,8 @@ def validate(game, sets, cards, overrides=None):
         if "to_img" in o:
             c[5] = o["to_img"] if o["to_img"] is not None else ""
         used[hits[0]] = True
+        if "to_name" in o and o["to_name"] != before[0]:
+            report["names"][before[0]] = o["to_name"]
         report["fixed"].append({"key": old_keys[hits[0]], "name": before[0], "change": {k: v for k, v in o.items() if k.startswith("to_")},
                                 "source": o.get("source"), "why": o.get("why")})
 
@@ -155,12 +189,10 @@ def validate(game, sets, cards, overrides=None):
             elif kind in ("meta", "unknown"):
                 sib = real.get((c[1], c[2], c[0], c[4]))
                 entry = {"key": old_keys[i], "set": sets[c[1]][0], "set_name": sets[c[1]][1], "number": c[2], "name": c[0], "source_rarity": c[3]}
-                if kind == "meta" and sib:
-                    drop.add(i)
-                    report["dropped"].append({**entry, "why": "not a rarity; the same printing is already listed as " + ", ".join(sorted(sib))})
-                else:
-                    report["quarantine"].append({**entry, "why": "not a rarity" if kind == "meta" else "unknown rarity", "siblings": sorted(sib or [])})
-                    c[3] = ""
+                # kept, with no rarity: the row may be a finish of its own whose rarity the source overwrote, so it is
+                # neither dropped nor given a sibling's rarity until the official database confirms one (QA audit BH-01)
+                report["quarantine"].append({**entry, "why": "not a rarity" if kind == "meta" else "unknown rarity", "siblings": sorted(sib or [])})
+                c[3] = ""
 
     # 4. keys: every row whose key changed, and every dropped row, maps its old key to the new one
     keep = [i for i in range(len(cards)) if i not in drop]
@@ -177,6 +209,8 @@ def validate(game, sets, cards, overrides=None):
         if kind == "fixed":                  # another spelling of one printing: exactly that printing
             cand = [k for j, k in zip(keep, new_keys) if k in cand and cards[j][3] == r] or cand
         report["aliases"][old_keys[i]] = cand[0] if len(cand) == 1 else cand
+    live_names = {c[0] for c in new_cards}
+    report["names"] = {o: n for o, n in sorted(report["names"].items()) if o not in live_names and n in live_names}
     live = set(new_keys)
     for k in [k for k in report["aliases"] if k in live]:      # an old key that is now another row's key stays that row's
         report["review"].append({"key": k, "problem": "old key is reused by another printing; alias not kept", "was": report["aliases"].pop(k)})

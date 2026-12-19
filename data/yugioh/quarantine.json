@@ -1,6 +1,126 @@
 {
  "quarantine": [
   {
+   "key": "WCPP|WCPP-EN009|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN009",
+   "name": "Red-Eyes Darkness Dragon",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN010|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN010",
+   "name": "Vampire Genesis",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN011|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN011",
+   "name": "Infernal Flame Emperor",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN012|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN012",
+   "name": "Ocean Dragon Lord - Neo-Daedalus",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN013|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN013",
+   "name": "Gilford the Legend",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN014|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN014",
+   "name": "Dark Eradicator Warlock",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN015|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN015",
+   "name": "Exxod, Master of The Guard",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN016|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN016",
+   "name": "Simorgh, Bird of Divinity",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN017|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN017",
+   "name": "Super Conductor Tyranno",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
+   "key": "WCPP|WCPP-EN018|Reprint||0",
+   "set": "WCPP",
+   "set_name": "World Championship 2010 Card Pack",
+   "number": "WCPP-EN018",
+   "name": "Ancient Gear Gadjiltron Dragon",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": [
+    "Rare"
+   ]
+  },
+  {
    "key": "WP11|WP11-EN007|European debut||0",
    "set": "WP11",
    "set_name": "World Championship 2011 Card Pack",
@@ -654,6 +774,32 @@
    "siblings": []
   },
   {
+   "key": "CH01|CH01-EN014|New artwork||0",
+   "set": "CH01",
+   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
+   "number": "CH01-EN014",
+   "name": "Dogmatika Ecclesia, the Virtuous",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "CH01|CH01-EN015|New artwork||0",
+   "set": "CH01",
+   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
+   "number": "CH01-EN015",
+   "name": "Dogmatika Fleurdelis, the Knighted",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
    "key": "CH01|CH01-EN019|New||0",
    "set": "CH01",
    "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
@@ -662,6 +808,32 @@
    "source_rarity": "New",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "CH01|CH01-EN029|New artwork||0",
+   "set": "CH01",
+   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
+   "number": "CH01-EN029",
+   "name": "Fusion Deployment",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "CH01|CH01-EN030|New artwork||0",
+   "set": "CH01",
+   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
+   "number": "CH01-EN030",
+   "name": "Triple Tactics Thrust",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
   },
   {
    "key": "CH01|CH01-EN041|New||0",
@@ -954,6 +1126,70 @@
    "siblings": []
   },
   {
+   "key": "L5DD|L5DD-ENY20|2||0",
+   "set": "L5DD",
+   "set_name": "Legendary 5D&apos;s Decks",
+   "number": "L5DD-ENY20",
+   "name": "Tuning",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Common"
+   ]
+  },
+  {
+   "key": "CH02|CH02-EN001|New artwork||0",
+   "set": "CH02",
+   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
+   "number": "CH02-EN001",
+   "name": "Eria the Water Charmer",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "CH02|CH02-EN002|New artwork||0",
+   "set": "CH02",
+   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
+   "number": "CH02-EN002",
+   "name": "Hiita the Fire Charmer",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "CH02|CH02-EN003|New artwork||0",
+   "set": "CH02",
+   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
+   "number": "CH02-EN003",
+   "name": "Wynn the Wind Charmer",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "CH02|CH02-EN004|New artwork||0",
+   "set": "CH02",
+   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
+   "number": "CH02-EN004",
+   "name": "Aussa the Earth Charmer",
+   "source_rarity": "New artwork",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
    "key": "CH02|CH02-EN028|New||0",
    "set": "CH02",
    "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
@@ -994,6 +1230,45 @@
    "siblings": []
   },
   {
+   "key": "L26D|L26D-ENM05|3||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENM05",
+   "name": "Mitsurugi no Mikoto, Saji",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENM06|3||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENM06",
+   "name": "Mitsurugi no Mikoto, Aramasa",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENM08|3||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENM08",
+   "name": "Ame no Murakumo no Mitsurugi",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
    "key": "L26D|L26D-ENM11|3||0",
    "set": "L26D",
    "set_name": "Legendary Modern Decks 2026",
@@ -1022,6 +1297,33 @@
    "source_rarity": "3",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "L26D|L26D-ENM14|2||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENM14",
+   "name": "Mitsurugi Prayers",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENM15|2||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENM15",
+   "name": "Mitsurugi Ritual",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
   },
   {
    "key": "L26D|L26D-ENM19|3||0",
@@ -1074,6 +1376,19 @@
    "siblings": []
   },
   {
+   "key": "L26D|L26D-ENS01|3||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENS01",
+   "name": "Sky Striker Ace - Raye",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
    "key": "L26D|L26D-ENS02|2||0",
    "set": "L26D",
    "set_name": "Legendary Modern Decks 2026",
@@ -1114,6 +1429,19 @@
    "siblings": []
   },
   {
+   "key": "L26D|L26D-ENS10|3||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENS10",
+   "name": "Sky Striker Mobilize - Engage!",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
    "key": "L26D|L26D-ENS11|2||0",
    "set": "L26D",
    "set_name": "Legendary Modern Decks 2026",
@@ -1144,6 +1472,31 @@
    "siblings": []
   },
   {
+   "key": "L26D|L26D-ENS22|2||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENS22",
+   "name": "Sky Striker Mobilize - Linkage!",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENS26|2||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENS26",
+   "name": "Sky Striker Ace - Shizuku",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
    "key": "L26D|L26D-ENS27|2||0",
    "set": "L26D",
    "set_name": "Legendary Modern Decks 2026",
@@ -1152,6 +1505,43 @@
    "source_rarity": "2",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "L26D|L26D-ENS31|New||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENS31",
+   "name": "Sky Striker Ace - Camellia",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENS33|New||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENS33",
+   "name": "Combined Maneuver - Engage Zero!",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENX04|3||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENX04",
+   "name": "XX-Saber Faultroll",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
   },
   {
    "key": "L26D|L26D-ENX07|2||0",
@@ -1174,6 +1564,30 @@
    "siblings": []
   },
   {
+   "key": "L26D|L26D-ENX14|New||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENX14",
+   "name": "X-Saber Pellina",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENX15|New||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENX15",
+   "name": "X-Saber Bruno",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
    "key": "L26D|L26D-ENX18|3||0",
    "set": "L26D",
    "set_name": "Legendary Modern Decks 2026",
@@ -1182,6 +1596,54 @@
    "source_rarity": "3",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "L26D|L26D-ENX19|2||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENX19",
+   "name": "Gottoms' Second Call",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENX25|New||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENX25",
+   "name": "Saber Combination",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENX42|New||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENX42",
+   "name": "Commander Souza, Swordmaster",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "L26D|L26D-ENX43|New||0",
+   "set": "L26D",
+   "set_name": "Legendary Modern Decks 2026",
+   "number": "L26D-ENX43",
+   "name": "X-Saber Gottoms",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
   },
   {
    "key": "BLGG|BLGG-EN012|New||0",
@@ -1354,6 +1816,20 @@
    "siblings": []
   },
   {
+   "key": "LAVD|LAVD-ENL02|2||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENL02",
+   "name": "Lunalight Black Sheep",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
    "key": "LAVD|LAVD-ENS02|2||0",
    "set": "LAVD",
    "set_name": "Legendary Arc-V Decks",
@@ -1364,6 +1840,45 @@
    "siblings": []
   },
   {
+   "key": "LAVD|LAVD-ENO03|2||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENO03",
+   "name": "Performapal Skullcrobat Joker",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare"
+   ]
+  },
+  {
+   "key": "LAVD|LAVD-ENS03|2||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENS03",
+   "name": "Speedroid Terrortop",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "LAVD|LAVD-ENO04|3||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENO04",
+   "name": "Performapal Monkeyboard",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
    "key": "LAVD|LAVD-ENL05|2||0",
    "set": "LAVD",
    "set_name": "Legendary Arc-V Decks",
@@ -1372,6 +1887,20 @@
    "source_rarity": "2",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "LAVD|LAVD-ENS05|2||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENS05",
+   "name": "Speedroid Taketomborg",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
   },
   {
    "key": "LAVD|LAVD-ENS09|3||0",
@@ -1444,6 +1973,18 @@
    "siblings": []
   },
   {
+   "key": "LAVD|LAVD-ENL13|New||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENL13",
+   "name": "Lunalight Scarlet Tiger",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
    "key": "LAVD|LAVD-ENS14|2||0",
    "set": "LAVD",
    "set_name": "Legendary Arc-V Decks",
@@ -1452,6 +1993,18 @@
    "source_rarity": "2",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "LAVD|LAVD-ENS15|New||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENS15",
+   "name": "Speedroid Darumaknocker",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
   },
   {
    "key": "LAVD|LAVD-ENL16|3||0",
@@ -1482,6 +2035,32 @@
    "source_rarity": "2",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "LAVD|LAVD-ENO17|3||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENO17",
+   "name": "Performapal Odd-Eyes Seer",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "LAVD|LAVD-ENO19|3||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENO19",
+   "name": "Sky Iris",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
   },
   {
    "key": "LAVD|LAVD-ENS19|3||0",
@@ -1544,6 +2123,31 @@
    "siblings": []
   },
   {
+   "key": "LAVD|LAVD-ENL26|3||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENL26",
+   "name": "Lunalight Masquerade",
+   "source_rarity": "3",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "LAVD|LAVD-ENO26|New||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENO26",
+   "name": "Odd-Eyes Solblaze Dragon",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
    "key": "LAVD|LAVD-ENL32|2||0",
    "set": "LAVD",
    "set_name": "Legendary Arc-V Decks",
@@ -1552,99 +2156,551 @@
    "source_rarity": "2",
    "why": "not a rarity",
    "siblings": []
+  },
+  {
+   "key": "LAVD|LAVD-ENL34|2||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENL34",
+   "name": "Lunalight Liger Dancer",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "LAVD|LAVD-ENL35|2||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENL35",
+   "name": "Lunalight Perfume Dancer",
+   "source_rarity": "2",
+   "why": "not a rarity",
+   "siblings": [
+    "Secret Rare",
+    "Starlight Rare"
+   ]
+  },
+  {
+   "key": "LAVD|LAVD-ENO38|New||0",
+   "set": "LAVD",
+   "set_name": "Legendary Arc-V Decks",
+   "number": "LAVD-ENO38",
+   "name": "Odd-Eyes Override Dragon",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN001|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN001",
+   "name": "Dark Magician, the Pharaoh's Servant",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN002|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN002",
+   "name": "Kuriboh - Multiply!",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN003|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN003",
+   "name": "Dark Magical Curtain",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN004|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN004",
+   "name": "Favorite HERO Shining Flare Wingman",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN005|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN005",
+   "name": "Favorite HERO Flame Wingman",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN006|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN006",
+   "name": "Winged Kuriboh Sabatiel LV10",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN007|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN007",
+   "name": "Stardust Dragon - Victim Sanctuary",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN008|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN008",
+   "name": "Starjunk Synchron",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN009|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN009",
+   "name": "Synchro Emergency",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN010|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN010",
+   "name": "Number 39: Utopia, Emissary of Light",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN011|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN011",
+   "name": "Gagaga Magician - Gagaga Magic",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN012|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN012",
+   "name": "Gagaga Girl - Cell Phone Subtraction",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN013|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN013",
+   "name": "Odd-Eyes Pendulum Dragon, Four Heavenly Dragons",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN014|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN014",
+   "name": "Horoscope Sorcerer, the Stargazer Magician",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN015|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN015",
+   "name": "Astrograph Sorcerer, the Starfrost Magician",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN016|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN016",
+   "name": "Decode Talker Integration",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN017|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN017",
+   "name": "Cyberse Code Magician",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMO|MAMO-EN018|New||0",
+   "set": "MAMO",
+   "set_name": "Magnificent Monsters",
+   "number": "MAMO-EN018",
+   "name": "Cyberse Contract Witch",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN001|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN001",
+   "name": "Blue-Eyes White Dragon, the White Phantom Beast",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN002|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN002",
+   "name": "Deep-Eyes White Dragon, the Blue Abyss",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN003|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN003",
+   "name": "The Guiding Flute of Summoning Dragons",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN004|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN004",
+   "name": "Cyber End Dragon, the Final Strike Dragon",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN005|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN005",
+   "name": "Cyber Dragon, the Luminous Mech Dragon",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN006|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN006",
+   "name": "Future Fusion Nova",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN007|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN007",
+   "name": "Crimson Dragon Quetzalcoatl",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN008|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN008",
+   "name": "Red Nova Dragon - Burning Soul",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN009|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN009",
+   "name": "Red Dragon Archfiend's Chains",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN010|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN010",
+   "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN011|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN011",
+   "name": "Galaxy-Eyes Photon Change Dragon",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN012|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN012",
+   "name": "Galaxy Defense Robot Orbital 7",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN013|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN013",
+   "name": "Starving Venom Fusion Dragon, Four Heavenly Dragons",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN014|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN014",
+   "name": "Clear Wing Synchro Dragon, Four Heavenly Dragons",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN015|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN015",
+   "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN016|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN016",
+   "name": "Borreload Liberator Dragon",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN017|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN017",
+   "name": "Rokket Barrage",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
+  },
+  {
+   "key": "MAMS|MAMS-EN018|New||0",
+   "set": "MAMS",
+   "set_name": "Magnificent Maestros",
+   "number": "MAMS-EN018",
+   "name": "Triple Borrel Launch",
+   "source_rarity": "New",
+   "why": "not a rarity",
+   "siblings": [
+    "Grand Master Rare",
+    "Starlight Rare",
+    "Ultra Rare"
+   ]
   }
  ],
  "dropped": [
-  {
-   "key": "WCPP|WCPP-EN009|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN009",
-   "name": "Red-Eyes Darkness Dragon",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN010|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN010",
-   "name": "Vampire Genesis",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN011|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN011",
-   "name": "Infernal Flame Emperor",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN012|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN012",
-   "name": "Ocean Dragon Lord - Neo-Daedalus",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN013|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN013",
-   "name": "Gilford the Legend",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN014|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN014",
-   "name": "Dark Eradicator Warlock",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN015|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN015",
-   "name": "Exxod, Master of The Guard",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN016|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN016",
-   "name": "Simorgh, Bird of Divinity",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN017|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN017",
-   "name": "Super Conductor Tyranno",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
-  {
-   "key": "WCPP|WCPP-EN018|Reprint||0",
-   "set": "WCPP",
-   "set_name": "World Championship 2010 Card Pack",
-   "number": "WCPP-EN018",
-   "name": "Ancient Gear Gadjiltron Dragon",
-   "source_rarity": "Reprint",
-   "why": "not a rarity; the same printing is already listed as Rare"
-  },
   {
    "key": "2017|2017-EN001|Extra Secret||0",
    "set": "2017",
@@ -2103,699 +3159,20 @@
    "name": "Link Restart",
    "source_rarity": "Starfoil",
    "why": "duplicate of the same printing listed as Starfoil Rare"
-  },
-  {
-   "key": "CH01|CH01-EN014|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN014",
-   "name": "Dogmatika Ecclesia, the Virtuous",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "CH01|CH01-EN015|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN015",
-   "name": "Dogmatika Fleurdelis, the Knighted",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "CH01|CH01-EN029|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN029",
-   "name": "Fusion Deployment",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "CH01|CH01-EN030|New artwork||0",
-   "set": "CH01",
-   "set_name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
-   "number": "CH01-EN030",
-   "name": "Triple Tactics Thrust",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L5DD|L5DD-ENY20|2||0",
-   "set": "L5DD",
-   "set_name": "Legendary 5D&apos;s Decks",
-   "number": "L5DD-ENY20",
-   "name": "Tuning",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Common"
-  },
-  {
-   "key": "CH02|CH02-EN001|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN001",
-   "name": "Eria the Water Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "CH02|CH02-EN002|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN002",
-   "name": "Hiita the Fire Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "CH02|CH02-EN003|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN003",
-   "name": "Wynn the Wind Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "CH02|CH02-EN004|New artwork||0",
-   "set": "CH02",
-   "set_name": "THE CHRONICLES DECK: Spirit Charmers (All-Foil Edition)",
-   "number": "CH02-EN004",
-   "name": "Aussa the Earth Charmer",
-   "source_rarity": "New artwork",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENM05|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM05",
-   "name": "Mitsurugi no Mikoto, Saji",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENM06|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM06",
-   "name": "Mitsurugi no Mikoto, Aramasa",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENM08|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM08",
-   "name": "Ame no Murakumo no Mitsurugi",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENM14|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM14",
-   "name": "Mitsurugi Prayers",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENM15|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENM15",
-   "name": "Mitsurugi Ritual",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENS01|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS01",
-   "name": "Sky Striker Ace - Raye",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENS10|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS10",
-   "name": "Sky Striker Mobilize - Engage!",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENS22|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS22",
-   "name": "Sky Striker Mobilize - Linkage!",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare"
-  },
-  {
-   "key": "L26D|L26D-ENS26|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS26",
-   "name": "Sky Striker Ace - Shizuku",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENS31|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS31",
-   "name": "Sky Striker Ace - Camellia",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENS33|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENS33",
-   "name": "Combined Maneuver - Engage Zero!",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENX04|3||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX04",
-   "name": "XX-Saber Faultroll",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "L26D|L26D-ENX14|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX14",
-   "name": "X-Saber Pellina",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENX15|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX15",
-   "name": "X-Saber Bruno",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENX19|2||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX19",
-   "name": "Gottoms' Second Call",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENX25|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX25",
-   "name": "Saber Combination",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENX42|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX42",
-   "name": "Commander Souza, Swordmaster",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "L26D|L26D-ENX43|New||0",
-   "set": "L26D",
-   "set_name": "Legendary Modern Decks 2026",
-   "number": "L26D-ENX43",
-   "name": "X-Saber Gottoms",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENL02|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL02",
-   "name": "Lunalight Black Sheep",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENO03|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO03",
-   "name": "Performapal Skullcrobat Joker",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENS03|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS03",
-   "name": "Speedroid Terrortop",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENO04|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO04",
-   "name": "Performapal Monkeyboard",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENS05|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS05",
-   "name": "Speedroid Taketomborg",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENL13|New||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL13",
-   "name": "Lunalight Scarlet Tiger",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENS15|New||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENS15",
-   "name": "Speedroid Darumaknocker",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENO17|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO17",
-   "name": "Performapal Odd-Eyes Seer",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENO19|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO19",
-   "name": "Sky Iris",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENL26|3||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL26",
-   "name": "Lunalight Masquerade",
-   "source_rarity": "3",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENO26|New||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO26",
-   "name": "Odd-Eyes Solblaze Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENL34|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL34",
-   "name": "Lunalight Liger Dancer",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENL35|2||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENL35",
-   "name": "Lunalight Perfume Dancer",
-   "source_rarity": "2",
-   "why": "not a rarity; the same printing is already listed as Secret Rare, Starlight Rare"
-  },
-  {
-   "key": "LAVD|LAVD-ENO38|New||0",
-   "set": "LAVD",
-   "set_name": "Legendary Arc-V Decks",
-   "number": "LAVD-ENO38",
-   "name": "Odd-Eyes Override Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN001|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN001",
-   "name": "Dark Magician, the Pharaoh's Servant",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN002|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN002",
-   "name": "Kuriboh - Multiply!",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN003|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN003",
-   "name": "Dark Magical Curtain",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN004|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN004",
-   "name": "Favorite HERO Shining Flare Wingman",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN005|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN005",
-   "name": "Favorite HERO Flame Wingman",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN006|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN006",
-   "name": "Winged Kuriboh Sabatiel LV10",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN007|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN007",
-   "name": "Stardust Dragon - Victim Sanctuary",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN008|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN008",
-   "name": "Starjunk Synchron",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN009|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN009",
-   "name": "Synchro Emergency",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN010|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN010",
-   "name": "Number 39: Utopia, Emissary of Light",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN011|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN011",
-   "name": "Gagaga Magician - Gagaga Magic",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN012|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN012",
-   "name": "Gagaga Girl - Cell Phone Subtraction",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN013|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN013",
-   "name": "Odd-Eyes Pendulum Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN014|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN014",
-   "name": "Horoscope Sorcerer, the Stargazer Magician",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN015|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN015",
-   "name": "Astrograph Sorcerer, the Starfrost Magician",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN016|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN016",
-   "name": "Decode Talker Integration",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN017|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN017",
-   "name": "Cyberse Code Magician",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMO|MAMO-EN018|New||0",
-   "set": "MAMO",
-   "set_name": "Magnificent Monsters",
-   "number": "MAMO-EN018",
-   "name": "Cyberse Contract Witch",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN001|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN001",
-   "name": "Blue-Eyes White Dragon, the White Phantom Beast",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN002|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN002",
-   "name": "Deep-Eyes White Dragon, the Blue Abyss",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN003|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN003",
-   "name": "The Guiding Flute of Summoning Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN004|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN004",
-   "name": "Cyber End Dragon, the Final Strike Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN005|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN005",
-   "name": "Cyber Dragon, the Luminous Mech Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN006|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN006",
-   "name": "Future Fusion Nova",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN007|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN007",
-   "name": "Crimson Dragon Quetzalcoatl",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN008|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN008",
-   "name": "Red Nova Dragon - Burning Soul",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN009|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN009",
-   "name": "Red Dragon Archfiend's Chains",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN010|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN010",
-   "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN011|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN011",
-   "name": "Galaxy-Eyes Photon Change Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN012|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN012",
-   "name": "Galaxy Defense Robot Orbital 7",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN013|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN013",
-   "name": "Starving Venom Fusion Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN014|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN014",
-   "name": "Clear Wing Synchro Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN015|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN015",
-   "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN016|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN016",
-   "name": "Borreload Liberator Dragon",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN017|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN017",
-   "name": "Rokket Barrage",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
-  },
-  {
-   "key": "MAMS|MAMS-EN018|New||0",
-   "set": "MAMS",
-   "set_name": "Magnificent Maestros",
-   "number": "MAMS-EN018",
-   "name": "Triple Borrel Launch",
-   "source_rarity": "New",
-   "why": "not a rarity; the same printing is already listed as Grand Master Rare, Starlight Rare, Ultra Rare"
+  }
+ ],
+ "fixed": [
+  {
+   "key": "BLGG|BLGG-EN043|Secret Rare||0",
+   "name": "Endymion Empire",
+   "change": {
+    "to_name": "Empire of Endymion"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=22321&ope=2&request_locale=en",
+    "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=34041788"
+   ],
+   "why": "QA audit BH-07: Konami's name is Empire of Endymion (YGOPRODeck has since corrected it); the old name stays searchable"
   }
  ]
 }

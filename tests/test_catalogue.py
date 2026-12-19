@@ -1,4 +1,4 @@
-"""Catalogue accuracy regression tests (QA audit BH-01, BH-02, BH-03). Run: python3 -m unittest discover tests"""
+"""Catalogue accuracy regression tests (QA audit BH-01 to BH-07). Run: python3 -m unittest discover tests"""
 import json, os, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,8 +37,10 @@ class PublishedYugioh(unittest.TestCase):
         self.assertEqual(len(low), len(set(low)), "two spellings of one rarity would show twice in the filter")
 
     def test_audited_examples(self):
+        # the "Reprint" row is kept, rarity unconfirmed: it is not assumed to be the Rare printing (BH-01: verify first)
         for no, name in (("WCPP-EN009", "Red-Eyes Darkness Dragon"), ("WCPP-EN010", "Vampire Genesis"), ("WCPP-EN011", "Infernal Flame Emperor")):
-            self.assertEqual([r["rarity"] for r in find(self.rows, no, name=name)], ["Rare"], no)
+            self.assertEqual(sorted(r["rarity"] for r in find(self.rows, no, name=name)), ["", "Rare"], no)
+        self.assertEqual(load("data/yugioh/aliases.json")["WCPP|WCPP-EN009|Reprint||0"], "WCPP|WCPP-EN009|||0")
         psy = find(self.rows, "RA05-EN002", name="PSY-Frame Driver")
         self.assertIn("Platinum Secret Rare", [r["rarity"] for r in psy])
         self.assertEqual(len(psy), 7, "the other six legitimate rarities of the printing stay")
@@ -96,6 +98,49 @@ class PublishedFusionWorld(unittest.TestCase):
         self.assertEqual(rep["review"], [])
 
 
+class PublishedNames(unittest.TestCase):
+    """BH-04 to BH-07: names and numbers as the publishers list them; old keys and names still resolve."""
+
+    def test_great_ape_is_part_of_the_name(self):
+        rs = rows("dbsfw")
+        ga = [r for r in rs if r["name"].endswith("(Great Ape)")]
+        self.assertEqual(len(ga), 11)
+        self.assertFalse([r["key"] for r in rs if "Great Ape" in r["version"]])
+        self.assertEqual({r["version"] for r in ga}, {""})
+        b = find(rs, "FB11-113", set="FB11")
+        self.assertEqual([(r["name"], r["rarity"]) for r in b], [("Bardock (Great Ape)", "R")])
+        al = load("data/dbsfw/aliases.json")
+        self.assertEqual(al["FB11|FB11-100|C|Great Ape|0"], "FB11|FB11-100|C||0")
+        live = {r["key"] for r in rs}
+        self.assertTrue(all(v in live for v in al.values() if isinstance(v, str)))
+
+    def test_masters_numbers(self):
+        rs = rows("dbsm")
+        self.assertFalse([r["key"] for r in rs if r["number"] != r["number"].upper() or r["number"].startswith("BT0-")])
+        self.assertEqual([r["set"] for r in find(rs, "BT24-043")], ["BT24", "BT24_PR"])
+        self.assertEqual(find(rs, "BT26-016", set="BT26")[0]["name"], "Android 18, Deadly Combat Settled")
+        al = load("data/dbsm/aliases.json")
+        self.assertEqual(al, {"BT24_PR|BT0-043|Uncommon||0": "BT24_PR|BT24-043|Uncommon||0", "BT24|BT0-043|Uncommon||0": "BT24|BT24-043|Uncommon||0",
+                              "BT26|Bt26-016|Super Rare||0": "BT26|BT26-016|Super Rare||0"})
+
+    def test_masters_names_keep_parallels(self):
+        rs = rows("dbsm")
+        names = {r["name"] for r in rs}
+        for bad in ("Master Rashi", "San Goku", "Krillian", "Ginyo", "Confrentation", "Transfornation", "Begining", "Interplanitary", "Thist ", "Enegry"):
+            self.assertFalse([n for n in names if bad in n], bad)
+        self.assertEqual(len(find(rs, "BT31-047", name="SS4 Son Goku & SS4 Vegeta, Hopes Intertwined")), 2)
+        # flagged for review only (R-publisher), not part of BH-06: left as the source has them
+        self.assertTrue(find(rs, "BT30-082", name="Brianna De Chateau // The 2nd Universe's Witchy Warriors"))
+        fn = load("data/dbsm/cat.json")["formerNames"]
+        self.assertEqual(fn["Master Rashi, Backing Up Comrades"], "Master Roshi, Backing Up Comrades")
+
+    def test_empire_of_endymion(self):
+        d, rs = L.read("yugioh")
+        r = find(rs, "BLGG-EN043")
+        self.assertEqual([(x["name"], x["rarity"], x["key"]) for x in r], [("Empire of Endymion", "Secret Rare", "BLGG|BLGG-EN043|Secret Rare||0")])
+        self.assertEqual(d["formerNames"], {"Endymion Empire": "Empire of Endymion"}, "the old name stays searchable")
+
+
 class Rules(unittest.TestCase):
     """What a future import may bring: the rules must stop it reaching the site."""
     SETS = [["WCPP", "World Championship 2010 Card Pack", "2010-08-01", ""], ["XYZ", "Some Deck", "2026-01-01", ""]]
@@ -103,11 +148,18 @@ class Rules(unittest.TestCase):
     def run_rules(self, cards, overrides=None):
         return R.validate("yugioh", self.SETS, cards, overrides=overrides or {})
 
-    def test_metadata_with_real_rarity_is_a_duplicate(self):
+    def test_metadata_next_to_a_real_rarity_is_kept_unconfirmed(self):
         out, rep = self.run_rules([["Vampire Genesis", 0, "WCPP-EN010", "Rare", "", 1, 0.5, "Effect Monster"],
                                    ["Vampire Genesis", 0, "WCPP-EN010", "Reprint", "", 1, None, "Effect Monster"]])
-        self.assertEqual([c[3] for c in out], ["Rare"])
-        self.assertEqual(rep["aliases"], {"WCPP|WCPP-EN010|Reprint||0": "WCPP|WCPP-EN010|Rare||0"})
+        self.assertEqual([c[3] for c in out], ["Rare", ""], "not dropped, not given the sibling's rarity")
+        self.assertEqual(rep["aliases"], {"WCPP|WCPP-EN010|Reprint||0": "WCPP|WCPP-EN010|||0"})
+        self.assertEqual(rep["quarantine"][0]["siblings"], ["Rare"])
+
+    def test_spelling_duplicate_is_dropped(self):
+        out, rep = self.run_rules([["Bitron", 1, "XYZ-EN001", "Starfoil Rare", "", 1, 1.4, "Normal Monster"],
+                                   ["Bitron", 1, "XYZ-EN001", "Starfoil", "", 1, None, "Normal Monster"]])
+        self.assertEqual([c[3] for c in out], ["Starfoil Rare"])
+        self.assertEqual(rep["aliases"], {"XYZ|XYZ-EN001|Starfoil||0": "XYZ|XYZ-EN001|Starfoil Rare||0"})
 
     def test_metadata_alone_is_quarantined_not_guessed(self):
         for bad in ("New", "2", "3", "New artwork", "European debut", "Oceanian debut", "European & Oceanian debut", "force-SMW"):
@@ -142,6 +194,30 @@ class Rules(unittest.TestCase):
                                             ["Piccolo", 0, "FB10-068", "UC", "", "FB10-068.webp", None, "Battle"]], overrides={})
         self.assertTrue(any("FB10-067" in x.get("problem", "") for x in rep["review"]))
 
+    def test_publisher_name_parts_stay_in_the_name(self):
+        sets = [["FB11", "Brightness of Hope", "2026-10-16", "Booster"]]
+        out, rep = R.validate("dbsfw", sets, [["Fasha", 0, "FB11-100", "C", "Great Ape", "FB11-100_p1.webp", None, "Battle"],
+                                              ["Tora", 0, "FB11-107", "UC", "Great Ape · Alternate Art", "1", None, "Battle"],
+                                              ["Son Goku (Mini)", 0, "FB11-001", "SR", "", "1", None, "Battle"]], overrides={})
+        self.assertEqual([(c[0], c[4]) for c in out], [("Fasha (Great Ape)", ""), ("Tora (Great Ape)", "Alternate Art"), ("Son Goku (Mini)", "")])
+        self.assertEqual(out[0][5], "FB11-100_p1.webp", "the picture is not guessed; it is listed for review")
+        self.assertTrue(any(x.get("img") == "FB11-100_p1.webp" for x in rep["review"]))
+        self.assertEqual(rep["aliases"]["FB11|FB11-100|C|Great Ape|0"], "FB11|FB11-100|C||0")
+
+    def test_masters_numbers_are_upper_case(self):
+        out, rep = R.validate("dbsm", [["BT26", "Ultimate Advent", "", "Booster"]],
+                              [["Android 18", 0, "Bt26-016", "Super Rare", "", "1", None, "Battle"]], overrides={})
+        self.assertEqual(out[0][2], "BT26-016")
+        self.assertEqual(rep["aliases"], {"BT26|Bt26-016|Super Rare||0": "BT26|BT26-016|Super Rare||0"})
+
+    def test_renamed_card_keeps_its_old_name_searchable(self):
+        ov = {"yugioh": {"rows": [{"set": "XYZ", "number": "XYZ-EN043", "name": "Endymion Empire", "to_name": "Empire of Endymion"}]}}
+        for name in ("Endymion Empire", "Empire of Endymion"):        # before and after the source is corrected
+            out, rep = self.run_rules([[name, 1, "XYZ-EN043", "Secret Rare", "", 1, None, "Spell"]], ov)
+            self.assertEqual(out[0][0], "Empire of Endymion")
+            self.assertEqual(rep["names"], {"Endymion Empire": "Empire of Endymion"})
+            self.assertEqual(rep["aliases"], {}, "a name is not part of the key")
+
 
 class Importer(unittest.TestCase):
     """build_catalogue.dragonball() with TCGplayer's audited mistakes, offline (no network)."""
@@ -172,6 +248,21 @@ class Importer(unittest.TestCase):
         promo = [c for c in out if sets[c[1]][0] == "DBSFW_TPR"][0]
         self.assertEqual(promo[2], "FB10-067")
         self.assertEqual(promo[5], "21", "a promo version keeps its product picture, never another card's parallel")
+
+
+    def test_great_ape_is_read_as_a_name(self):
+        groups = [({"groupId": 1, "abbreviation": "FB11", "name": "Brightness of Hope", "publishedOn": "2026-10-16"}, [
+            {"productId": 31, "name": "Fasha (Great Ape)", "extendedData": [{"name": "Number", "value": "FB11-100"}, {"name": "Rarity", "value": "C"}]},
+            {"productId": 32, "name": "Bardock (Great Ape) (Alternate Art)", "extendedData": [{"name": "Number", "value": "FB11-113"}, {"name": "Rarity", "value": "R"}]},
+        ], [])]
+        imgs = {"FB11-100": "FB11-100.webp", "FB11-100_p1": "FB11-100_p1.webp"}
+        old = (bc.tcgcsv, bc.official)
+        bc.tcgcsv, bc.official = (lambda *a: iter(groups)), (lambda finder, what: imgs)
+        try:
+            _, sets, out = bc.dragonball(None, True, 80, "fw")
+        finally:
+            bc.tcgcsv, bc.official = old
+        self.assertEqual([(c[0], c[4], c[5]) for c in out], [("Fasha (Great Ape)", "", "FB11-100.webp"), ("Bardock (Great Ape)", "Alternate Art", "32")])
 
 
 class Generated(unittest.TestCase):

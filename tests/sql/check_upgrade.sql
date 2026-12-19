@@ -27,9 +27,18 @@ begin
     if n <> 1 then raise exception 'listing not moved to the corrected rarity key (%)', n; end if;
     select count(*) into n from public.wishlist where card_key = 'WCPP|WCPP-EN009|Rare||0' and max_price = 5.00;
     if n <> 1 then raise exception 'wishlist not moved to the corrected rarity key (%)', n; end if;
-    select count(*) into n from public.listings where card_key = 'CH01|CH01-EN014|New artwork||0';
+    select count(*) into n from public.listings where card_key = 'CH01|CH01-EN014|||0';
+    if n <> 1 then raise exception 'quarantined printing: listing not moved to its unconfirmed key (%)', n; end if;
+    -- an old key that could be several printings is not moved, and shows in card_key_review
+    insert into public.card_key_aliases (game, old_key, candidates) values ('yugioh', 'TEST|TEST-EN001|Odd||0', array['TEST|TEST-EN001|Rare||0', 'TEST|TEST-EN001|Super Rare||0'])
+      on conflict do nothing;
+    insert into public.listings (seller_id, game, card_key, card_name, condition, price, quantity)
+      select '00000000-0000-0000-0000-00000000000a', 'yugioh', 'TEST|TEST-EN001|Odd||0', 'Test card', 'NM', 1, 1
+      where not exists (select 1 from public.listings where card_key like 'TEST|%');
+    perform public.apply_card_key_aliases();
+    select count(*) into n from public.listings where card_key = 'TEST|TEST-EN001|Odd||0';
     if n <> 1 then raise exception 'ambiguous listing should stay on its key (%)', n; end if;
-    select count(*) into n from public.card_key_review where card_key = 'CH01|CH01-EN014|New artwork||0';
+    select count(*) into n from public.card_key_review where card_key = 'TEST|TEST-EN001|Odd||0';
     if n <> 1 then raise exception 'ambiguous listing missing from card_key_review (%)', n; end if;
   end if;
   raise notice 'upgrade check passed';

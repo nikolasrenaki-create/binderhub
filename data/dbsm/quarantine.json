@@ -1,4 +1,201 @@
 {
+ "fixed": [
+  {
+   "key": "BT26|Bt26-016|Super Rare||0",
+   "name": "Android 18, Deadly Combat Settled",
+   "change": {
+    "to_number": "BT26-016"
+   },
+   "why": "QA audit BH-04/BH-05: publisher name and number format"
+  },
+  {
+   "key": "BT24_PR|BT0-043|Uncommon||0",
+   "name": "Minotia, Overcoming Destiny",
+   "change": {
+    "to_number": "BT24-043"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428024&search=true"
+   ],
+   "why": "QA audit BH-05: BT0-043 is not a card number; Bandai's Beyond Generations list has Minotia, Overcoming Destiny as BT24-043"
+  },
+  {
+   "key": "BT24|BT0-043|Uncommon||0",
+   "name": "Minotia, Overcoming Destiny",
+   "change": {
+    "to_number": "BT24-043"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428024&search=true"
+   ],
+   "why": "QA audit BH-05: BT0-043 is not a card number; Bandai's Beyond Generations list has Minotia, Overcoming Destiny as BT24-043"
+  },
+  {
+   "key": "BT31|BT31-047|Rare||0",
+   "name": "SS4 San Goku & SS4 Vegeta, Hopes Intertwined",
+   "change": {
+    "to_name": "SS4 Son Goku & SS4 Vegeta, Hopes Intertwined"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-047 \"SS4 Son Goku & SS4 Vegeta, Hopes Intertwined\""
+  },
+  {
+   "key": "BT31|BT31-105|Rare||0",
+   "name": "Female Warrior in Black, Thist for Power",
+   "change": {
+    "to_name": "Female Warrior in Black, Thirst for Power"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-105 \"Female Warrior in Black, Thirst for Power\""
+  },
+  {
+   "key": "BT31_PR|BT31-047|Rare||0",
+   "name": "SS4 San Goku & SS4 Vegeta, Hopes Intertwined",
+   "change": {
+    "to_name": "SS4 Son Goku & SS4 Vegeta, Hopes Intertwined"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-047 \"SS4 Son Goku & SS4 Vegeta, Hopes Intertwined\""
+  },
+  {
+   "key": "BT31_PR|BT31-105|Rare||0",
+   "name": "Female Warrior in Black, Thist for Power",
+   "change": {
+    "to_name": "Female Warrior in Black, Thirst for Power"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428031&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT31-105 \"Female Warrior in Black, Thirst for Power\""
+  },
+  {
+   "key": "BT30_PR|BT30-092|Uncommon||0",
+   "name": "Master Rashi, Backing Up Comrades",
+   "change": {
+    "to_name": "Master Roshi, Backing Up Comrades"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428030&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT30-092 \"Master Roshi, Backing Up Comrades\""
+  },
+  {
+   "key": "BT29|BT29-060|Rare||0",
+   "name": "Ginyo Force, All Members Present",
+   "change": {
+    "to_name": "Ginyu Force, All Members Present"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428029&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT29-060 \"Ginyu Force, All Members Present\""
+  },
+  {
+   "key": "BT29_PR|BT29-060|Rare||0",
+   "name": "Ginyo Force, All Members Present",
+   "change": {
+    "to_name": "Ginyu Force, All Members Present"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428029&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT29-060 \"Ginyu Force, All Members Present\""
+  },
+  {
+   "key": "BT27|BT27-072|Uncommon||0",
+   "name": "Lucifer, Confrentation",
+   "change": {
+    "to_name": "Lucifer, Confrontation"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-072 \"Lucifer, Confrontation\""
+  },
+  {
+   "key": "BT27|BT27-077|Uncommon||0",
+   "name": "Frieza, Grotesque Transfornation",
+   "change": {
+    "to_name": "Frieza, Grotesque Transformation"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-077 \"Frieza, Grotesque Transformation\""
+  },
+  {
+   "key": "BT27_PR|BT27-049|Rare||0",
+   "name": "Son goku, Enegry Build-Up",
+   "change": {
+    "to_name": "Son Goku, Energy Build-Up"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-049 \"Son Goku, Energy Build-Up\""
+  },
+  {
+   "key": "BT27_PR|BT27-072|Uncommon||0",
+   "name": "Lucifer, Confrentation",
+   "change": {
+    "to_name": "Lucifer, Confrontation"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-072 \"Lucifer, Confrontation\""
+  },
+  {
+   "key": "BT27_PR|BT27-077|Uncommon||0",
+   "name": "Frieza, Grotesque Transfornation",
+   "change": {
+    "to_name": "Frieza, Grotesque Transformation"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428027&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT27-077 \"Frieza, Grotesque Transformation\""
+  },
+  {
+   "key": "BT26|BT26-012|Common||0",
+   "name": "SS Son Goku, Begining of Deadly Combat",
+   "change": {
+    "to_name": "SS Son Goku, Beginning of Deadly Combat"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428026&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT26-012 \"SS Son Goku, Beginning of Deadly Combat\""
+  },
+  {
+   "key": "BT25_PR|BT25-030|Uncommon||0",
+   "name": "Krillian, Tournament Entry",
+   "change": {
+    "to_name": "Krillin, Tournament Entry"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428025&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT25-030 \"Krillin, Tournament Entry\""
+  },
+  {
+   "key": "DBS-B19|BT19-045|Uncommon||0",
+   "name": "Son Goku, Interplanitary Training",
+   "change": {
+    "to_name": "Son Goku, Interplanetary Training"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/us-en/cardlist/?category=428019&search=true"
+   ],
+   "why": "QA audit BH-06: misspelt name; Bandai's card list names BT19-045 \"Son Goku, Interplanetary Training\""
+  }
+ ],
  "review": [
   {
    "set": "BT26",

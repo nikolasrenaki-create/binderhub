@@ -1020,6 +1020,8 @@ function loadGame(g){
     d.rank=new Map(d.order.map((i,k)=>[i,k]));const MAIN={magic:['expansion','core','masters','draft innovation'],onepiece:['Booster'],dbsfw:['Booster'],dbsm:['Booster']}[g];
     d.cur0=d.cur=d.order.find(i=>(!d.sets[i][2]||d.sets[i][2]<=today)&&(!MAIN||MAIN.includes(d.sets[i][3])))??d.order[0];
     d.aliases=al;if(BH.setAliases)BH.setAliases(g,al);
+    /* corrected names (cat.json formerNames: old name -> today's name) stay searchable and importable */
+    d.formerBy={};for(const [o,n] of Object.entries(raw.formerNames||{}))d.formerBy[n]=(d.formerBy[n]?d.formerBy[n]+' ':'')+o;
     d.stapleSet=new Set(raw.staples||[]);d.rar=raw.rars.filter(Boolean);d.vars=[...new Set(raw.vars.flatMap(v=>v?v.split(' · '):[]))].slice(0,20);
     attachSpr(d,sp);
     d.prep=performance.now()-t;
@@ -1033,7 +1035,7 @@ function loadGame(g){
 function idxNew(d){const n=d.cards.length;return {i:0,seen:new Map(),keys:new Array(n),hay:new Array(n),byName:new Map(),byKey:new Map(),byNum:new Map()}}
 function idxStep(d,x,lim){for(;x.i<lim;x.i++){const i=x.i,c=d.cards[i],s=d.sets[c[1]];
   const b=`${s[0]}|${c[2]}|${c[3]}|${c[4]}`,m=x.seen.get(b)||0;x.seen.set(b,m+1);const k=x.keys[i]=b+'|'+m;
-  x.hay[i]=(c[0]+' '+s[0]+' '+c[2]+' '+s[0]+'-'+c[2]+' '+c[4]+(d.nameTags?' '+d.nameTags[c[8]].map(t=>d.tags[t]).join(' '):'')).toLowerCase();
+  x.hay[i]=(c[0]+' '+s[0]+' '+c[2]+' '+s[0]+'-'+c[2]+' '+c[4]+(d.formerBy&&d.formerBy[c[0]]?' '+d.formerBy[c[0]]:'')+(d.nameTags?' '+d.nameTags[c[8]].map(t=>d.tags[t]).join(' '):'')).toLowerCase();
   let a=x.byName.get(c[0]);if(!a)x.byName.set(c[0],a=[]);a.push(i);x.byKey.set(k,i);const nk=(s[0]+'|'+c[2]).toLowerCase();if(!x.byNum.has(nk))x.byNum.set(nk,i);const nn=c[2].toLowerCase();if(!x.byNum.has(nn))x.byNum.set(nn,i)}}
 /* retired keys of corrected printings (data/<game>/aliases.json) open the printing they became; wishlists, stock and
    collections saved in this browser under an old key keep working. Keys that could be several printings are left out. */
@@ -1406,7 +1408,7 @@ function openCard(g,i){
   $('#dbox').innerHTML=`<div class="dh"><div><h2 id="dName">${esc(c[0])}</h2><div class="st">${esc(c[7]||'')}</div></div><div class="bar" style="margin:0;flex-wrap:nowrap"><button class="sm" id="dWish" aria-pressed="false">Wishlist</button><button class="sm" id="dClose">Close</button></div></div>
 <div class="dgrid" style="margin-top:14px"><div>${zoom?`<button class="artz" id="dZoom" aria-label="Bigger picture">${artHTML(d,i,1)}<span class="zi" aria-hidden="true">⤢</span></button>`:artHTML(d,i,1)}${alts?`<p class="st">This card has ${typeof alts==='number'?alts:alts.length} different artworks across its printings.</p>`:''}</div>
 <div>
-<div class="facts"><div><b><button class="lk" id="dSet">${esc(s[1])}</button></b></div>${d.nameTags?d.nameTags[c[8]].map(t=>`<div><button class="lk" data-deck="${t}">${esc(d.tags[t])}</button></div>`).join(''):''}${d.stapleSet&&d.stapleSet.has(c[8])?`<div><span class="tag">${d.stapleLabel.startsWith('Commander')?'Commander staple':'Staple'}</span></div>`:''}<div><b>${esc(c[2])}</b></div><div>${esc(c[3]||'—')}</div>${c[4]?`<div><span class="tag v">${esc(c[4])}</span></div>`:''}</div>
+<div class="facts"><div><b><button class="lk" id="dSet">${esc(s[1])}</button></b></div>${d.nameTags?d.nameTags[c[8]].map(t=>`<div><button class="lk" data-deck="${t}">${esc(d.tags[t])}</button></div>`).join(''):''}${d.stapleSet&&d.stapleSet.has(c[8])?`<div><span class="tag">${d.stapleLabel.startsWith('Commander')?'Commander staple':'Staple'}</span></div>`:''}<div><b>${esc(c[2])}</b></div><div>${c[3]?esc(c[3]):d.key==='yugioh'?'<span title="The source gave no valid rarity for this printing; it is waiting for a check against the official card database">Rarity not confirmed yet</span>':'—'}</div>${c[4]?`<div><span class="tag v">${esc(c[4])}</span></div>`:''}</div>
 <div class="prices">${d.currency?`<div><span class="st">Trend</span><div class="big">${fmt(refEUR(d,c[6]),'EUR')}</div><span class="st">${c[6]==null?'No market price yet':d.currency==='USD'?`${fmt(c[6],'USD')} on TCGplayer`:'Cardmarket trend'}</span></div>`:''}
 <div><span class="st">From</span><div class="big" id="dFrom">…</div><span class="st" id="dOffers">&nbsp;</span></div></div><div class="palert" id="dAlert"></div>${have?`<div class="st">You have ${have} in stock</div>`:''}
 <div class="chrow"><span class="st" id="chLH"></span><div class="chips" id="chr" role="group" aria-label="Period"></div></div><div class="cw"><svg id="chart" role="img" aria-label="Price history chart"></svg><div id="tip" class="hide"></div></div>
@@ -2169,6 +2171,7 @@ $('#cartBody').addEventListener('click',async e=>{
 const normN=t=>t.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function nameIdx(d){if(d.byNorm)return d.byNorm;ensureIdx(d);const m=new Map();
   for(const n of d.byName.keys()){const k=normN(n);if(!m.has(k))m.set(k,n);if(n.includes(' // ')){const f=normN(n.split(' // ')[0]);if(!m.has(f))m.set(f,n)}}
+  for(const [o,n] of Object.entries(d.formerNames||{}))if(d.byName.has(n)){const k=normN(o);if(!m.has(k))m.set(k,n)}
   return d.byNorm=m}
 const DK_HEAD=/^(main|main ?deck|extra|extra ?deck|side|side ?deck|sideboard|deck|commander|companion|maybeboard|considering|pok[eé]mon|trainers?|energy|energies|leaders?|characters?|events?|stages?|monsters?|spells?|traps?|creatures?|instants?|sorcer(y|ies)|artifacts?|enchantments?|planeswalkers?|lands?|battles?)\b[^a-z0-9]*(\d+)?[^a-z0-9]*$/i;
 function parseDeck(txt){
