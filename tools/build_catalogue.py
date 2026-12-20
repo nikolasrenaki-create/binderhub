@@ -293,6 +293,13 @@ def dragonball(cache, offline, category, kind):
     foil of a card is a listing option (Foil), not a printing of its own, so its price is used only when there is no
     plain one. Special versions ("(Alternate Art)", "(Gold Stamped)") become the row's version."""
     rows, sets, seen = [], [], set()
+    # TCGplayer moves the date of ongoing promo sets (judge, tournament cards) forward whenever it touches them:
+    # promo sets already in the catalogue keep the date they have, so they do not look newly released every day
+    key = "dbsfw" if kind == "fw" else "dbsm"
+    try:
+        had = {s[0]: s[2] for s in load(os.path.join(OUT, key, "cat.json"))["sets"]}
+    except Exception:
+        had = {}
     for g, products, prices in tcgcsv(cache, offline, category):
         pr = {}
         for p in prices:
@@ -321,7 +328,10 @@ def dragonball(cache, offline, category, kind):
         seen.add(code)
         nm = g.get("name") or code
         series = dbs_series(code, nm)
-        sets.append([code, nm, (g.get("publishedOn") or "")[:10], series])
+        date = (g.get("publishedOn") or "")[:10]
+        if series == "Promo" and code in had:  # an empty date stays empty: an ongoing promo has no release date
+            date = had[code]
+        sets.append([code, nm, date, series])
         rows.append(cards)
     imgs = official(fw_images if kind == "fw" else masters_images, kind)
     # Corrections confirmed against the official list (tools/catalogue_overrides.json) come first, so the picture is
@@ -440,6 +450,13 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
     # validation (tools/catalogue_rules.py): canonical rarities, no non-rarity values, confirmed corrections,
     # old keys of corrected printings kept as aliases so listings, wishlists and price history still find them
     cards, report = catalogue_rules.validate(key, sets, cards)
+    # keys the source itself retired since the last build (a new version or rarity) keep leading to the card
+    if os.path.exists(os.path.join(OUT, key, "cat.json")):
+        _, before = catalogue_lib.read(key, os.path.dirname(OUT))
+        now = [(k, sets[c[1]][0], c[2], c[0]) for k, c in zip(catalogue_rules.keys_of(sets, cards), cards)]
+        moved, gone = catalogue_rules.continuity([(r["key"], r["set"], r["number"], r["name"]) for r in before], now, report["aliases"])
+        report["aliases"].update(moved)
+        report["review"] += [{"key": k, "problem": "printing no longer in the source; listings with this key keep their text"} for k in gone]
     catalogue_rules.publish_report(key, report, OUT, ROOT)
     counts = [0] * len(sets)
     for c in cards:

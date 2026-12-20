@@ -100,19 +100,6 @@
    "why": "QA audit BH-04/BH-05: publisher name and number format"
   },
   {
-   "key": "FB12|FB12-112|C||0",
-   "name": "Contingency Plan",
-   "change": {
-    "to_number": "FB12-120",
-    "to_img": "FB12-120.webp"
-   },
-   "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-120",
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB12-112"
-   ],
-   "why": "QA audit BH-03: TCGplayer gives FB12-112, which is Frieza; Contingency Plan (Extra, Black, C) is FB12-120"
-  },
-  {
    "key": "FB10|FB10-068|R||0",
    "name": "Piccolo - FB10-067",
    "change": {

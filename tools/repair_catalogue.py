@@ -11,7 +11,7 @@ import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_catalogue as bc, catalogue_rules
-from catalogue_lib import read, refresh_manifest, GAMES
+from catalogue_lib import read, refresh_manifest, sync_sprites, tiles, GAMES
 
 STRUCT = {"game", "built", "sets", "names", "types", "rars", "vars", "nameType", "blocks", "stride", "c", "alts", "tags", "nameTags", "staples", "formerNames"}
 
@@ -41,7 +41,19 @@ def decode(game):
 
 def repair(game):
     d, meta, sets, cards = decode(game)
+    built, before = tiles(game)
     info = bc.write(game, d["game"], meta, sets, cards, prices=False, built=d["built"])
+    # picture sheets cut from the uncorrected catalogue (same build date, so the site still uses them)
+    sp_path = os.path.join(bc.OUT, "img", game + ".json")
+    if os.path.exists(sp_path):
+        sheet = json.load(open(sp_path, encoding="utf-8"))
+        if sheet.get("built") == built:
+            moved = sync_sprites(sheet, before, tiles(game)[1])
+            if moved:
+                with open(sp_path, "w", encoding="utf-8") as f:
+                    json.dump(sheet, f, separators=(",", ":"))
+                what = ", ".join(f"{d['sets'][si][0]} {how}" for si, how in moved)
+                print(f"  picture sheets: {len(moved)} sets adjusted ({what})")
     path = os.path.join(bc.OUT, "index.json")
     index = json.load(open(path, encoding="utf-8"))
     for g in index:
@@ -59,7 +71,10 @@ def main():
         for g in args or GAMES:
             d, meta, sets, cards = decode(g)
             new, rep = catalogue_rules.validate(g, sets, cards)
-            if len(new) != len(cards) or rep["aliases"] or rep["fixed"] or rep["names"] != d.get("formerNames", {}) or any(a != b for a, b in zip(new, cards)):
+            ap = os.path.join(bc.OUT, g, "aliases.json")
+            have = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
+            # an alias already recorded is not a change (a key the source itself corrected is re-found on every run)
+            if len(new) != len(cards) or any(have.get(k) != v for k, v in rep["aliases"].items()) or rep["fixed"] or rep["names"] != d.get("formerNames", {}) or any(a != b for a, b in zip(new, cards)):
                 bad.append(g)
         if bad:
             sys.exit("catalogue rules would change: " + ", ".join(bad) + " (run python3 tools/repair_catalogue.py " + " ".join(bad) + ")")

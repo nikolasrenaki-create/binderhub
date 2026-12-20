@@ -1021,18 +1021,6 @@
  ],
  "fixed": [
   {
-   "key": "BLGG|BLGG-EN043|Secret Rare||0",
-   "name": "Endymion Empire",
-   "change": {
-    "to_name": "Empire of Endymion"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=22321&ope=2&request_locale=en",
-    "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=34041788"
-   ],
-   "why": "QA audit BH-07: Konami's name is Empire of Endymion (YGOPRODeck has since corrected it); the old name stays searchable"
-  },
-  {
    "key": "KC01|KC01-EN001|New||0",
    "name": "Attack Guidance Armor",
    "change": {

@@ -44,8 +44,16 @@ try {
   }, pos);
   console.log(`"dragon": ${total} results; listing on result ${pos + 1}: ${card.name} (${card.key})`);
   await page.keyboard.press('Escape'); await page.locator('#cq').blur(); await page.waitForTimeout(200);
+  // the first lookup fails (network down): the page says so with Try again, and caches nothing
+  await page.evaluate(() => { const real = window.BH.offerIndex.bind(window.BH); let n = 0;
+    window.BH.offerIndex = g => ++n === 1 ? Promise.reject(new Error('Network error (test)')) : real(g) });
   await page.click('#chips [data-fo]');
-  await page.waitForFunction(() => !window.BH_TEST.search().wait, null, { timeout: 30000 });
+  await page.waitForSelector('#grid [data-foretry]', { timeout: 30000 });
+  const err = await page.evaluate(() => window.BH_TEST.search());
+  if (err.results.length || !/Network error/.test(err.error || '')) fail(`failed lookup: ${JSON.stringify({ n: err.results.length, e: err.error })}`);
+  else console.log('PASS a failed lookup is shown with Try again, not as "nothing for sale"');
+  await page.click('#grid [data-foretry]');
+  await page.waitForFunction(() => !window.BH_TEST.search().wait && !window.BH_TEST.search().error, null, { timeout: 30000 });
   const got = await page.evaluate(() => window.BH_TEST.search().results);
   if (got.length !== 1 || got[0] !== card.i) fail(`"For sale" shows ${JSON.stringify(got.slice(0, 5))} (${got.length}), expected only result ${card.i}`);
   else console.log('PASS "For sale" shows the listed card at position', pos + 1);

@@ -157,6 +157,22 @@ try {
     check(!failed.length && !errors.length, `locale change: no failed requests or page errors ${failed.concat(errors).join(' | ')}`);
     await ctx.close();
   }
+  // merged with main's sell page: a printing waiting for Konami says so, and "Sell this card" opens and closes its page
+  for (const view of ['desktop', 'phone']) {
+    const { ctx, page, errors } = await open(browser, view, { game: 'yugioh' });
+    await loaded(page, 'yugioh');
+    await page.fill('#cq', 'WP11-EN007');
+    await page.waitForSelector('#grid .tile[data-ck="WP11|WP11-EN007|||0"]', { timeout: 30000 });
+    await page.click('#grid .tile[data-ck="WP11|WP11-EN007|||0"]');
+    await page.waitForSelector('#dMain', { timeout: 10000 });
+    check(/Rarity not confirmed yet/.test(await page.locator('#dMain .facts').textContent()), `${view}: unconfirmed rarity is labelled in the card window`);
+    await page.click('#dSellB');
+    check(await page.locator('#dSellP').isVisible() && !(await page.locator('#dMain').isVisible()), `${view}: "Sell this card" opens the sell page`);
+    await page.click('#dSBack');
+    check(await page.locator('#dMain').isVisible() && !(await page.locator('#dSellP').isVisible()), `${view}: Back returns to the card`);
+    check(!errors.length, `${view}: card window without page errors ${errors.join(' | ')}`);
+    await ctx.close();
+  }
   {
     let calls = 0;
     const { ctx, page } = await open(browser, 'phone', { lang: 'el', i18n: r => { calls++; r.fulfill({ status: 503, body: '' }) } });

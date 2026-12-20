@@ -100,7 +100,7 @@ def validate(game, sets, cards, overrides=None):
     used = [False] * len(cards)
     drop, dup_of = set(), {}
 
-    par_review, img_ok = [], set()
+    par_review, img_ok, src_fixed = [], set(), []
     # 0. Dragon Ball: card numbers are upper case (Bandai's "BT26-016", not "Bt26-016", QA audit BH-05), and words
     # of the publisher's name that an older parser moved into the version go back into the name (BH-04)
     if game in ("dbsfw", "dbsm"):
@@ -132,6 +132,13 @@ def validate(game, sets, cards, overrides=None):
         if not hits and any(_match(done, sets, c) for c in cards):
             if "to_name" in o and o["to_name"] != o["name"]:
                 report["names"][o["name"]] = o["to_name"]      # the old name stays searchable after the source is corrected
+            # the source now has the corrected number, rarity or version itself: the key listings saved before the
+            # source changed still has to find the card (FB12-112 -> FB12-120 arrived this way on 19 December)
+            was = f"{o['set']}|{o['number']}|{o.get('rarity', '')}|{o.get('version') or ''}"
+            if "rarity" in o and was != f"{o['set']}|{done['number']}|{done['rarity']}|{done.get('version') or ''}":
+                at = [j for j, c in enumerate(cards) if _match(done, sets, c)]
+                if len(at) == 1:
+                    src_fixed.append((was, at[0]))
             continue                     # already corrected earlier in the build (Dragon Ball: before pictures are chosen)
         if len(hits) != 1:
             report["review"].append({"override": o, "problem": f"matches {len(hits)} rows (expected 1): not applied"})
@@ -231,6 +238,11 @@ def validate(game, sets, cards, overrides=None):
     for i in keep:
         if old_keys[i] != new_of[i]:
             report["aliases"][old_keys[i]] = new_of[i]
+    for was, j in src_fixed:
+        # only when no printing has that key base today: then the retired key was its first (and only) occurrence
+        # nor when a row of today's source still has that key (its own alias, if it moved, wins)
+        if j in new_of and was + "|0" not in old_keys and not any(k.rsplit("|", 1)[0] == was for k in new_keys):
+            report["aliases"][was + "|0"] = new_of[j]
     for i in drop:
         c = cards[i]
         cand = [new_of[j] for j in keep if cards[j][1] == c[1] and cards[j][2] == c[2] and cards[j][0] == c[0] and cards[j][4] == c[4]]
@@ -246,6 +258,42 @@ def validate(game, sets, cards, overrides=None):
     for k in [k for k in report["aliases"] if k in live]:      # an old key that is now another row's key stays that row's
         report["review"].append({"key": k, "problem": "old key is reused by another printing; alias not kept", "was": report["aliases"].pop(k)})
     return new_cards, report
+
+
+def continuity(prev, now, known=()):
+    """Keys the source retired between two builds, mapped to today's printing. prev and now are [(key, set code,
+    number, name)]. The source can change a printing's version or rarity (Scryfall added "Borderless" to 19 Magic
+    printings in December), and both are part of the key: without a mapping the listings, wishlists and price
+    history saved under the old key lose their card. Exactly one new printing with the same set, number and name
+    becomes the alias; several, or a printing of the same name in the set under another number, are listed as
+    candidates (the database leaves those for review, nothing is moved); none at all means the card left the source."""
+    live = {k for k, *_ in now}
+    was = {k for k, *_ in prev}
+    fresh = [(k, s, no, n) for k, s, no, n in now if k not in was]
+    by_no, by_name = {}, {}
+    for k, s, no, n in fresh:
+        by_no.setdefault((s, no, n), []).append(k)
+        by_name.setdefault((s, n), []).append(k)
+    out, gone = {}, []
+    for k, s, no, n in prev:
+        if k in live or k in known:
+            continue
+        hit = by_no.get((s, no, n), [])
+        if len(hit) > 1:
+            # a plain and a special version of one card: the same version, else the same rarity, decides
+            _, r, v, _ = k.rsplit("|", 3)
+            for same in (lambda h: h.rsplit("|", 3)[2] == v, lambda h: h.rsplit("|", 3)[1] == r):
+                one = [h for h in hit if same(h)]
+                if len(one) == 1:
+                    hit = one
+                    break
+        if len(hit) == 1:
+            out[k] = hit[0]
+        elif hit or by_name.get((s, n)):
+            out[k] = sorted(hit or by_name[(s, n)])
+        else:
+            gone.append(k)
+    return out, gone
 
 
 def merge_aliases(path, new):

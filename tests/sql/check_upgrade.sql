@@ -41,6 +41,8 @@ begin
     if n <> 1 or (select count(*) from public.wishlist where card_name = 'Merge test') <> 1 then raise exception 'wishlist merge failed (%)', n; end if;
     select count(*) into n from public.listings where card_key = 'CH01|CH01-EN014|Ultra Rare||0';
     if n <> 1 then raise exception 'listing not moved to the Konami-confirmed printing (%)', n; end if;
+    select count(*) into n from public.listings where card_key = 'SPG|159|Mythic|Borderless|0' and game = 'magic';
+    if n <> 1 then raise exception 'listing under a key the source retired not moved (%)', n; end if;
     -- an old key that could be several printings is not moved, and shows in card_key_review
     insert into public.card_key_aliases (game, old_key, candidates) values ('yugioh', 'TEST|TEST-EN001|Odd||0', array['TEST|TEST-EN001|Rare||0', 'TEST|TEST-EN001|Super Rare||0'])
       on conflict do nothing;

@@ -29,6 +29,33 @@ def read(game, root=ROOT):
     return d, rows
 
 
+def tiles(game, root=ROOT):
+    """{set index: [picture of each printing, in catalogue order]}: what a set's picture sheet was cut from."""
+    d, rows = read(game, root)
+    out, r = {}, 0
+    for si, n in d["blocks"]:
+        out.setdefault(si, []).extend(x["img"] for x in rows[r:r + n]); r += n
+    return d["built"], out
+
+
+def sync_sprites(sheet, before, after):
+    """A picture sheet (data/img/<game>.json) after catalogue corrections that keep the build date: a tile whose
+    printing now has another picture is listed as missing, so the site shows that printing's own picture; a set
+    whose printings were added, dropped or moved loses its sheets (every tile would be off). Returns the changes."""
+    changed = []
+    for key in list(sheet.get("sets", {})):
+        old, new, ent = before.get(int(key)), after.get(int(key)), sheet["sets"][key]
+        if old == new:
+            continue
+        if old is None or new is None or len(old) != len(new) or len(new) != ent["n"]:
+            del sheet["sets"][key]; changed.append((int(key), "dropped"))
+            continue
+        miss = sorted(set(ent.get("miss", [])) | {r for r, (a, b) in enumerate(zip(old, new)) if a != b})
+        if miss != ent.get("miss", []):
+            ent["miss"] = miss; changed.append((int(key), "tiles"))
+    return changed
+
+
 # optional per-game files the site asks for only when they exist (QA audit BH-10): name in data/index.json "assets" -> path
 ASSETS = {"sets": "data/{g}/sets.json", "sprites": "data/img/{g}.json"}
 

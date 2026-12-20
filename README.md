@@ -10,7 +10,7 @@ A trading card seller hub with the full catalogues of Yu-Gi-Oh!, Pokémon, Magic
 - `data/<game>/cat.json`: the compact full catalogue (names, types, rarities and versions stored once; rows as indexes; sets as runs).
 - `data/<game>/img.json`: image ids, loaded only where remote images can show.
 - `data/<game>/hist/s<set>.json`: the price history of one set, loaded when one of its cards opens; `data/<game>/movers.json`: the week's biggest risers and fallers. Both are made by `tools/update_prices.py apply` (not in git; the publish workflow makes them).
-- `data/<game>/sets.json`: set covers (product images, logos or symbols), plus release dates and announced products the card data lacks (`tools/build_setinfo.py`). Covers of recent and upcoming sets are copied to `data/img/sets/`.
+- `data/<game>/sets.json`: set covers (product images, logos or symbols), plus release dates and announced products the card data lacks (`tools/build_setinfo.py`). Dragon Ball covers are a booster box (or the starter deck, or another sealed product) from the TCGplayer data the catalogue build saves, and its announced sets are TCGplayer sets dated after today with no cards yet. Covers of recent and upcoming sets are copied to `data/img/sets/`.
 - `data/img/`: WebP sprite sheets of 60 cards for the newest sets (`tools/build_sprites.py`).
 - `history/<game>/<date>.json.gz`: one snapshot of reference prices per day (not served). Kept daily for 35 days, then weekly (Mondays) for two years.
 - `tools/build_catalogue.py`: downloads the sources and rebuilds `data/`; run `tools/build_sprites.py` and `tools/build_setinfo.py` after it, to pick up new cards and sets.
@@ -20,6 +20,16 @@ Prices update by themselves: the publish workflow runs every day at 05:17 UTC, r
 the `prices` branch (one commit, replaced each day, so main does not grow) and publishes the site. Run it by hand from
 Actions → Publish site → Run workflow. GitHub pauses scheduled workflows after 60 days without a commit to the repository:
 if prices stop moving, re-enable it on the Actions tab.
+
+New sets and cards come in by themselves too: the **Daily catalogue check** workflow (`.github/workflows/daily-catalogue.yml`)
+runs every night at 03:41 UTC, before the publish run. It rebuilds each game's card list from its source and
+`tools/catalogue_check.py` keeps only the games that really changed (new or renamed sets, release dates, cards added,
+removed or corrected; prices and the build date alone do not count). It then updates set covers, release dates and
+announced sets, rebuilds the picture sheets of changed games and, on Mondays, the card names in other languages. Changes
+are committed to main with a list of what is new (also shown on the run's summary page) and published at 05:17.
+A source that fails, or a rebuild with fewer than 98% of the cards or sets it had before, changes nothing and leaves a
+warning on the run. Run it by hand from Actions → Daily catalogue check → Run workflow (it then publishes at once); the
+games box picks which games to check. Because the bot commits to main, pull before pushing your own changes.
 
 ```
 python3 tools/build_catalogue.py            # all games
@@ -71,6 +81,14 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
   several printings are not moved: the owner sees them with `select * from card_key_review;` in the SQL Editor.
   Price history follows renamed keys. Every moved row is logged in `card_key_moves`; `supabase/rollback/2026-12-qa-audit.sql`
   puts them back and removes the new objects (run it only together with a code revert).
+- **Keys the source retires**: the version and rarity are part of a key, and sources change them (Scryfall added
+  "Borderless" to 19 Magic printings on 19 December). Every build compares itself with the published catalogue: a
+  retired key whose card is still there under the same set, number and name (same version or rarity when several)
+  gets an alias. A doubtful successor is only a candidate, and a card that left the source is listed under `review`.
+  `tools/key_continuity.py` did the same once for the builds made before this check.
+- **Picture sheets**: a correction that keeps the build date also fixes `data/img/<game>.json`. A tile whose printing
+  now has another picture is marked missing, so the site shows the printing's own picture. A set whose rows moved
+  loses its sheets until the next sheet build.
 - **Optional files**: `data/index.json` lists, per game, which optional files exist (`assets`: `sets.json`, sprites).
   The site asks only for those. Every tool that writes `data/` refreshes the list.
 
@@ -78,6 +96,7 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
 python3 tools/repair_catalogue.py yugioh     # apply the rules to the published files (no download, prices untouched)
 python3 tools/repair_catalogue.py --check    # are all games clean?
 python3 tools/build_setup.py                 # regenerate binderhub_setup.sql (+ supabase/card_key_aliases.sql)
+python3 tools/key_continuity.py origin/main  # keys earlier builds retired without an alias (--write to record them)
 ```
 
 Tests: `python3 -m unittest discover -s tests`, `node --test "tests/js/*.test.mjs"`, `tests/test_migration.sh` (a throwaway
@@ -479,6 +498,11 @@ filters sit in a neat grid, and chip rows that scroll fade at the edge. A dialog
 focus back to the button that opened it. The search index for a game is built in small pieces while the page is idle,
 so opening a big game such as Magic no longer freezes the page. The phone's Back button (and swipe-back, or Android's back key in the app) closes the open card or window,
 one at a time, instead of leaving the page.
+
+In the card window, selling has its own page: “Sell this card” (beside the From price) opens the sell form with the
+card's picture, name and prices at the top. Signed, Altered, the note for buyers and photos sit under “More options”.
+Back, Escape or “Back to card” return to the card, and after listing you land back on the card with your new listing
+under For sale. The card view itself keeps only what buyers need: picture, prices, chart, offers and printings.
 
 ## Card scanner
 

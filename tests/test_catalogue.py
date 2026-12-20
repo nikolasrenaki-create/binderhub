@@ -148,8 +148,8 @@ class PublishedNames(unittest.TestCase):
         self.assertEqual([r["set"] for r in find(rs, "BT24-043")], ["BT24", "BT24_PR"])
         self.assertEqual(find(rs, "BT26-016", set="BT26")[0]["name"], "Android 18, Deadly Combat Settled")
         al = load("data/dbsm/aliases.json")
-        self.assertEqual(al, {"BT24_PR|BT0-043|Uncommon||0": "BT24_PR|BT24-043|Uncommon||0", "BT24|BT0-043|Uncommon||0": "BT24|BT24-043|Uncommon||0",
-                              "BT26|Bt26-016|Super Rare||0": "BT26|BT26-016|Super Rare||0"})
+        self.assertLessEqual({"BT24_PR|BT0-043|Uncommon||0": "BT24_PR|BT24-043|Uncommon||0", "BT24|BT0-043|Uncommon||0": "BT24|BT24-043|Uncommon||0",
+                              "BT26|Bt26-016|Super Rare||0": "BT26|BT26-016|Super Rare||0"}.items(), al.items())
 
     def test_masters_names_keep_parallels(self):
         rs = rows("dbsm")
@@ -196,6 +196,17 @@ class Rules(unittest.TestCase):
                                    ["R", 0, "WCPP-EN009", "Reprint", "", 1, None, "N"]], ov)
         self.assertEqual([c[3] for c in out], ["Common", "Rare"])
         self.assertEqual(rep["aliases"], {"WCPP|WCPP-EN009|Reprint||0": "WCPP|WCPP-EN009|Rare||0"})
+
+    def test_key_the_source_corrected_itself_still_finds_the_card(self):
+        # the source now prints the confirmed value: the key saved before it changed must still lead to the card
+        ov = {"yugioh": {"rows": [{"set": "XYZ", "number": "XYZ-EN001", "name": "Card", "rarity": "New", "to_rarity": "Ultra Rare"}]}}
+        out, rep = self.run_rules([["Card", 1, "XYZ-EN001", "Ultra Rare", "", 1, 2.0, "Spell"]], ov)
+        self.assertEqual(rep["aliases"], {"XYZ|XYZ-EN001|New||0": "XYZ|XYZ-EN001|Ultra Rare||0"})
+        self.assertEqual(rep["fixed"], [])
+        # unless another printing has that key today: it stays that printing's
+        out, rep = self.run_rules([["Card", 1, "XYZ-EN001", "Ultra Rare", "", 1, 2.0, "Spell"],
+                                   ["Other Card", 1, "XYZ-EN001", "New", "", 2, None, "Spell"]], ov)
+        self.assertEqual(rep["aliases"], {"XYZ|XYZ-EN001|New||0": "XYZ|XYZ-EN001|||0"}, "the other card's own key, not the corrected one")
 
     def test_spelling_duplicate_is_dropped(self):
         out, rep = self.run_rules([["Bitron", 1, "XYZ-EN001", "Starfoil Rare", "", 1, 1.4, "Normal Monster"],
@@ -305,6 +316,80 @@ class Importer(unittest.TestCase):
         finally:
             bc.tcgcsv, bc.official = old
         self.assertEqual([(c[0], c[4], c[5]) for c in out], [("Fasha (Great Ape)", "", "FB11-100.webp"), ("Bardock (Great Ape)", "Alternate Art", "32")])
+
+
+class Continuity(unittest.TestCase):
+    """Keys the source retires (a new version or rarity) keep leading to the card."""
+    def test_source_changes_the_version(self):
+        prev = [("SPG|159|Mythic||0", "SPG", "159", "Eye of Ugin"), ("SPG|1|Rare||0", "SPG", "1", "Other")]
+        now = [("SPG|159|Mythic|Borderless|0", "SPG", "159", "Eye of Ugin"), ("SPG|1|Rare||0", "SPG", "1", "Other")]
+        self.assertEqual(R.continuity(prev, now), ({"SPG|159|Mythic||0": "SPG|159|Mythic|Borderless|0"}, []))
+
+    def test_plain_and_special_versions_stay_apart(self):
+        prev = [("BT31|EM01|None|EM01|0", "BT31", "EM01", "Goku"), ("BT31|EM01|None|EM01 · Gold|0", "BT31", "EM01", "Goku")]
+        now = [("BT31|EM01||EM01|0", "BT31", "EM01", "Goku"), ("BT31|EM01||EM01 · Gold|0", "BT31", "EM01", "Goku")]
+        self.assertEqual(R.continuity(prev, now)[0], {"BT31|EM01|None|EM01|0": "BT31|EM01||EM01|0",
+                                                      "BT31|EM01|None|EM01 · Gold|0": "BT31|EM01||EM01 · Gold|0"})
+
+    def test_doubtful_successor_is_only_a_candidate(self):
+        # same name in the set under another number: listed for review, never moved on its own
+        prev = [("FB12|FB12-112|C||0", "FB12", "FB12-112", "Contingency Plan")]
+        now = [("FB12|FB12-120|C||0", "FB12", "FB12-120", "Contingency Plan")]
+        self.assertEqual(R.continuity(prev, now)[0], {"FB12|FB12-112|C||0": ["FB12|FB12-120|C||0"]})
+
+    def test_card_that_left_the_source_is_reported(self):
+        self.assertEqual(R.continuity([("X|1|C||0", "X", "1", "Gone")], []), ({}, ["X|1|C||0"]))
+
+    def test_keys_already_mapped_are_left_alone(self):
+        prev = [("A|1|C||0", "A", "1", "N")]
+        now = [("A|1|R||0", "A", "1", "N")]
+        self.assertEqual(R.continuity(prev, now, known={"A|1|C||0": "A|1|R||0"})[0], {})
+
+    def test_published_magic_keys_retired_by_scryfall(self):
+        a = json.load(open(os.path.join(ROOT, "data", "magic", "aliases.json"), encoding="utf-8"))
+        self.assertEqual(a.get("SPG|159|Mythic||0"), "SPG|159|Mythic|Borderless|0")
+        self.assertEqual(a.get("UNK|20240604|Special||0"), "UNK|20240604|Rare||0")
+
+    def test_every_alias_leads_to_a_printing(self):
+        for g in L.GAMES:
+            p = os.path.join(ROOT, "data", g, "aliases.json")
+            a = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+            live = {r["key"] for r in L.read(g)[1]}
+            for k, v in a.items():
+                self.assertNotIn(k, live, f"{g}: {k} is a live key")
+                self.assertTrue(set([v] if isinstance(v, str) else v) <= live, f"{g}: {k} -> {v}")
+
+
+class PictureSheets(unittest.TestCase):
+    """Corrections keep the build date, so sheets cut before them are still used: their tiles must not lie."""
+    def sheet(self):
+        return {"built": "x", "sets": {"0": {"n": 3, "s": ["a.webp"], "miss": [2]}, "1": {"n": 2, "s": ["b.webp"], "miss": []},
+                                       "2": {"n": 2, "s": ["c.webp"], "miss": []}}}
+
+    def test_changed_picture_falls_back_to_the_card_picture(self):
+        sh = self.sheet()
+        ch = L.sync_sprites(sh, {0: ["p", "q", None], 1: ["r", "s"], 2: ["t", "u"]}, {0: ["p", "Q", None], 1: ["r", "s"], 2: ["t", "u"]})
+        self.assertEqual(sh["sets"]["0"]["miss"], [1, 2])
+        self.assertEqual(ch, [(0, "tiles")])
+
+    def test_set_with_rows_dropped_loses_its_sheets(self):
+        sh = self.sheet()
+        L.sync_sprites(sh, {0: ["p", "q", None], 1: ["r", "s"], 2: ["t", "u"]}, {0: ["p", "q", None], 1: ["s"], 2: ["t", "u"]})
+        self.assertEqual(sorted(sh["sets"]), ["0", "2"])
+
+    def test_published_sheets_follow_corrected_pictures(self):
+        # FB11-100 Fasha (Great Ape) and FB10-067 Piccolo got their confirmed pictures after the sheets were cut
+        built, t = L.tiles("dbsfw")
+        sh = json.load(open(os.path.join(ROOT, "data", "img", "dbsfw.json"), encoding="utf-8"))
+        if sh["built"] != built:
+            self.skipTest("sheets from another build are not used by the site")
+        d, rs = L.read("dbsfw")
+        for name, number in (("Fasha (Great Ape)", "FB11-100"), ("Piccolo", "FB10-067")):
+            r = next(x for x in rs if x["name"] == name and x["number"] == number and x["version"] == "")
+            si = next(i for i, s in enumerate(d["sets"]) if s[0] == r["set"])
+            ent = sh["sets"].get(str(si))
+            if ent:
+                self.assertIn(t[si].index(r["img"]), ent["miss"], name)
 
 
 class Generated(unittest.TestCase):

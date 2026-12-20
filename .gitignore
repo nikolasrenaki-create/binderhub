@@ -3,3 +3,4 @@ data/*/hist/
 data/*/movers.json
 __pycache__/
 node_modules/
+.catalogue/
