@@ -2,6 +2,8 @@
 
 The owner's to-do list (settings only the owner can make, in Greek) is in [`OWNER_TODO.md`](OWNER_TODO.md).
 
+Product knowledge (vision, feature status, decisions, backlog, changelog, and rules for AI agents) is in [`docs/`](docs/AGENTS.md).
+
 A trading card seller hub with the full catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super
 (Fusion World and the older Masters game).
 
