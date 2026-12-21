@@ -3,8 +3,8 @@
   "key": "magic",
   "game": "Magic",
   "sets": 1008,
-  "cards": 111140,
-  "built": "2026-12-20",
+  "cards": 111145,
+  "built": "2026-12-21",
   "source": "Scryfall",
   "currency": "EUR",
   "assets": [
@@ -56,7 +56,7 @@
   "game": "DB Fusion World",
   "sets": 52,
   "cards": 4540,
-  "built": "2026-12-19",
+  "built": "2026-12-21",
   "source": "TCGCSV (TCGplayer)",
   "currency": "USD",
   "assets": [
@@ -69,7 +69,7 @@
   "game": "DB Masters",
   "sets": 101,
   "cards": 11808,
-  "built": "2026-12-19",
+  "built": "2026-12-21",
   "source": "TCGCSV (TCGplayer)",
   "currency": "USD",
   "assets": [

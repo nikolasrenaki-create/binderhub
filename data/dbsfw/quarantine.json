@@ -1,195 +1,59 @@
 {
  "fixed": [
   {
-   "key": "FB11|FB11-100|C|Great Ape|0",
-   "name": "Fasha",
-   "change": {
-    "to_name": "Fasha (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11|FB11-107|UC|Great Ape|0",
-   "name": "Tora",
-   "change": {
-    "to_name": "Tora (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11|FB11-109|C|Great Ape|0",
-   "name": "Borgos",
-   "change": {
-    "to_name": "Borgos (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11|FB11-113|R|Great Ape|0",
-   "name": "Bardock",
-   "change": {
-    "to_name": "Bardock (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11|FB11-117|C|Great Ape|0",
-   "name": "Shugesh",
-   "change": {
-    "to_name": "Shugesh (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11_PR|FB11-100|C|Great Ape|0",
-   "name": "Fasha",
-   "change": {
-    "to_name": "Fasha (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11_PR|FB11-107|UC|Great Ape|0",
-   "name": "Tora",
-   "change": {
-    "to_name": "Tora (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11_PR|FB11-109|C|Great Ape|0",
-   "name": "Borgos",
-   "change": {
-    "to_name": "Borgos (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB11_PR|FB11-117|C|Great Ape|0",
-   "name": "Shugesh",
-   "change": {
-    "to_name": "Shugesh (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB10|FB10-050|UC|Great Ape|0",
-   "name": "Son Gohan",
-   "change": {
-    "to_name": "Son Gohan (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB10_PR|FB10-050|UC|Great Ape|0",
-   "name": "Son Gohan",
-   "change": {
-    "to_name": "Son Gohan (Great Ape)",
-    "to_version": ""
-   },
-   "why": "QA audit BH-04/BH-05: publisher name and number format"
-  },
-  {
-   "key": "FB10|FB10-068|R||0",
-   "name": "Piccolo - FB10-067",
-   "change": {
-    "to_number": "FB10-067",
-    "to_name": "Piccolo",
-    "to_img": "FB10-067.webp"
-   },
-   "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067"
-   ],
-   "why": "QA audit BH-03: the product is Piccolo FB10-067 (R); FB10-068 is a different Piccolo (UC) with other artwork"
-  },
-  {
-   "key": "DBSFW_TPR|FB10-068|R|Limited Pack 26-27 WAVE2|0",
-   "name": "Piccolo - FB10-067",
-   "change": {
-    "to_number": "FB10-067",
-    "to_name": "Piccolo",
-    "to_img": "FB10-067_p1.webp"
-   },
-   "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067&p=_p1"
-   ],
-   "why": "QA audit BH-03: promo of Piccolo FB10-067. Bandai's FB10-067_p1 is the Limited Pack 26-27 WAVE2 version (its picture was FB10-068_p1, another card's parallel)"
-  },
-  {
-   "key": "FB11|FB11-100|C|Great Ape|0",
+   "key": "FB11_PR|FB11-100|C||0",
    "name": "Fasha (Great Ape)",
    "change": {
-    "to_img": "FB11-100.webp"
+    "to_img": "FB11-100_p1.webp"
    },
    "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-100"
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-100&p=_p1"
    ],
-   "why": "QA audit BH-04: Bandai's FB11-100 picture is the booster card; the row showed FB11-100_p1, which Bandai lists as the release event version"
+   "why": "QA audit BH-04: confirmed; Bandai lists FB11-100_p1 as the release event version"
   },
   {
-   "key": "FB11|FB11-107|UC|Great Ape|0",
+   "key": "FB11_PR|FB11-107|UC||0",
    "name": "Tora (Great Ape)",
    "change": {
-    "to_img": "FB11-107.webp"
+    "to_img": "FB11-107_p1.webp"
    },
    "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-107"
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-107&p=_p1"
    ],
-   "why": "QA audit BH-04: Bandai's FB11-107 picture is the booster card; the row showed FB11-107_p1, which Bandai lists as the release event version"
+   "why": "QA audit BH-04: confirmed; Bandai lists FB11-107_p1 as the release event version"
   },
   {
-   "key": "FB11|FB11-109|C|Great Ape|0",
+   "key": "FB11_PR|FB11-109|C||0",
    "name": "Borgos (Great Ape)",
    "change": {
-    "to_img": "FB11-109.webp"
+    "to_img": "FB11-109_p1.webp"
    },
    "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-109"
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-109&p=_p1"
    ],
-   "why": "QA audit BH-04: Bandai's FB11-109 picture is the booster card; the row showed FB11-109_p1, which Bandai lists as the release event version"
+   "why": "QA audit BH-04: confirmed; Bandai lists FB11-109_p1 as the release event version"
   },
   {
-   "key": "FB11|FB11-117|C|Great Ape|0",
+   "key": "FB11_PR|FB11-117|C||0",
    "name": "Shugesh (Great Ape)",
    "change": {
-    "to_img": "FB11-117.webp"
+    "to_img": "FB11-117_p1.webp"
    },
    "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-117"
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-117&p=_p1"
    ],
-   "why": "QA audit BH-04: Bandai's FB11-117 picture is the booster card; the row showed FB11-117_p1, which Bandai lists as the release event version"
+   "why": "QA audit BH-04: confirmed; Bandai lists FB11-117_p1 as the release event version"
   },
   {
-   "key": "FB10|FB10-050|UC|Great Ape|0",
+   "key": "FB10_PR|FB10-050|UC||0",
    "name": "Son Gohan (Great Ape)",
    "change": {
-    "to_img": "FB10-050.webp"
+    "to_img": "FB10-050_p1.webp"
    },
    "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-050"
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-050&p=_p1"
    ],
-   "why": "QA audit BH-04: Bandai's FB10-050 picture is the booster card; the row showed FB10-050_p1, which Bandai lists as the release event version"
-  },
-  {
-   "key": "FB11|FB11-113|R|Great Ape|0",
-   "name": "Bardock (Great Ape)",
-   "change": {
-    "to_img": "FB11-113.webp"
-   },
-   "source": [
-    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB11-113"
-   ],
-   "why": "QA audit BH-04: Bandai's FB11-113 picture is the booster card (no other version exists); the row showed TCGplayer's product photo"
+   "why": "QA audit BH-04: confirmed; Bandai lists FB10-050_p1 as the release event version"
   }
  ]
 }
