@@ -54,9 +54,9 @@
  {
   "key": "dbsfw",
   "game": "DB Fusion World",
-  "sets": 52,
-  "cards": 4540,
-  "built": "2026-12-21",
+  "sets": 53,
+  "cards": 4615,
+  "built": "2026-12-22",
   "source": "TCGCSV (TCGplayer)",
   "currency": "USD",
   "assets": [
@@ -69,7 +69,7 @@
   "game": "DB Masters",
   "sets": 101,
   "cards": 11808,
-  "built": "2026-12-21",
+  "built": "2026-12-22",
   "source": "TCGCSV (TCGplayer)",
   "currency": "USD",
   "assets": [
