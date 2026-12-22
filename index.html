@@ -143,19 +143,15 @@ td input.q{width:60px}
 /* hero for first-time visitors */
 /* site background: each game's newest set as a slow slideshow behind every page (#bgs), under a veil of the page
    colour: thin beside the welcome text at the top of the home page, thick behind everything people read */
-#bgs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+#bgs{position:fixed;inset:0;z-index:-1;overflow:hidden;contain:strict;will-change:transform;pointer-events:none;background:var(--bg)}
 #bgs::before,#bgs::after{content:"";position:absolute;inset:0;transition:opacity .5s}
 #bgs::before{opacity:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 25%,color-mix(in srgb,var(--bg) 12%,transparent) 75%),linear-gradient(180deg,transparent 200px,color-mix(in srgb,var(--bg) 88%,transparent) 440px)}
 #bgs::after{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 62%,transparent),color-mix(in srgb,var(--bg) 91%,transparent) max(8px,calc(50% - 600px)) calc(100% - max(8px,calc(50% - 600px))),color-mix(in srgb,var(--bg) 62%,transparent))}
 #bgs.top0::before{opacity:1}#bgs.top0::after{opacity:0}
-.hs{position:absolute;inset:0;z-index:-1;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;background:radial-gradient(80% 90% at 75% 25%,color-mix(in srgb,var(--c) 45%,var(--bg)),var(--bg))}
-.hs.on{opacity:1;visibility:visible;transition:opacity 1.4s ease}
-.hc{--w:clamp(150px,21vw,330px);position:absolute;left:50%;top:-60px;width:calc(var(--w)*5.4);margin-left:calc(var(--w)*-2.7);display:grid;gap:20px;transform:rotate(8deg)}
-.hc p{display:flex;gap:20px;margin:0}.hc p:nth-child(even){margin-left:calc(var(--w)*-.5)}
-.hc p>*{flex:none;width:var(--w);aspect-ratio:63/88;border-radius:4.5%/3.2%;object-fit:cover;box-shadow:0 10px 28px #0005}
-.hc img{opacity:0;transition:opacity .6s}.hc img.in{opacity:1}
-@media(prefers-reduced-motion:no-preference){.hs.on .hc{animation:hdrift 24s ease-in-out infinite alternate}}
-@keyframes hdrift{from{translate:20px 0}to{translate:-20px 0}}
+.hs{position:absolute;inset:0;z-index:-1;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s;background:radial-gradient(80% 90% at 75% 25%,color-mix(in srgb,var(--c) 45%,var(--bg)),var(--bg))}
+.hs.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+/* each slide is one flat picture, drawn once (heroSlide), and nothing moves between slides: scrolling stays smooth */
+.hs canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 @media print{#bgs{display:none}}
 /* the info pages share the class name .doc with printed labels and invoices: keep the paper look off them */
 #v-info.doc{background:none;color:var(--ink);box-shadow:none;margin:0;padding:0}
@@ -177,7 +173,6 @@ td input.q{width:60px}
 .hero .dots button.on::before{width:18px;opacity:1}
 @media(max-width:700px){.hero{height:256px;margin-bottom:16px}.hero.in{height:130px}.hero .ht{top:0;max-width:74%}.hero.in .cap b{font-size:24px}
   .hero .cap{bottom:32px;max-width:calc(100% + 12px)}.hero .dots{left:-8px;right:auto;bottom:0;padding:0 2px}
-  .hc{--w:40vw;top:20px;width:calc(var(--w)*3.4);margin-left:calc(var(--w)*-1.5);gap:12px}.hc p{gap:12px}
   #bgs::before{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 74%,transparent) 25%,color-mix(in srgb,var(--bg) 15%,transparent)),linear-gradient(180deg,transparent 220px,color-mix(in srgb,var(--bg) 88%,transparent) 400px)}}
 @media(max-width:380px){.hero h2{font-size:21px;margin-bottom:10px}}
 .foot .logo span{display:inline!important}.foot a.logo{display:flex}
@@ -3038,7 +3033,7 @@ function heroVeil(){$('#bgs').classList.toggle('top0',homeOn()&&scrollY<120)}
 addEventListener('scroll',heroVeil,{passive:true});
 function heroVis(){const h=$('#hero');h.classList.toggle('hide',!homeOn());h.classList.toggle('in',!!ME);heroVeil();if(!HERO.g)heroShow(G)}
 /* background slideshow: the chosen game's newest set (data/<game>/first.json, refreshed by the nightly check) first,
-   then the other games. A game's pictures load only when its turn comes; a slide shows once its first picture is in. */
+   then the other games. A game's pictures load only when its turn comes; a slide shows once it is drawn. */
 const heroData={};
 const heroInfo=g=>heroData[g]||(heroData[g]=getFirst(g).then(async fs=>{
   if(!fs)return null;const s=fs.info;let day=s[2];
@@ -3051,18 +3046,30 @@ const heroInfo=g=>heroData[g]||(heroData[g]=getFirst(g).then(async fs=>{
   const seen=new Set(),top=[];for(const x of rows){const n=x.r[1],p='#'+x.r[6];if(seen.has(n)||seen.has(p))continue;seen.add(n).add(p);top.push(x);if(top.length===5)break}
   return {fs,s,day,top}}));
 function heroTag(day){if(!day)return 'Latest set';const n=Math.round((Date.parse(localDate())-Date.parse(day))/864e5);return n<0?'Coming soon':n<7?'New this week':n<=60?'Out now':'Latest set'}
-async function heroSprite(g,h,k){const sp=await getSpr(g),x=sp&&sp.built===h.fs.built&&sp.sets[h.fs.set];const d=document.createElement('div');if(!x||x.m.has(k))return d;
-  const p=k%sp.per,q=Math.floor(k/sp.per),R=Math.ceil(Math.min(sp.per,x.n-q*sp.per)/sp.cols),c=p%sp.cols,r=Math.floor(p/sp.cols);
-  d.style.cssText=`background:url('data/${x.s[q]}') ${c/(sp.cols-1)*100}% ${R>1?r/(R-1)*100:0}%/${sp.cols*100}% ${R*100}%`;return d}
-/* a few pictures fill the whole screen: every row repeats them, shifted */
+/* the same card from the site's own picture sheet, when its big picture cannot load */
+async function heroSprite(g,h,k){const sp=await getSpr(g),x=sp&&sp.built===h.fs.built&&sp.sets[h.fs.set];if(!x||x.m.has(k))return null;
+  const p=k%sp.per,im=new Image();im.src='data/'+x.s[Math.floor(k/sp.per)];try{await im.decode()}catch(e){return null}
+  return [im,p%sp.cols*sp.w,Math.floor(p/sp.cols)*sp.h,sp.w,sp.h]}
+/* a few pictures fill the whole screen: every row repeats them, shifted. They are drawn once into one picture */
 function heroSlide(g,h){
-  if(HERO.el[g])return HERO.el[g];const el=document.createElement('div');el.className='hs';el.style.setProperty('--c',GN[g][2]);
-  const box=document.createElement('div');box.className='hc';el.appendChild(box);const small=innerWidth<=700,top=h.top.slice(0,small?3:5),n=top.length,wait=[];
-  for(let y=0;y<(small?5:3);y++){const row=document.createElement('p');box.appendChild(row);
-    for(let x=0;x<n+(y%2);x++){const {r,k}=top[(n-1-x+y*2+n*4)%n],im=new Image();im.alt='';im.decoding='async';row.appendChild(im);
-      wait.push(new Promise(ok=>{im.onload=()=>{im.classList.add('in');ok()};im.onerror=()=>heroSprite(g,h,k).then(d=>{im.replaceWith(d);ok()})}));
-      im.src=(g==='yugioh'&&!small?IMGB:IMG)[g](String(r[6]))}}
-  $('#bgs').prepend(el);return HERO.el[g]={el,ready:Promise.race([...wait,new Promise(r=>setTimeout(r,5000))])}}
+  if(HERO.el[g])return HERO.el[g];
+  const W=innerWidth,H=innerHeight,small=W<=700,top=h.top.slice(0,small?3:5),n=top.length,w=small?W*.4:Math.min(330,Math.max(150,W*.21)),gap=small?12:20,ch=w*88/63;
+  const load=({r,k})=>{const im=new Image();im.decoding='async';im.src=(g==='yugioh'&&!small?IMGB:IMG)[g](String(r[6]));
+    return Promise.race([im.decode(),new Promise((_,no)=>setTimeout(no,6000))]).then(()=>[im,0,0,im.naturalWidth,im.naturalHeight]).catch(()=>heroSprite(g,h,k))};
+  const el=document.createElement('div');el.className='hs';el.style.setProperty('--c',GN[g][2]);
+  const ready=Promise.all(top.map(load)).then(pics=>{
+    const q=small?Math.min(1.5,devicePixelRatio||1):1,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=Math.round(W*q);cv.height=Math.round(H*q);
+    x.scale(q,q);x.translate(W/2,H/2);x.rotate(8*Math.PI/180);x.imageSmoothingQuality='high';
+    /* enough rows and columns to cover the tilted corners; the best card sits at the top right */
+    const R=Math.hypot(W,H)/2,cx=W*(small?.27:.3),cy=-H/2+ch*(small?.62:.42);
+    for(let row=-3;cy+row*(ch+gap)-ch/2<R;row++)for(let c=-Math.ceil((R+cx)/(w+gap))-1;c<=Math.ceil((R-cx)/(w+gap))+1;c++){
+      const pic=pics[(((-c+row*2)%n)+n)%n];if(!pic)continue;
+      const px=cx+(c+(row%2?.5:0))*(w+gap)-w/2,py=cy+row*(ch+gap)-ch/2;if(px>R||px+w<-R||py+ch<-R)continue;
+      x.save();x.beginPath();x.roundRect?x.roundRect(px,py,w,ch,w*.045):x.rect(px,py,w,ch);x.clip();x.drawImage(...pic,px,py,w,ch);x.restore()}
+    el.appendChild(cv)});
+  $('#bgs').prepend(el);return HERO.el[g]={el,ready}}
+/* a turned phone or a much wider window gets freshly drawn slides */
+let heroW=innerWidth;addEventListener('resize',()=>{clearTimeout(HERO.r);HERO.r=setTimeout(()=>{if(Math.abs(innerWidth-heroW)<120)return;heroW=innerWidth;const old=$$('#bgs .hs');HERO.el={};heroShow(HERO.g).then(()=>setTimeout(()=>old.forEach(e=>e.remove()),900))},400)});
 async function heroShow(g){
   const tok=++HERO.tok;clearTimeout(HERO.t);HERO.g=g;const h=await heroInfo(g);if(tok!==HERO.tok)return;
   if(h&&h.top.length){const sl=heroSlide(g,h);await sl.ready;if(tok!==HERO.tok)return;

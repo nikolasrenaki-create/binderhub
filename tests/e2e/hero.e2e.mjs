@@ -36,7 +36,8 @@ try {
   await Promise.all(['desktop', 'phone'].map(async view => {
     const { ctx, page, errors } = await open(browser, view, 'no-preference');
     check(await showing(page, setName('dbsfw')), `${view}: starts with the chosen game's newest set`);
-    check(await page.locator('.hs.on .hc p > div').evaluateAll(x => x.length >= 3 && x.every(e => e.style.backgroundImage)), `${view}: picture sheets stand in for blocked pictures`);
+    check(await page.evaluate(() => { const c = document.querySelector('.hs.on canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) n++; return n > d.length / 400 * .7 }), `${view}: picture sheets stand in for blocked pictures`);
+    check(await page.evaluate(() => !document.getAnimations().some(a => a.effect.target && a.effect.target.closest('#bgs') && a.effect.getTiming().iterations === Infinity) && document.querySelectorAll('#bgs img').length === 0), `${view}: the background holds still between slides`);
     check(await showing(page, setName('dbsm')), `${view}: turns to the next game by itself`);
     await page.click('#games [data-gm=onepiece]');
     check(await showing(page, setName('onepiece')), `${view}: picking a game shows its newest set`);
