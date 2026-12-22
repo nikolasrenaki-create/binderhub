@@ -39,12 +39,14 @@ The owner steps, in Greek and in full, are in `OWNER_TODO.md`. This file only tr
 
 - [ ] Remove every outside price: TCGplayer (Yu-Gi-Oh!, One Piece, both Dragon Ball games) and Cardmarket via Scryfall (Magic). That covers the catalogue files, the price history, the nightly price job and the wording on the site.
 - [ ] Replace them with prices from our own offers and completed sales. Affected: Trend, price charts, Rising this week, Best deals, price-band chips, the price filled in when selling, Sell several, scan a stack and repricing.
-- [ ] Decide what counts as go-live, and what a card shows before it has any sales.
+- Go-live means the day real payments are switched on (`payments: true` with live Stripe keys). **Do not switch payments on before this section is done.**
+- [ ] Decide what a card shows before it has any sales.
 
 ## P1: payments (on hold; Owner first)
 
 - [ ] Stripe company account with Connect; legal review; DAC7 reporting; VAT position.
 - [ ] Fee policy decision (⚠️ C3).
+- [ ] Outside prices removed (see "at go-live, only our own prices" above).
 - [ ] Then Dev: set the `pay` secrets, deploy, set `payUrl` and `payments: true`, and run test-mode checkouts end to end. So far it is tested against a fake Stripe only.
 
 ## P2: product work (proposals waiting for a decision, see `IDEAS.md`)
