@@ -1,4 +1,4 @@
-// The home banner slideshow, on a desktop and a phone screen (demo mode, other sites blocked, so the picture sheets show).
+// The background slideshow, on a desktop and a phone screen (demo mode, other sites blocked, so the picture sheets show).
 // Run: node tests/e2e/hero.e2e.mjs   (needs Playwright with Chromium; serves the repository itself)
 import { createRequire } from 'node:module';
 import http from 'node:http';
@@ -36,7 +36,7 @@ try {
   await Promise.all(['desktop', 'phone'].map(async view => {
     const { ctx, page, errors } = await open(browser, view, 'no-preference');
     check(await showing(page, setName('dbsfw')), `${view}: starts with the chosen game's newest set`);
-    check(await page.locator('.hs.on .hc > div').evaluateAll(x => x.length >= 3 && x.every(e => e.style.backgroundImage)), `${view}: picture sheets stand in for blocked pictures`);
+    check(await page.locator('.hs.on .hc p > div').evaluateAll(x => x.length >= 3 && x.every(e => e.style.backgroundImage)), `${view}: picture sheets stand in for blocked pictures`);
     check(await showing(page, setName('dbsm')), `${view}: turns to the next game by itself`);
     await page.click('#games [data-gm=onepiece]');
     check(await showing(page, setName('onepiece')), `${view}: picking a game shows its newest set`);
@@ -45,10 +45,8 @@ try {
     await page.click('#heroCap');
     await page.waitForFunction(() => location.hash === '#cards/all', null, { timeout: 30000 });
     check(await page.locator('#cT').innerText() === setName('pokemon') && await page.locator('#games .on').getAttribute('data-gm') === 'pokemon', `${view}: the set name opens the set in its own game`);
-    check(!await page.locator('#hero').isVisible(), `${view}: only on the home page`);
-    await page.goto(base + '#cards/popular');
-    await page.click('#heroX'); await page.reload(); await page.waitForSelector('#cats .on');
-    check(!await page.locator('#hero').isVisible(), `${view}: stays hidden after ×`);
+    check(!await page.locator('#hero').isVisible() && await page.locator('.hs.on').count() === 1 && !await page.locator('#bgs.top0').count(), `${view}: other pages keep the background, under the thick veil`);
+    check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${view}: no sideways scrolling`);
     check(!errors.length, `${view}: no page errors ${errors.join(' | ')}`);
     await ctx.close();
   }).concat((async () => {

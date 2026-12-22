@@ -253,13 +253,14 @@ The Cards page has tabs (`#cards/popular`, `/rising`, `/new`, `/upcoming`, `/dea
 - **Best deals**: of the 500 newest listings, those in Excellent condition or better at least 15% under the reference price of the same printing (not for Pokémon, whose data has no prices).
 - **Just listed**: the 60 newest listings.
 
-## Home banner
+## Site background
 
-The banner on the home page is a slow slideshow: one slide per game with the top cards of its newest set
+Behind every page is a slow slideshow: one slide per game with the top cards of its newest set
 (`data/<game>/first.json`, so the nightly catalogue check keeps it current). It starts with the chosen game and follows the
-game picker. The label comes from the release date: “New this week”, “Out now” (up to 60 days), “Latest set” or “Coming
-soon”. Tapping the set name opens the set. It does not turn by itself with Reduce motion or Data saver on, and × hides it
-(kept in the browser as `bh-show-off`). Code: `heroShow` in `index.html`.
+game picker. A veil of the page colour keeps text readable; it is thin only at the top of the home page, where the set's
+name and a label from its release date show: “New this week”, “Out now” (up to 60 days), “Latest set” or “Coming soon”.
+Tapping the set name opens the set. It does not turn by itself with Reduce motion or Data saver on. Code: `heroShow` and
+`#bgs` in `index.html`.
 
 ## Owner dashboard
 
