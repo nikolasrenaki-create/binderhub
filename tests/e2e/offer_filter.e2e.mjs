@@ -59,6 +59,9 @@ try {
   else console.log('PASS "For sale" shows the listed card at position', pos + 1);
   const tile = await page.locator(`#grid .tile[data-i="${card.i}"]`).count();
   if (tile !== 1) fail('the tile is not on screen'); else console.log('PASS the tile is drawn');
+  const seen = q => page.locator(q).first().isVisible();
+  if (await seen('#chips [data-ao]') || !await seen('#chips [data-fo]')) throw new Error('closed filters should show only "For sale"');
+  await page.click('#fBtn');
   await page.click('#chips [data-ao]');
   await page.waitForFunction(() => !window.BH_TEST.search().wait, null, { timeout: 30000 });
   if ((await page.evaluate(() => window.BH_TEST.search().results.length)) !== 1) fail('"Accepts offers" lost the card'); else console.log('PASS "Accepts offers" keeps it');

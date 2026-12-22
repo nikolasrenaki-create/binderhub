@@ -247,6 +247,9 @@ Every card shows two prices: on every tile (full card list and all browse tabs),
 The Cards page has tabs (`#cards/popular`, `/rising`, `/new`, `/upcoming`, `/deals`, `/listed`, and last the full card list at `#cards`), per game:
 
 - **Most popular**: printings ranked by distinct buyers (×3), people who wishlisted them (×2) and sellers listing them (×1) on Binderhub in the last 30 days (`popular_cards` in `schema.sql`: counts only, never names). While there is little activity it is topped up with Commander staples by EDHREC rank (Magic), tournament staples (Yu-Gi-Oh!), or the highest-priced / rarest cards of the newest set (Pokémon, One Piece). Each part has its own heading.
+Four tabs: Most popular (with Rising this week), New releases (with Upcoming), For sale (Just listed, Best deals, Lots) and
+Full Cardlist; the pages in brackets are links under the tab (`CATS`). In the card list, everything but “For sale” opens with Filter.
+
 - **Rising this week**: printings worth at least 1 (EUR or USD) whose reference price changed by 10% or more against the snapshot a week earlier; top 30 risers and fallers (`movers.json`). Shows a "collecting" message until a week of prices exists. Not for Pokémon.
 - **New releases** and **Upcoming**: sets released in the last four months, and sets dated after today. Release dates come from the card data, for One Piece from the official product list, which also adds announced products not in the card data yet (they link to the official page). Pokémon's source lists sets only once released.
 - Set tiles show the product: booster pack or box image (Yu-Gi-Oh! from YGOPRODeck, One Piece from the official site), the official set logo (Pokémon, whose source has no product images) or the set symbol (Magic, likewise). Without a cover (or when it cannot load), a grey tile shows the set name as a watermark.
@@ -503,7 +506,7 @@ Kept in this browser and, when signed in, in table `buy_prefs` (private to the m
 
 Pages, tabs, categories, sets and games fade in. Filters, menus, folded sections and suggestions slide open, and
 dialogs pop in. When the device asks for less motion (Reduce motion), all of this is switched off. On touch screens
-the small text buttons (Change set, Sort and more, Back, the theme switch) have bigger tap areas. On phones the
+the small text buttons (Change set, Filter, Back, the theme switch) have bigger tap areas. On phones the
 filters sit in a neat grid, and chip rows that scroll fade at the edge. A dialog locks the page behind it and gives
 focus back to the button that opened it. The search index for a game is built in small pieces while the page is idle,
 so opening a big game such as Magic no longer freezes the page. The phone's Back button (and swipe-back, or Android's back key in the app) closes the open card or window,

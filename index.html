@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Binderhub">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('bh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/i18n.js" data-v="20261222b"></script>
+<script src="js/i18n.js" data-v="20261223a"></script>
 <title>Binderhub · trading cards from sellers across Europe</title>
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
@@ -106,6 +106,8 @@ td input.q{width:60px}
 .tile:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:10px}
 .tile .nm{font-weight:600;line-height:1.3;margin-top:8px}
 .tile .sub{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px}
+.tile .sub>*{min-width:0;white-space:nowrap}.tile .sub>:first-child:not(:only-child){overflow:hidden;text-overflow:ellipsis}.tile .sub>:last-child:not(:only-child){flex:none}
+.tile>span:has(>.tag){min-width:0;display:flex}.tile .tag.v{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tile .sub b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .prices{display:flex;gap:32px;margin-top:10px}.prices .big{margin:0}.prices>div>.st{display:block}
 .tile .of{min-height:19px}.tile .of .from{color:var(--ok)}.tile .of .none{font-style:italic}
@@ -188,11 +190,7 @@ a.btn:hover{filter:brightness(.95)}
 nav a.sellb{background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 16px;margin-left:4px}
 nav a.sellb.on,nav a.sellb:hover{color:var(--bg);filter:brightness(1.15)}
 /* sell page */
-.steps{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
-.steps li{background:var(--soft);border-radius:14px;padding:18px;counter-increment:st;display:flex;flex-direction:column;gap:6px}
-.steps li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700}
-.steps li p{margin:0;color:var(--mut);font-size:15px}
-.steps li .bar{margin:auto 0 0;padding-top:6px}
+.sell1{max-width:560px;margin:18px 0 0}.sell1 h2{font-size:20px;margin:0 0 12px}.sell1 h3{margin:0 0 10px}.sell1 .bar{margin-bottom:0}.sellx{margin:18px 0}
 .sellq{display:flex;gap:8px;max-width:560px;margin-top:auto;padding-top:6px}.sellq input{flex:1;min-width:0;background:var(--bg)}
 /* info pages */
 .doc{max-width:720px}.doc h2{font-size:19px;margin:26px 0 6px}.doc p,.doc li{color:var(--ink)}.doc ul{padding-left:20px}
@@ -202,6 +200,7 @@ nav a.sellb.on,nav a.sellb:hover{color:var(--bg);filter:brightness(1.15)}
 .foot .in{max-width:1200px;margin:auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px 32px}
 .foot h3{font-size:14px;color:var(--ink);margin-bottom:8px}
 .foot a{display:block;color:var(--mut);text-decoration:none;padding:3px 0}.foot a:hover{color:var(--ink);text-decoration:underline}
+.foot .fl{display:flex;flex-wrap:wrap;gap:4px 18px;grid-column:1/-1}.foot .fl a{padding:6px 0}
 .foot .fine{grid-column:1/-1;font-size:12px;margin:8px 0 0}
 .langw{grid-column:1/-1;display:flex;gap:8px;align-items:center}.langsel{min-height:36px;padding:4px 10px;font-size:14px}
 .more .mth{border-top:0;margin-top:0}.more .mlang{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-top:1px solid var(--ln);margin-top:4px;color:var(--mut);font-size:14px;font-weight:600}
@@ -341,7 +340,7 @@ body.picking{padding-bottom:190px}body.picking .bnav{display:none}
 .cats{margin:0 0 14px}.cats a{flex:none}
 #catBody{display:none}#v-cards.catmode #catBody{display:block}
 #v-cards.catmode #cT,#v-cards.catmode .ctl,#v-cards.catmode #filters,#v-cards.catmode #chips,#v-cards.catmode #grid,#v-cards.catmode .pg{display:none}
-#catN{margin:-4px 0 20px;font-size:14px}
+#catN{margin:0 0 16px;font-size:14px}#catN:empty{display:none}
 .gh{grid-column:1/-1;margin:10px 0 -8px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.gh:first-child{margin-top:0}
 .gh button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 .tile .sub .ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -375,7 +374,7 @@ textarea.plain{min-height:80px;font:inherit}
 .badge.fast{background:color-mix(in srgb,light-dark(#1f5fbf,#8ab4ff) 14%,transparent);color:light-dark(#1f5fbf,#8ab4ff)}
 .badges{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}.badges .badge{margin-left:0;margin-right:6px}
 .trk{font-size:12px;margin-top:4px;overflow-wrap:anywhere}
-.more div a.narrow{display:none}@media(max-width:480px){nav a.wide{display:none}.more div a.narrow{display:block}}
+.more div a.narrow{display:none}nav.out a.wide{display:none}nav.out .more div a.narrow{display:block}@media(max-width:480px){nav a.wide{display:none}.more div a.narrow{display:block}}
 nav a.cartl{position:relative;display:grid;place-items:center;width:40px;min-height:40px;padding:0;border-radius:99px;color:var(--mut)}
 nav a.cartl:hover,nav a.cartl.on{background:var(--soft);color:var(--ink)}
 .cartl svg{width:20px;height:20px}
@@ -435,8 +434,15 @@ h3.sec .rate{margin-left:6px}
 .sg.all{justify-content:center;font-weight:600;min-height:40px;margin-top:2px;border-top:1px solid var(--ln);border-radius:0 0 10px 10px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-8px 0 20px;padding:2px 1px}.chips::-webkit-scrollbar{display:none}
 .chips:empty{display:none}
-.chips button{min-height:34px;padding:0 13px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:600;white-space:nowrap;flex:none}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* closed filters: only For sale and what is switched on */
+#v-cards:not(.fopen) #chips>:not([data-fo]):not([aria-pressed=true]){display:none}
+#filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips a{display:flex;align-items:center;text-decoration:none;color:var(--ink)}#catSub{margin:0 0 18px}
+/* the tab and the links under it already say which page this is */
+#catT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:480px){.cats{gap:0}.cats a{padding:10px 8px;font-size:14px}}
+.chips button,.chips a{min-height:34px;padding:0 13px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:600;white-space:nowrap;flex:none}
+.chips button[aria-pressed=true],.chips a[aria-current]{background:var(--ink);color:var(--bg)}
 .chips i{width:1px;background:var(--ln);flex:none;margin:6px 2px}
 .th3{display:inline-flex;background:var(--soft);border-radius:8px;padding:2px}
 .th3 button{min-height:28px;padding:0 8px;font-size:13px;background:none;border-radius:6px;color:var(--mut)}
@@ -573,7 +579,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <header class="top"><div class="row">
 <a class="logo" href="#cards" aria-label="Binderhub"><i></i><span>Binderhub</span></a>
 <div id="games" class="seg" role="group" aria-label="Card game"></div>
-<nav id="nav"><a href="#cards">Cards</a><a href="#sell" class="sellb">Sell</a><a href="#stock" class="wide">Stock</a><a href="#orders" class="wide">Orders</a>
+<nav id="nav" class="out"><a href="#cards">Cards</a><a href="#sell" class="sellb">Sell</a><a href="#stock" class="wide">Stock</a><a href="#orders" class="wide">Orders</a>
 <details class="more" id="more2"><summary>More</summary><div><a href="#stock" class="narrow">Stock</a><a href="#orders" class="narrow">Orders</a><a href="#cart">Cart</a><a href="#cart/deck">Buy a deck</a><a href="#stores">Stores and events</a><label class="mlang"><span>Language</span><select id="langSel2" class="langsel" aria-label="Language"></select></label><span class="mlang mth"><span>Theme</span><span class="th3" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></span></span></div></details><a href="#cart" class="cartl hide" id="cartL" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/></svg><b id="cartN"></b></a><div class="bellw hide" id="bellw"><button class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN" class="hide"></b></button><div class="notes hide" id="notes" role="region" aria-label="Notifications"></div></div><a href="#account" class="acct" id="acct">Sign in</a></nav>
 </div></header>
 <main>
@@ -582,9 +588,9 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <button type="button" class="cap hide" id="heroCap"><span><i></i></span><b translate="no"></b></button>
 <div class="dots" id="heroDots"></div></div>
 <div class="search"><input type="search" id="cq" placeholder="Search any card or number" aria-label="Search cards" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false" autocomplete="off"><button type="button" class="scanb" id="scanBtn" aria-label="Scan a card" title="Scan a card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button><div class="sugg hide" id="sugg" role="listbox" aria-label="Suggestions"></div></div>
-<nav class="tabs cats" id="cats" aria-label="Browse cards"><a href="#cards/popular" data-cat="popular">Most popular</a><a href="#cards/rising" data-cat="rising">Rising this week</a><a href="#cards/new" data-cat="new">New releases</a><a href="#cards/upcoming" data-cat="upcoming">Upcoming</a><a href="#cards/deals" data-cat="deals">Best deals</a><a href="#cards/listed" data-cat="listed">Just listed</a><a href="#cards/lots" data-cat="lots">Lots</a><a href="#cards/all" data-cat="">Full Cardlist</a></nav>
+<nav class="tabs cats" id="cats" aria-label="Browse cards"><a href="#cards/popular" data-cat="popular">Most popular</a><a href="#cards/new" data-cat="new">New releases</a><a href="#cards/listed" data-cat="listed">For sale</a><a href="#cards/all" data-cat="">Full Cardlist</a></nav>
 <h1 id="cT">Loading…</h1>
-<div class="ctl"><span id="cN"></span><button id="setBtn">Change set</button><button id="deckBtn" class="hide">Decks</button><button id="stapleBtn" class="hide" aria-pressed="false">Staples</button><button id="bulkBtn">Sell several</button><button id="fBtn">Sort and more</button><button id="clrBtn" class="hide">Clear</button><button id="saveQ" class="hide" title="Get a note when new cards for this search go on sale">🔔 Save search</button></div>
+<div class="ctl"><span id="cN"></span><button id="setBtn">Change set</button><button id="fBtn">Filter</button><button id="clrBtn" class="hide">Clear</button><button id="saveQ" class="hide" title="Get a note when new cards for this search go on sale">🔔 Save search</button></div>
 <div class="chips" id="chips" role="group" aria-label="Quick filters"></div>
 <div class="bar hide" id="filters">
 <select id="cRar" aria-label="Rarity"></select>
@@ -592,11 +598,12 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <select id="cSort" aria-label="Sort">
 <option value="set">Set order</option><option value="name">Name A–Z</option><option value="hi">Price high to low</option><option value="lo">Price low to high</option><option value="new">Newest first</option>
 </select>
+<button id="deckBtn" class="hide">Decks</button><button id="stapleBtn" class="hide" aria-pressed="false">Staples</button><button id="bulkBtn">Sell several</button>
 </div>
 <div id="loading" class="hide"><p id="loadT">Loading catalogue…</p><div class="loadbar"><div id="loadB"></div></div></div>
 <div class="grid" id="grid"></div>
 <div class="pg"><span id="cInfo"></span><button id="more">Show more</button></div>
-<div id="catBody"><h1 id="catT"></h1><p class="st" id="catN"></p><div class="grid" id="catGrid"></div><p class="note" id="catNote"></p></div>
+<div id="catBody"><h1 id="catT"></h1><nav class="chips" id="catSub" aria-label="Browse cards"></nav><p class="st" id="catN"></p><div class="grid" id="catGrid"></div><p class="note" id="catNote"></p></div>
 </section>
 
 <section id="v-stock" class="hide">
@@ -743,14 +750,9 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <section id="v-sell" class="hide">
 <h1>Sell your cards</h1>
 <p class="st" style="margin-top:8px;max-width:40em"><span id="sellFee"></span></p>
-<ol class="steps">
-<li><h3 id="sellS1T">Make a free account</h3><div class="bar" id="sellS1"></div></li>
-<li><h3>Find a card and list it</h3><form class="sellq" id="sellF"><input type="search" id="sellQ" placeholder="Card name" aria-label="Card to sell"><button class="pri">Find</button></form><div class="bar" style="margin-top:10px"><button type="button" id="sellStack" class="scanl pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan a stack</button><button type="button" id="sellScan" class="scanl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan a card</button></div></li>
-<li><h3>Check the condition</h3><div class="bar"><a class="btn" href="#info/conditions">Condition guide</a></div></li>
-<li><h3>Many cards? Import them</h3><div class="bar"><a class="btn" href="#import">Import CSV</a></div></li>
-<li><h3>Or sell them as a lot</h3><div class="bar"><button type="button" id="lotNew" class="btn">Sell a lot</button></div></li>
-<li><h3>Ship and get paid</h3><div class="bar"><a class="btn" href="#fees">What you keep</a></div></li>
-</ol>
+<div class="pn sell1"><h2>Find a card and list it</h2><form class="sellq" id="sellF"><input type="search" id="sellQ" placeholder="Card name" aria-label="Card to sell"><button class="pri">Find</button></form><div class="bar" style="margin-top:10px"><button type="button" id="sellStack" class="scanl pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan a stack</button><button type="button" id="sellScan" class="scanl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan a card</button></div></div>
+<div class="pn sell1" id="sellAcc"><h3 id="sellS1T">Make a free account</h3><div class="bar" id="sellS1"></div></div>
+<div class="bar sellx"><button type="button" id="lotNew" class="btn">Sell a lot</button><a class="btn" href="#import">Import CSV</a><a class="btn" href="#info/conditions">Condition guide</a><a class="btn" href="#fees">What you keep</a></div>
 <p class="note" id="sellMine" style="margin-top:0"></p><p class="note hide" id="stackNote"></p>
 </section>
 
@@ -880,10 +882,8 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 
 </main>
 <footer class="foot"><div class="in">
-<div><a class="logo" href="#cards" style="color:var(--ink);padding:0"><i></i><span>Binderhub</span></a><p style="margin:8px 0 0">Trading cards from sellers across Europe.</p><button type="button" class="sm hide" id="getApp" style="margin-top:12px">Install the app</button><p class="st hide" id="getAppIos" style="margin:8px 0 0;max-width:260px">On iPhone: tap Share, then “Add to Home Screen”.</p></div>
-<div><h3>Marketplace</h3><a href="#cards/popular">Browse cards</a><a href="#cards/new">New releases</a><a href="#cart/deck">Buy a deck</a><a href="#cart">Cart</a><a href="#stores">Stores and events</a></div>
-<div><h3>Selling</h3><a href="#sell">Start selling</a><a href="#import">Import CSV</a><a href="#fees">Fees</a><a href="#api">Seller API</a></div>
-<div><h3>Binderhub</h3><a href="#info/about">About</a><a href="#info/contact">Contact</a><a href="#info/terms">Terms</a><a href="#info/privacy">Privacy</a><a href="#info/imprint">Imprint</a><a href="#info/conditions">Condition guide</a></div>
+<div><a class="logo" href="#cards" style="color:var(--ink);padding:0"><i></i><span>Binderhub</span></a><button type="button" class="sm hide" id="getApp" style="margin-top:12px">Install the app</button><p class="st hide" id="getAppIos" style="margin:8px 0 0;max-width:260px">On iPhone: tap Share, then “Add to Home Screen”.</p></div>
+<nav class="fl" aria-label="Binderhub"><a href="#info/about">About</a><a href="#info/contact">Contact</a><a href="#fees">Fees</a><a href="#info/conditions">Condition guide</a><a href="#info/terms">Terms</a><a href="#info/privacy">Privacy</a><a href="#info/imprint">Imprint</a></nav>
 <div class="langw"><label for="langSel">Language</label> <select id="langSel" class="langsel"></select></div>
 <p class="fine">Card names and pictures belong to their publishers. Binderhub is not affiliated with Konami, Nintendo, The Pokémon Company, Wizards of the Coast or Bandai.</p>
 </div></footer>
@@ -1180,7 +1180,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)'),HOV=matchMedia('(hover:h
 function swish(els){if(RM.matches)return;for(const e of els)if(e&&e.animate&&!e.classList.contains('hide'))e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function shut(el,done){if(el.classList.contains('hide'))return;if(RM.matches||!el.animate){el.classList.add('hide');done&&done();return}el.animate([{opacity:1},{opacity:0,transform:'translateY(-6px)'}],{duration:140,easing:'ease-in'}).onfinish=()=>{el.classList.add('hide');done&&done()}}
 $('#fBtn').setAttribute('aria-controls','filters');$('#fBtn').setAttribute('aria-expanded','false');
-$('#fBtn').onclick=()=>{const f=$('#filters'),open=f.classList.contains('hide');if(open)f.classList.remove('hide');else shut(f);$('#fBtn').setAttribute('aria-expanded',String(open))};
+$('#fBtn').onclick=()=>{const f=$('#filters'),open=f.classList.contains('hide');if(open)f.classList.remove('hide');else shut(f);$('#v-cards').classList.toggle('fopen',open);tabFade($('#chips'));$('#fBtn').setAttribute('aria-expanded',String(open))};
 let DECK=null,STAPLE=false;
 const deckWord=d=>d.tagLabel==='type'?'type':'archetype';
 function setDeckUI(d){
@@ -1291,6 +1291,8 @@ window.artErr=m=>{const [g,i]=m.dataset.a.split(':'),d=CAT[g]||(view&&view.key==
   const n=+(m.dataset.r||0);
   if(n<2&&c&&c[5]){m.dataset.r=n+1;const u=IMG[g](String(c[5])),b=IMGB[g](String(c[5]));setTimeout(()=>{m.src=n&&b!==u?b:u+(u.includes('?')?'&':'?')+'r='+(n+1)},n?2500:700);return}
   const box=m.parentNode,h=d&&sprHTML(d,+i);m.remove();if(box&&h)box.innerHTML=h};
+/* a card's types; One Piece also lists them all joined into one, which says nothing new */
+const tagsOf=(d,c)=>{const L=d.nameTags[c[8]],n=t=>d.tags[t];return L.length<3?L:L.filter(t=>!(L.filter(u=>u!==t&&n(t).includes(n(u))).length>1))};
 function artHTML(d,i,big){
   const c=d.cards[i],one=imgOK===true&&c[5]?artImg(d,i):'',sheet=c[1]===ONESET||!one?sprHTML(d,i):'';
   if(sheet)return `<div class="art">${sheet}</div>`;
@@ -1373,6 +1375,9 @@ $('#grid').addEventListener('click',e=>{if(e.target.closest('[data-foretry]')){f
 
 /* ---------- browse categories: #cards/popular, /new, /upcoming, /deals, /listed ---------- */
 let CATG='',catTok=0;
+/* the four tabs; the pages inside one are links under its heading */
+const CATS={popular:[['popular','Most popular'],['rising','Rising this week']],new:[['new','New releases'],['upcoming','Upcoming']],listed:[['listed','Just listed'],['deals','Best deals'],['lots','Lots']]};
+const catTab=c=>Object.keys(CATS).find(k=>CATS[k].some(x=>x[0]===c))||'';
 const CAT_SKIP={magic:['token','memorabilia','minigame']};
 const dayDiff=iso=>Math.round((new Date(iso+'T12:00')-new Date(localDate()+'T12:00'))/864e5);
 const whenTxt=iso=>{const n=dayDiff(iso),a=Math.abs(n),u=a<60?`${a} days`:`${Math.round(a/30)} months`;return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?'in '+u:u+' ago'};
@@ -1401,9 +1406,10 @@ const coverNote=d=>d.info?` ${{box:'Product images',logo:'Set logos',symbol:'Set
 function annTile(a){return `<a class="tile setc" href="${esc(a.url)}" target="_blank" rel="noopener">${coverHTML(a.name,a.f||(imgOK!==false&&a.u),'box')}<span class="nm">${esc(a.name)}</span><span class="sub"><span>${esc(a.code)} · ${dayTxt(a.d)}</span></span><span class="sub"><span class="soon">${whenTxt(a.d)}</span><b>Announced</b></span></a>`}
 function renderCat(){
   const cat=CATG,g=G,tok=++catTok,sec=$('#v-cards');
-  $$('#cats a').forEach(a=>{const on=a.dataset.cat===cat;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('#cats a').forEach(a=>{const on=a.dataset.cat===catTab(cat);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   {const bar=$('#cats'),on=$('#cats a.on');if(on&&bar.scrollWidth>bar.clientWidth){const r=on.getBoundingClientRect(),br=bar.getBoundingClientRect();if(r.left<br.left||r.right>br.right)bar.scrollTo({left:bar.scrollLeft+r.left-br.left-24,behavior:RM.matches?'auto':'smooth'})}}tabFade($('#cats'));
   sec.classList.toggle('catmode',!!cat);if(!cat)return;
+  $('#catSub').innerHTML=CATS[catTab(cat)].map(([k,t])=>`<a href="#cards/${k}"${k===cat?' aria-current="page"':''}>${t}</a>`).join('');
   const T={popular:'Most popular',rising:'Rising this week',new:'New releases',upcoming:'Upcoming sets',deals:'Best deals',listed:'Just listed',lots:'Lots and bundles'}[cat];
   $('#catT').textContent=`${T} · ${GN[g][1]}`;$('#catN').textContent=CAT[g]?'Loading…':`Loading the ${GN[g][1]} catalogue…`;$('#catGrid').innerHTML='';$('#catNote').textContent='';
   const out=(n,h,note)=>{if(tok!==catTok)return;$('#catN').textContent=n;$('#catGrid').innerHTML=h;$('#catNote').textContent=note||'';fillOffers()};
@@ -1515,16 +1521,16 @@ ${d.currency==='USD'&&c[6]!=null?`<p class="note">Price filled from the USD refe
   $('#dbox').innerHTML=`<div id="dMain"><div class="dh"><div><h2 id="dName">${esc(c[0])}</h2><div class="st">${esc(c[7]||'')}</div></div><div class="bar" style="margin:0;flex-wrap:nowrap"><button class="sm" id="dWish" aria-pressed="false">Wishlist</button><button class="sm" id="dClose">Close</button></div></div>
 <div class="dgrid" style="margin-top:14px"><div>${zoom?`<button class="artz" id="dZoom" aria-label="Bigger picture">${artHTML(d,i,1)}<span class="zi" aria-hidden="true">⤢</span></button>`:artHTML(d,i,1)}${alts?`<p class="st">This card has ${typeof alts==='number'?alts:alts.length} different artworks across its printings.</p>`:''}</div>
 <div>
-<div class="facts"><div><b><button class="lk" id="dSet">${esc(s[1])}</button></b></div>${d.nameTags?d.nameTags[c[8]].map(t=>`<div><button class="lk" data-deck="${t}">${esc(d.tags[t])}</button></div>`).join(''):''}${d.stapleSet&&d.stapleSet.has(c[8])?`<div><span class="tag">${d.stapleLabel.startsWith('Commander')?'Commander staple':'Staple'}</span></div>`:''}<div><b>${esc(c[2])}</b></div><div>${c[3]?esc(c[3]):d.key==='yugioh'?'<span title="The source gave no valid rarity for this printing; it is waiting for a check against the official card database">Rarity not confirmed yet</span>':'—'}</div>${c[4]?`<div><span class="tag v">${esc(c[4])}</span></div>`:''}</div>
-<div class="prices">${d.currency?`<div><span class="st">Trend</span><div class="big">${fmt(refEUR(d,c[6]),'EUR')}</div><span class="st">${c[6]==null?'No market price yet':d.currency==='USD'?`${fmt(c[6],'USD')} on TCGplayer`:'Cardmarket trend'}</span></div>`:''}
+<div class="facts"><div><b><button class="lk" id="dSet">${esc(s[1])}</button></b></div>${d.nameTags?tagsOf(d,c).map(t=>`<div><button class="lk" data-deck="${t}">${esc(d.tags[t])}</button></div>`).join(''):''}${d.stapleSet&&d.stapleSet.has(c[8])?`<div><span class="tag">${d.stapleLabel.startsWith('Commander')?'Commander staple':'Staple'}</span></div>`:''}<div><b>${esc(c[2])}</b></div><div>${c[3]?esc(c[3]):d.key==='yugioh'?'<span title="The source gave no valid rarity for this printing; it is waiting for a check against the official card database">Rarity not confirmed yet</span>':'—'}</div>${c[4]?`<div><span class="tag v">${esc(c[4])}</span></div>`:''}</div>
+<div class="prices">${d.currency?`<div><span class="st">Trend</span><div class="big">${fmt(refEUR(d,c[6]),'EUR')}</div><span class="st">${c[6]==null?'No market price yet':d.currency==='USD'?'&nbsp;':'Cardmarket trend'}</span></div>`:''}
 <div><span class="st">From</span><div class="big" id="dFrom">…</div><span class="st" id="dOffers">&nbsp;</span></div><div class="sellb"><button class="pri" id="dSellB">Sell this card</button></div></div><div class="palert" id="dAlert"></div>${have?`<div class="st">You have ${have} in stock</div>`:''}
 <div class="chrow"><span class="st" id="chLH"></span><div class="chips" id="chr" role="group" aria-label="Period"></div></div><div class="cw"><svg id="chart" role="img" aria-label="Price history chart"></svg><div id="tip" class="hide"></div></div>
 <p class="note" id="hNote"></p>
 <h3 class="sec" id="offH">For sale</h3><div id="offers"><p class="st">Loading offers…</p></div><div id="inLots"></div>
 </div></div>
 <h3 style="margin-top:26px">${prints.length>1?`${prints.length} printings`:'1 printing'}</h3>
-${prints.length>1?`<div class="prow" role="list" aria-label="Printings">${strip.map(j=>{const p=d.cards[j],ps=d.sets[p[1]];return `<button role="listitem" data-j="${j}" class="${j===i?'cur':''}" ${j===i?'aria-current="true"':''} title="${esc(ps[1])} · ${esc(p[2])}${p[3]?' · '+esc(p[3]):''}"><span class="rbw">${rarBadge(g,p[3])}</span>${artHTML(d,j)}<span class="ps" translate="no">${ps[0]&&!String(p[2]).startsWith(ps[0])?esc(ps[0])+' ':''}${esc(p[2])}</span>${d.currency?`<span class="pn"><span>Trend</span><b>${p[6]!=null?fmt(refEUR(d,p[6]),'EUR'):'—'}</b></span>`:''}</button>`}).join('')}</div>`:''}
-<div class="scroll" style="max-height:340px;overflow-y:auto"><table class="stack prints"><thead><tr><th>Set</th><th>Number</th><th>Rarity</th><th>Version</th><th class="num">Trend</th><th class="num">From</th></tr></thead><tbody>${prints.map(j=>{const p=d.cards[j],ps=d.sets[p[1]];return `<tr data-j="${j}" class="${j===i?'cur':''}" tabindex="0"><td>${esc(ps[1])} <span class="st">${esc(ps[2]||'')}</span></td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${p[4]?`<span class="tag v">${esc(p[4])}</span>`:'Regular'}</td><td class="num">${d.currency&&p[6]!=null?fmt(refEUR(d,p[6]),'EUR'):'—'}</td><td class="num" data-pk="${esc(ck(d,j))}"></td></tr>`}).join('')}</tbody></table></div></div>${sellP}`;
+${prints.length>1?`<div class="prow" role="list" aria-label="Printings">${strip.map(j=>{const p=d.cards[j],ps=d.sets[p[1]];return `<button role="listitem" data-j="${j}" class="${j===i?'cur':''}" ${j===i?'aria-current="true"':''} title="${esc(ps[1])} · ${esc(p[2])}${p[3]?' · '+esc(p[3]):''}"><span class="rbw">${rarBadge(g,p[3])}</span>${artHTML(d,j)}<span class="ps" translate="no">${ps[0]&&!String(p[2]).startsWith(ps[0])?esc(ps[0])+' ':''}${esc(p[2])}</span>${d.currency?`<span class="pn"><b>${p[6]!=null?fmt(refEUR(d,p[6]),'EUR'):'—'}</b></span>`:''}</button>`}).join('')}</div>`:''}
+${prints.length>1?`<details class="smore"><summary>All printings</summary>`:``}<div class="scroll" style="max-height:340px;overflow-y:auto"><table class="stack prints"><thead><tr><th>Set</th><th>Number</th><th>Rarity</th><th>Version</th><th class="num">Trend</th><th class="num">From</th></tr></thead><tbody>${prints.map(j=>{const p=d.cards[j],ps=d.sets[p[1]];return `<tr data-j="${j}" class="${j===i?'cur':''}" tabindex="0"><td>${esc(ps[1])} <span class="st">${esc(ps[2]||'')}</span></td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${p[4]?`<span class="tag v">${esc(p[4])}</span>`:'Regular'}</td><td class="num">${d.currency&&p[6]!=null?fmt(refEUR(d,p[6]),'EUR'):'—'}</td><td class="num" data-pk="${esc(ck(d,j))}"></td></tr>`}).join('')}</tbody></table></div>${prints.length>1?'</details>':''}</div>${sellP}`;
   $('#dlg').classList.remove('hide');$('#dClose').focus();
   $('#dClose').onclick=closeCard;$('#dSClose').onclick=closeCard;$('#dSBack').onclick=sellClose;$('#dSellB').onclick=sellOpen;
   $('#dSet').onclick=()=>{closeCard();location.hash='cards/all';if(g!==G){G=g;try{localStorage.setItem('bh-g',G)}catch(e){}renderGames();page=0;sel.clear();renderStock()}d.cur=c[1];cq.value='';shown=PAGE;renderSets();openGame()};
@@ -1836,7 +1842,7 @@ function refreshMe(){return rP||(rP=(async()=>{
   catch(e){toast(e.message,false)}
 })().finally(()=>{rP=null;renderMe()}))}
 function renderMe(){
-  ME=BH.user();const a=$('#acct');a.textContent=ME?(PROFILE?PROFILE.username:'Account'):'Sign in';$('#bAcct').textContent=ME?'Account':'Sign in';heroVis();if(curView()==='sell')renderSell();
+  ME=BH.user();$('#nav').classList.toggle('out',!ME);const a=$('#acct');a.textContent=ME?(PROFILE?PROFILE.username:'Account'):'Sign in';$('#bAcct').textContent=ME?'Account':'Sign in';heroVis();if(curView()==='sell')renderSell();
   $('#bellw').classList.toggle('hide',!ME);$('#payTab').classList.toggle('hide',!BH.payments);if(ME)pollNotes();else{clearTimeout(nT);NOTES=[];paintBell();closeNotes()}
   if(PENDMSG&&ME){const id=PENDMSG;PENDMSG=0;openMsg(id,true)}
   if(PENDFIND&&ME){const id=PENDFIND;PENDFIND=0;openFind(id)}
@@ -2197,7 +2203,7 @@ function openParcel(sid,to,buys,pk){const xs=(buys||[]).filter(o=>o.seller_id===
   return {id:Math.min(...os.map(o=>o.id)),cards:os.reduce((a,o)=>a+o.quantity*(o.lot_cards||1),0),value:os.reduce((a,o)=>a+ +o.total,0),paid:os.reduce((a,o)=>a+ +(o.shipping||0),0),tracked:os.some(o=>o.ship_tracked)}}
 async function renderCart(){
   const box=$('#cartBody');paintCartN();
-  if(!CART.length){box.innerHTML=`<div class="empty"><h3>Your cart is empty</h3><p><a class="btn pri" href="#cards/popular">Browse cards</a></p><a href="#cart/deck">Buy a deck</a></div>`;return}
+  if(!CART.length){box.innerHTML=`<div class="empty"><h3>Your cart is empty</h3><p><a class="btn pri" href="#cards/popular">Browse cards</a></p></div>`;return}
   const tok=++cartTok;if(!box.innerHTML)box.innerHTML='<p class="st">Loading…</p>';
   // check prices and stock again: listings change while they wait in a cart
   let live=null,st={};
@@ -3128,6 +3134,7 @@ const feeTxt=()=>BH.payments?`Listing is free; Binderhub keeps ${+(window.BH_CON
 function renderSell(){
   $('#sellFee').textContent=feeTxt();
   $('#sellS1T').textContent=ME?(PROFILE&&PROFILE.country_code?'Your account is ready':'One step left'):'Make a free account';
+  $('#sellAcc').classList.toggle('hide',!!(ME&&PROFILE&&PROFILE.country_code));
   $('#sellS1').innerHTML=ME?(PROFILE&&PROFILE.country_code?'<span class="up">Done: you can sell.</span> <a class="btn" href="#account/shipping">Postage</a>':'<a class="btn pri" href="#account/shipping">Set your postage</a>'):'<a class="btn pri" href="#account" id="sellUp">Sign up free</a>';
   const u=$('#sellUp');if(u)u.onclick=e=>{e.preventDefault();openAuth('signup','Make a free account to sell your cards.')};
   $('#sellMine').innerHTML=ME?'Already selling? See <a href="#stock">your stock</a> and <a href="#orders">your orders</a>.':''}
