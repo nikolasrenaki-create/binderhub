@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Binderhub">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('bh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/i18n.js" data-v="20261220a"></script>
+<script src="js/i18n.js" data-v="20261222a"></script>
 <title>Binderhub · trading cards from sellers across Europe</title>
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
@@ -141,15 +141,39 @@ td input.q{width:60px}
 .kpis strong{font:700 22px var(--f)}
 .kpis em{display:none}
 /* hero for first-time visitors */
-.hero{position:relative;display:flex;gap:20px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:18px;padding:26px 28px;margin-bottom:22px;overflow:hidden}
-.hero h2{font-size:clamp(24px,3.4vw,34px);max-width:18em}
-.hero p{margin:8px 0 16px;color:var(--mut);max-width:36em}
-.hero .bar{margin:0}
-.hero .fan{flex:none;position:relative;width:150px;height:130px}
-.hero .fan i{position:absolute;bottom:0;left:40px;width:72px;height:100px;border-radius:8px;background:var(--c);box-shadow:0 6px 18px #0003;transform-origin:50% 120%}
-.hero .x{position:absolute;top:10px;right:10px;width:36px;min-height:36px;padding:0;border-radius:99px;background:none;color:var(--mut);font-size:20px;line-height:1}
-.hero .x:hover{background:var(--ln)}
-@media(max-width:700px){.hero{padding:20px 18px}.hero h2{padding-right:30px}.hero .fan{display:none}}
+/* home banner: each game's newest set as a slow slideshow behind the text; dark in both themes so the cards stand out */
+.hero{--c:var(--gc);position:relative;height:300px;border-radius:18px;margin-bottom:22px;overflow:hidden;isolation:isolate;background:#141518;color:#fff}
+.hero.in{height:230px}
+.hs{position:absolute;inset:0;z-index:-1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s;background:radial-gradient(90% 140% at 78% 40%,color-mix(in srgb,var(--c) 60%,#141518),#141518)}
+.hs.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.hs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141518 18%,#141518b3 42%,#14151800 72%),linear-gradient(0deg,#141518b3,#14151800 45%)}
+.hc{position:absolute;right:-30px;top:50%;display:flex;gap:16px;transform:translateY(-50%) rotate(8deg)}
+.hc>*{flex:none;width:186px;aspect-ratio:63/88;border-radius:9px;object-fit:cover;box-shadow:0 10px 28px #0008;background-color:#ffffff14}
+.hc>:nth-child(odd){margin-top:44px}.hc>:nth-child(even){margin-top:-20px}
+.hero .ht{position:absolute;left:28px;top:26px;max-width:min(24em,60%)}
+.hero h2{font-size:clamp(22px,3.2vw,34px);margin-bottom:16px;text-shadow:0 1px 12px #0009}
+.hero .ht .btn{background:#fff;color:#111}
+.hero.in .ht{display:none}
+.hero .cap{position:absolute;left:16px;bottom:14px;max-width:calc(100% - 180px);min-height:52px;padding:4px 12px;background:none;color:#fff;text-align:left;display:block;line-height:1.3;text-shadow:0 1px 8px #000a}
+.hero .cap:hover b{text-decoration:underline;text-underline-offset:3px}
+.hero .cap>span{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.hero .cap i{font-style:normal;font-weight:700;background:#fff;color:#111;border-radius:99px;padding:1px 9px;text-shadow:none}
+.hero .cap b{display:block;font-size:20px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero.in .cap b{font-size:28px}
+.hero .dots{position:absolute;right:16px;bottom:16px;display:flex}
+.hero .dots button{width:24px;min-height:32px;padding:0;background:none;display:grid;place-items:center}
+.hero .dots button::before{content:"";width:8px;height:8px;border-radius:9px;background:#fff;opacity:.5;transition:width .3s,opacity .3s}
+.hero .dots button.on::before{width:18px;opacity:1}
+.hero :focus-visible{outline-color:#fff}
+.hero .x{position:absolute;top:10px;right:10px;width:36px;min-height:36px;padding:0;border-radius:99px;background:#0007;color:#fff;font-size:20px;line-height:1}
+.hero .x:hover{background:#000b}
+@media(prefers-reduced-motion:no-preference){.hs.on .hc{animation:hdrift 9s linear both}}
+@keyframes hdrift{from{translate:18px 0}to{translate:-18px 0}}
+@media(max-width:700px){.hero{height:264px}.hero.in{height:200px}.hc{right:-56px;top:44%;gap:10px}.hc>*{width:122px}.hero .ht{left:18px;top:20px;max-width:62%}
+  .hs::after{background:linear-gradient(90deg,#141518e6 10%,#14151880 55%,#14151800),linear-gradient(0deg,#141518 8%,#14151800 60%)}
+  .hero .cap{left:6px;bottom:30px;max-width:calc(100% - 12px)}.hero.in .cap b{font-size:22px}.hero .dots{left:12px;right:auto;bottom:4px}}
+.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f;pointer-events:none}
+@media(max-width:380px){.hero h2{font-size:19px;margin-bottom:10px}.hero .ht{top:16px;max-width:74%}.hero .ht .btn{min-height:40px}}
 .foot .logo span{display:inline!important}.foot a.logo{display:flex}
 a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid var(--ln)}
 a.btn.pri,button.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -547,8 +571,9 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 </div></header>
 <main>
 <section id="v-cards">
-<div class="hero hide" id="hero"><div><h2>Buy and sell trading cards across Europe</h2><div class="bar" style="margin-top:16px"><a class="btn pri" href="#sell">Start selling</a><a class="btn" href="#cards/popular" id="heroGo">Browse cards</a></div></div>
-<div class="fan" aria-hidden="true"><i style="--c:#8b3fd1;transform:rotate(-16deg)"></i><i style="--c:#c99700;transform:rotate(-5deg)"></i><i style="--c:#d9480f;transform:rotate(6deg)"></i><i style="--c:#1d5fd8;transform:rotate(17deg)"></i></div>
+<div class="hero hide" id="hero"><div class="ht"><h2>Buy and sell trading cards across Europe</h2><a class="btn" href="#sell">Start selling</a></div>
+<button type="button" class="cap hide" id="heroCap"><span><i></i><em translate="no" style="font-style:normal"></em></span><b translate="no"></b></button>
+<div class="dots" id="heroDots"></div>
 <button class="x" id="heroX" aria-label="Hide this introduction">×</button></div>
 <div class="search"><input type="search" id="cq" placeholder="Search any card or number" aria-label="Search cards" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false" autocomplete="off"><button type="button" class="scanb" id="scanBtn" aria-label="Scan a card" title="Scan a card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button><div class="sugg hide" id="sugg" role="listbox" aria-label="Suggestions"></div></div>
 <nav class="tabs cats" id="cats" aria-label="Browse cards"><a href="#cards/popular" data-cat="popular">Most popular</a><a href="#cards/rising" data-cat="rising">Rising this week</a><a href="#cards/new" data-cat="new">New releases</a><a href="#cards/upcoming" data-cat="upcoming">Upcoming</a><a href="#cards/deals" data-cat="deals">Best deals</a><a href="#cards/listed" data-cat="listed">Just listed</a><a href="#cards/lots" data-cat="lots">Lots</a><a href="#cards/all" data-cat="">Full Cardlist</a></nav>
@@ -1096,7 +1121,8 @@ function renderGames(){
   requestAnimationFrame(()=>{const bx=$('#games'),on=bx.querySelector('.on');if(on&&bx.scrollWidth>bx.clientWidth){const r=on.getBoundingClientRect(),br=bx.getBoundingClientRect();if(r.left<br.left||r.right>br.right)bx.scrollLeft+=r.left-br.left-(br.width-r.width)/2}if(typeof tabFade==='function')tabFade(bx)});
 }
 $('#games').addEventListener('scroll',()=>tabFade($('#games')),{passive:true});
-$('#games').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.gm===G)return;G=b.dataset.gm;try{localStorage.setItem('bh-g',G)}catch(e){}cq.value='';DECK=null;STAPLE=false;setDeckUI(null);shown=PAGE;page=0;sel.clear();if($('#csv').value===lastSample){$('#csv').value='';$('#prev2').innerHTML='';$('#doImport').disabled=true}renderGames();route();openGame();renderStock();renderRule();swish([$('#v-'+curView())])});
+$('#games').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickGame(b.dataset.gm)});
+function pickGame(g){if(g===G)return;G=g;try{localStorage.setItem('bh-g',G)}catch(e){}cq.value='';DECK=null;STAPLE=false;setDeckUI(null);shown=PAGE;page=0;sel.clear();if($('#csv').value===lastSample){$('#csv').value='';$('#prev2').innerHTML='';$('#doImport').disabled=true}renderGames();route();openGame();renderStock();renderRule();swish([$('#v-'+curView())]);heroShow(G)}
 
 /* ---------- catalogue view ---------- */
 const cq=$('#cq');const PAGE=60;let shown=PAGE,results=[],view=null;
@@ -1137,7 +1163,7 @@ $('#setBtn').onclick=()=>{renderSets();$('#setsDlg').classList.remove('hide');$(
 $('#setsClose').onclick=()=>$('#setsDlg').classList.add('hide');
 $('#setsDlg').addEventListener('click',e=>{if(e.target.id==='setsDlg')$('#setsDlg').classList.add('hide')});
 /* round 12: smooth motion helpers (skipped when the system asks for less motion) */
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),HOV=matchMedia('(hover:hover)'),HERO={g:'',tok:0,t:0,el:{}};
 function swish(els){if(RM.matches)return;for(const e of els)if(e&&e.animate&&!e.classList.contains('hide'))e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function shut(el,done){if(el.classList.contains('hide'))return;if(RM.matches||!el.animate){el.classList.add('hide');done&&done();return}el.animate([{opacity:1},{opacity:0,transform:'translateY(-6px)'}],{duration:140,easing:'ease-in'}).onfinish=()=>{el.classList.add('hide');done&&done()}}
 $('#fBtn').setAttribute('aria-controls','filters');$('#fBtn').setAttribute('aria-expanded','false');
@@ -1789,7 +1815,7 @@ function refreshMe(){return rP||(rP=(async()=>{
   catch(e){toast(e.message,false)}
 })().finally(()=>{rP=null;renderMe()}))}
 function renderMe(){
-  ME=BH.user();const a=$('#acct');a.textContent=ME?(PROFILE?PROFILE.username:'Account'):'Sign in';$('#bAcct').textContent=ME?'Account':'Sign in';$('#hero').classList.toggle('hide',!heroOn()||curView()!=='cards'||CATG!=='popular');if(curView()==='sell')renderSell();
+  ME=BH.user();const a=$('#acct');a.textContent=ME?(PROFILE?PROFILE.username:'Account'):'Sign in';$('#bAcct').textContent=ME?'Account':'Sign in';heroVis();if(curView()==='sell')renderSell();
   $('#bellw').classList.toggle('hide',!ME);$('#payTab').classList.toggle('hide',!BH.payments);if(ME)pollNotes();else{clearTimeout(nT);NOTES=[];paintBell();closeNotes()}
   if(PENDMSG&&ME){const id=PENDMSG;PENDMSG=0;openMsg(id,true)}
   if(PENDFIND&&ME){const id=PENDFIND;PENDFIND=0;openFind(id)}
@@ -3001,9 +3027,49 @@ function wirePickup(){const f=$('#pkF');if(!f||!$('#pkOn'))return;
 /* ---------- language switcher ---------- */
 (()=>{const I=window.BHI18N;if(!I)return;$$('.langsel').forEach(sel=>{sel.setAttribute('translate','no');sel.innerHTML=Object.entries(I.langs).map(([k,v])=>`<option value="${k}"${k===I.lang?' selected':''}>${v[0]}</option>`).join('');sel.onchange=()=>I.set(sel.value)})})();
 /* ---------- introduction, sell page, info pages ---------- */
-const heroOn=()=>!ME&&localStorage.getItem('bh-hero-off')!=='1';
-$('#heroX').onclick=()=>{try{localStorage.setItem('bh-hero-off','1')}catch(e){}$('#hero').classList.add('hide')};
-$('#heroGo').onclick=e=>{e.preventDefault();if(location.hash!=='#cards/popular')location.hash='cards/popular';$('#cats').scrollIntoView({behavior:'smooth',block:'start'})};
+const heroOn=()=>localStorage.getItem('bh-show-off')!=='1';
+function heroVis(){const h=$('#hero'),on=heroOn()&&curView()==='cards'&&CATG==='popular';h.classList.toggle('hide',!on);h.classList.toggle('in',!!ME);if(on&&!HERO.g)heroShow(G)}
+$('#heroX').onclick=()=>{try{localStorage.setItem('bh-show-off','1')}catch(e){}$('#hero').classList.add('hide');clearTimeout(HERO.t)};
+/* home banner slideshow: the chosen game's newest set (data/<game>/first.json, refreshed by the nightly check) first,
+   then the other games. A game's pictures load only when its turn comes; the next slide waits until they are in. */
+const heroData={};
+const heroInfo=g=>heroData[g]||(heroData[g]=getFirst(g).then(async fs=>{
+  if(!fs)return null;const s=fs.info;let day=s[2];
+  if(!day){const inf=await getInfo(g),e=inf&&inf.by[g==='pokemon'?s[4]:s[0]];day=e&&e.d||''}
+  /* the set's chase cards: highest price, or without prices the scarcest rarity; each card and picture once */
+  const cnt={};fs.rows.forEach(r=>cnt[r[4]]=(cnt[r[4]]||0)+1);
+  let rows=fs.rows.map((r,k)=>({r,k})).filter(x=>x.r[4]&&x.r[6]);
+  if(g==='onepiece'){const own=rows.filter(x=>x.r[3].startsWith(s[0].replace('-','')));if(own.length>=5)rows=own}
+  rows.sort((a,b)=>(b.r[7]??-1)-(a.r[7]??-1)||cnt[a.r[4]]-cnt[b.r[4]]||a.k-b.k);
+  const seen=new Set(),top=[];for(const x of rows){const n=x.r[1],p='#'+x.r[6];if(seen.has(n)||seen.has(p))continue;seen.add(n).add(p);top.push(x);if(top.length===5)break}
+  return {fs,s,day,top}}));
+function heroTag(day){if(!day)return 'Latest set';const n=Math.round((Date.parse(localDate())-Date.parse(day))/864e5);return n<0?'Coming soon':n<7?'New this week':n<=60?'Out now':'Latest set'}
+async function heroSprite(g,h,k){const sp=await getSpr(g),x=sp&&sp.built===h.fs.built&&sp.sets[h.fs.set];const d=document.createElement('div');if(!x||x.m.has(k))return d;
+  const p=k%sp.per,q=Math.floor(k/sp.per),R=Math.ceil(Math.min(sp.per,x.n-q*sp.per)/sp.cols),c=p%sp.cols,r=Math.floor(p/sp.cols);
+  d.style.cssText=`background:url('data/${x.s[q]}') ${c/(sp.cols-1)*100}% ${R>1?r/(R-1)*100:0}%/${sp.cols*100}% ${R*100}%`;return d}
+function heroSlide(g,h){
+  if(HERO.el[g])return HERO.el[g];const el=document.createElement('div');el.className='hs';el.style.setProperty('--c',GN[g][2]);el.setAttribute('aria-hidden','true');
+  const box=document.createElement('div');box.className='hc';el.appendChild(box);const small=innerWidth<=700,wait=[];
+  h.top.slice(0,small?3:5).reverse().forEach(({r,k})=>{const im=new Image();im.alt='';im.decoding='async';box.appendChild(im);
+    wait.push(new Promise(ok=>{im.onload=ok;im.onerror=()=>heroSprite(g,h,k).then(d=>{im.replaceWith(d);ok()})}));
+    im.src=(g==='yugioh'&&!small?IMGB:IMG)[g](String(r[6]))});
+  $('#hero').prepend(el);return HERO.el[g]={el,ready:Promise.race([Promise.all(wait),new Promise(r=>setTimeout(r,5000))])}}
+async function heroShow(g){
+  if(!heroOn()||$('#hero').classList.contains('hide'))return;
+  const tok=++HERO.tok;clearTimeout(HERO.t);HERO.g=g;const h=await heroInfo(g);if(tok!==HERO.tok)return;
+  if(h&&h.top.length){const sl=heroSlide(g,h);await sl.ready;if(tok!==HERO.tok)return;
+    $$('#hero .hs').forEach(x=>x.classList.toggle('on',x===sl.el));
+    const c=$('#heroCap');c.dataset.g=g;c.querySelector('i').textContent=heroTag(h.day);c.querySelector('em').textContent=GN[g][1];c.querySelector('b').textContent=h.s[1];c.classList.remove('hide');swish([c]);
+    $$('#heroDots button').forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+  heroNext()}
+/* no turning by itself with Reduce motion or Data saver on; it waits while hidden, scrolled away, hovered or focused */
+function heroNext(){clearTimeout(HERO.t);if(RM.matches||navigator.connection&&navigator.connection.saveData)return;
+  HERO.t=setTimeout(()=>{const x=$('#hero');if(x.classList.contains('hide')||!x.offsetParent||document.hidden||x.getBoundingClientRect().bottom<60||HOV.matches&&x.matches(':hover')||x.querySelector(':focus-visible'))return heroNext();
+    const i=GAMES.findIndex(y=>y[0]===HERO.g);heroShow(GAMES[(i+1)%GAMES.length][0])},6000)}
+$('#heroDots').innerHTML=GAMES.map(([g,n])=>`<button type="button" data-g="${g}" aria-label="${n}" title="${n}" aria-pressed="false"></button>`).join('');
+$('#heroDots').onclick=e=>{const b=e.target.closest('button');if(b)heroShow(b.dataset.g)};
+$('#heroCap').onclick=async()=>{const g=$('#heroCap').dataset.g,h=await heroInfo(g);pickGame(g);const d=await loadGame(g);if(G!==g)return;
+  const i=d.sets.findIndex(s=>s[0]===h.s[0]);if(i>=0)d.cur=i;DECK=null;STAPLE=false;cq.value='';shown=PAGE;runQuery();location.hash='cards/all';scrollTo({top:0})};
 const SITE=window.BH_CONFIG&&BH_CONFIG.site||{};
 const feeTxt=()=>BH.payments?`Listing is free; Binderhub keeps ${+(window.BH_CONFIG||{}).feePercent||0}% of each sale.`:'Listing and selling are free.';
 function renderSell(){
@@ -3268,7 +3334,7 @@ function route(){const lm=location.hash.match(/^#list\/([a-z]+)\/([zt][A-Za-z0-9
   const v=curView(),sub=location.hash.slice(1).split('/')[1];
   if(v==='cards'){const c=['popular','rising','new','upcoming','deals','listed','lots'].includes(sub)?sub:sub==='all'?'':'popular';CATG=c;renderCat()}const TOOLV=['import','pricing','api','fees','admin','stats'];$('#acct').classList.toggle('on',v==='account'||TOOLV.includes(v));
   if(v==='cart'){const deck=sub==='deck';$$('#cartTabs a').forEach(a=>a.classList.toggle('on',a.hash===(deck?'#cart/deck':'#cart')));$('#cartBody').classList.toggle('hide',deck);$('#deckBody').classList.toggle('hide',!deck);if(deck)fillDeckGames();else renderCart()}
-  $('#cartL').classList.toggle('on',v==='cart');$('#hero').classList.toggle('hide',!heroOn()||CATG!=='popular');
+  $('#cartL').classList.toggle('on',v==='cart');heroVis();
   if(v==='account'){acTab=['purchases','listings','wishlist','offers','shipping','settings','tools',...(BH.payments?['payouts']:[])].includes(sub)?sub:'purchases';acRefresh=0;renderAccount()}
   if(v==='orders'&&ME)Promise.all([BH.sales(),loadUnread(),loadProbs()]).then(async([x])=>{SALES=x;await loadBuyers();renderOrders()}).catch(()=>{});VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));$$('#nav > a:not(.acct)').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));$('#more2').classList.toggle('on',(innerWidth<=480&&['stock','orders'].includes(v)));$('#more2').open=false;paintCartN();
   if(v==='admin')renderAdmin();
