@@ -255,12 +255,12 @@ The Cards page has tabs (`#cards/popular`, `/rising`, `/new`, `/upcoming`, `/dea
 
 ## Site background
 
-Behind every page is a slow slideshow: one slide per game with the top cards of its newest set
-(`data/<game>/first.json`, so the nightly catalogue check keeps it current). It starts with the chosen game and follows the
-game picker. A veil of the page colour keeps text readable; it is thin only at the top of the home page, where the set's
-name and a label from its release date show: “New this week”, “Out now” (up to 60 days), “Latest set” or “Coming soon”.
-Tapping the set name opens the set. It does not turn by itself with Reduce motion or Data saver on. Code: `heroShow` and
-`#bgs` in `index.html`.
+Behind every page is a slow slideshow of the chosen game only: the top cards of its newest set, then the next set to come
+(when at least 8 of its cards are known) and the three sets before it. It all comes from the catalogue files, so the
+nightly check keeps it current. A veil of the page colour keeps text readable; it is thin only at the top of the home page,
+where the set's name and a label from its release date show: “New this week”, “Out now” (up to 60 days), “Coming soon”, or
+the month it came out. Tapping the set name opens the set. It does not turn by itself with Reduce motion or Data saver on.
+Code: `heroShow` and `#bgs` in `index.html`.
 
 ## Owner dashboard
 

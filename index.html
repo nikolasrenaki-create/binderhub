@@ -141,7 +141,7 @@ td input.q{width:60px}
 .kpis strong{font:700 22px var(--f)}
 .kpis em{display:none}
 /* hero for first-time visitors */
-/* site background: each game's newest set as a slow slideshow behind every page (#bgs), under a veil of the page
+/* site background: the chosen game's newest sets as a slow slideshow behind every page (#bgs), under a veil of the page
    colour: thin beside the welcome text at the top of the home page, thick behind everything people read */
 #bgs{position:fixed;inset:0;z-index:-1;overflow:hidden;contain:strict;will-change:transform;pointer-events:none;background:var(--bg)}
 #bgs::before,#bgs::after{content:"";position:absolute;inset:0;transition:opacity .5s}
@@ -159,7 +159,7 @@ td input.q{width:60px}
 .hero.in{height:170px}
 .hero .ht{position:absolute;left:0;top:14px;max-width:min(26em,62%)}
 .hero h2{font-size:clamp(24px,3.4vw,38px);margin-bottom:16px}
-.hero h2,.hero .cap b,.hero .cap em{text-shadow:0 0 14px var(--bg),0 0 5px var(--bg)}
+.hero h2,.hero .cap b{text-shadow:0 0 14px var(--bg),0 0 5px var(--bg)}
 .hero.in .ht{display:none}
 .hero .cap{position:absolute;left:-12px;bottom:6px;max-width:calc(100% - 170px);min-height:52px;padding:4px 12px;background:none;text-align:left;display:block;line-height:1.3}
 .hero .cap:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -574,7 +574,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <main>
 <section id="v-cards">
 <div class="hero hide" id="hero"><div class="ht"><h2>Buy and sell trading cards across Europe</h2><a class="btn" href="#sell">Start selling</a></div>
-<button type="button" class="cap hide" id="heroCap"><span><i></i><em translate="no" style="font-style:normal"></em></span><b translate="no"></b></button>
+<button type="button" class="cap hide" id="heroCap"><span><i></i></span><b translate="no"></b></button>
 <div class="dots" id="heroDots"></div></div>
 <div class="search"><input type="search" id="cq" placeholder="Search any card or number" aria-label="Search cards" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false" autocomplete="off"><button type="button" class="scanb" id="scanBtn" aria-label="Scan a card" title="Scan a card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button><div class="sugg hide" id="sugg" role="listbox" aria-label="Suggestions"></div></div>
 <nav class="tabs cats" id="cats" aria-label="Browse cards"><a href="#cards/popular" data-cat="popular">Most popular</a><a href="#cards/rising" data-cat="rising">Rising this week</a><a href="#cards/new" data-cat="new">New releases</a><a href="#cards/upcoming" data-cat="upcoming">Upcoming</a><a href="#cards/deals" data-cat="deals">Best deals</a><a href="#cards/listed" data-cat="listed">Just listed</a><a href="#cards/lots" data-cat="lots">Lots</a><a href="#cards/all" data-cat="">Full Cardlist</a></nav>
@@ -1068,7 +1068,7 @@ function loadGame(g){
     /* set covers, and release dates the card data lacks (One Piece), from data/<game>/sets.json */
     d.info=info;if(info)d.sets.forEach(s=>{const e=info.by[g==='pokemon'?s[4]:s[0]];if(e&&e.d&&!s[2])s[2]=e.d});
     d.order=d.sets.map((s,i)=>i).sort((a,b)=>(d.sets[b][2]||'0').localeCompare(d.sets[a][2]||'0')||b-a);
-    d.rank=new Map(d.order.map((i,k)=>[i,k]));const MAIN={magic:['expansion','core','masters','draft innovation'],onepiece:['Booster'],dbsfw:['Booster'],dbsm:['Booster']}[g];
+    d.rank=new Map(d.order.map((i,k)=>[i,k]));const MAIN={magic:['expansion','core','masters','draft innovation'],onepiece:['Booster'],dbsfw:['Booster'],dbsm:['Booster']}[g];d.main=s=>!MAIN||MAIN.includes(s[3]);
     d.cur0=d.cur=d.order.find(i=>(!d.sets[i][2]||d.sets[i][2]<=today)&&(!MAIN||MAIN.includes(d.sets[i][3])))??d.order[0];
     d.aliases=al;if(BH.setAliases)BH.setAliases(g,al);
     /* corrected names (cat.json formerNames: old name -> today's name) stay searchable and importable */
@@ -1164,7 +1164,7 @@ $('#setBtn').onclick=()=>{renderSets();$('#setsDlg').classList.remove('hide');$(
 $('#setsClose').onclick=()=>$('#setsDlg').classList.add('hide');
 $('#setsDlg').addEventListener('click',e=>{if(e.target.id==='setsDlg')$('#setsDlg').classList.add('hide')});
 /* round 12: smooth motion helpers (skipped when the system asks for less motion) */
-const RM=matchMedia('(prefers-reduced-motion: reduce)'),HOV=matchMedia('(hover:hover)'),HERO={g:'',tok:0,t:0,el:{}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),HOV=matchMedia('(hover:hover)'),HERO={g:'',k:0,sets:[],tok:0,t:0,el:{}};
 function swish(els){if(RM.matches)return;for(const e of els)if(e&&e.animate&&!e.classList.contains('hide'))e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function shut(el,done){if(el.classList.contains('hide'))return;if(RM.matches||!el.animate){el.classList.add('hide');done&&done();return}el.animate([{opacity:1},{opacity:0,transform:'translateY(-6px)'}],{duration:140,easing:'ease-in'}).onfinish=()=>{el.classList.add('hide');done&&done()}}
 $('#fBtn').setAttribute('aria-controls','filters');$('#fBtn').setAttribute('aria-expanded','false');
@@ -3032,29 +3032,39 @@ const homeOn=()=>curView()==='cards'&&CATG==='popular';
 function heroVeil(){$('#bgs').classList.toggle('top0',homeOn()&&scrollY<120)}
 addEventListener('scroll',heroVeil,{passive:true});
 function heroVis(){const h=$('#hero');h.classList.toggle('hide',!homeOn());h.classList.toggle('in',!!ME);heroVeil();if(!HERO.g)heroShow(G)}
-/* background slideshow: the chosen game's newest set (data/<game>/first.json, refreshed by the nightly check) first,
-   then the other games. A game's pictures load only when its turn comes; a slide shows once it is drawn. */
-const heroData={};
+/* background slideshow of the chosen game only: its newest set first (data/<game>/first.json, there at once), then, once
+   the full list is in, the next set to come and the three before it. A set's pictures load only when its turn comes; a
+   slide shows once it is drawn. */
+/* a set's chase cards: highest price, or without prices the scarcest rarity; each card and picture once.
+   A row is [index, name, set, number, rarity, version, picture, price]; k is its place in the set */
+function heroTop(g,s,rows){
+  const cnt={};rows.forEach(x=>cnt[x.r[4]]=(cnt[x.r[4]]||0)+1);
+  rows=rows.filter(x=>x.r[4]);
+  if(g==='onepiece'){const own=rows.filter(x=>x.r[3].startsWith(s[0].replace('-','')));if(own.length>=5)rows=own}
+  rows.sort((a,b)=>(b.r[7]??-1)-(a.r[7]??-1)||cnt[a.r[4]]-cnt[b.r[4]]||a.k-b.k);
+  const seen=new Set(),top=[];for(const x of rows){const n=x.r[1],p='#'+(x.r[6]||x.k);if(seen.has(n)||seen.has(p))continue;seen.add(n).add(p);top.push(x);if(top.length===5)break}
+  return top}
+const heroData={},heroAll={};
 const heroInfo=g=>heroData[g]||(heroData[g]=getFirst(g).then(async fs=>{
   if(!fs)return null;const s=fs.info;let day=s[2];
   if(!day){const inf=await getInfo(g),e=inf&&inf.by[g==='pokemon'?s[4]:s[0]];day=e&&e.d||''}
-  /* the set's chase cards: highest price, or without prices the scarcest rarity; each card and picture once */
-  const cnt={};fs.rows.forEach(r=>cnt[r[4]]=(cnt[r[4]]||0)+1);
-  let rows=fs.rows.map((r,k)=>({r,k})).filter(x=>x.r[4]&&x.r[6]);
-  if(g==='onepiece'){const own=rows.filter(x=>x.r[3].startsWith(s[0].replace('-','')));if(own.length>=5)rows=own}
-  rows.sort((a,b)=>(b.r[7]??-1)-(a.r[7]??-1)||cnt[a.r[4]]-cnt[b.r[4]]||a.k-b.k);
-  const seen=new Set(),top=[];for(const x of rows){const n=x.r[1],p='#'+x.r[6];if(seen.has(n)||seen.has(p))continue;seen.add(n).add(p);top.push(x);if(top.length===5)break}
-  return {fs,s,day,top}}));
-function heroTag(day){if(!day)return 'Latest set';const n=Math.round((Date.parse(localDate())-Date.parse(day))/864e5);return n<0?'Coming soon':n<7?'New this week':n<=60?'Out now':'Latest set'}
+  return {built:fs.built,set:fs.set,s,day,top:heroTop(g,s,fs.rows.map((r,k)=>({r,k})))}}));
+const heroSets=g=>heroAll[g]||(heroAll[g]=Promise.all([heroInfo(g),loadGame(g)]).then(async([h,d])=>{
+  if(imgOK!==false){loadImgs(d);await d.imgP}
+  const today=localDate(),mk=si=>{const s=d.sets[si];return {built:d.built,set:si,s,day:s[2],top:heroTop(g,s,setIdx(d,si).map((i,k)=>({r:[i,...d.cards[i]],k})))}};
+  const same=si=>h&&d.sets[si][0]===h.s[0]&&d.sets[si][1]===h.s[1],L=d.order.filter(si=>d.sets[si][2]&&d.main(d.sets[si])&&!same(si));
+  const next=L.filter(si=>d.sets[si][2]>today&&setIdx(d,si).length>=8).slice(-1),past=L.filter(si=>d.sets[si][2]<=today&&setIdx(d,si).length>=40).slice(0,3);
+  return [h,...[...next,...past].map(mk)].filter(x=>x&&x.top.length>=3)}).catch(()=>{delete heroAll[g];return heroInfo(g).then(h=>h?[h]:[])}));
+function heroTag(day,k){if(!day)return 'Latest set';const n=Math.round((Date.parse(localDate())-Date.parse(day))/864e5);return n<0?'Coming soon':n<7?'New this week':n<=60?'Out now':k?new Date(day+'T12:00').toLocaleDateString(LOC,{month:'long',year:'numeric'}):'Latest set'}
 /* the same card from the site's own picture sheet, when its big picture cannot load */
-async function heroSprite(g,h,k){const sp=await getSpr(g),x=sp&&sp.built===h.fs.built&&sp.sets[h.fs.set];if(!x||x.m.has(k))return null;
+async function heroSprite(g,h,k){const sp=await getSpr(g),x=sp&&sp.built===h.built&&sp.sets[h.set];if(!x||x.m.has(k))return null;
   const p=k%sp.per,im=new Image();im.src='data/'+x.s[Math.floor(k/sp.per)];try{await im.decode()}catch(e){return null}
   return [im,p%sp.cols*sp.w,Math.floor(p/sp.cols)*sp.h,sp.w,sp.h]}
 /* a few pictures fill the whole screen: every row repeats them, shifted. They are drawn once into one picture */
 function heroSlide(g,h){
-  if(HERO.el[g])return HERO.el[g];
+  const id=h.set;if(HERO.el[id])return HERO.el[id];
   const W=innerWidth,H=innerHeight,small=W<=700,top=h.top.slice(0,small?3:5),n=top.length,w=small?W*.4:Math.min(330,Math.max(150,W*.21)),gap=small?12:20,ch=w*88/63;
-  const load=({r,k})=>{const im=new Image();im.decoding='async';im.src=(g==='yugioh'&&!small?IMGB:IMG)[g](String(r[6]));
+  const load=({r,k})=>{if(!r[6])return heroSprite(g,h,k);const im=new Image();im.decoding='async';im.src=(g==='yugioh'&&!small?IMGB:IMG)[g](String(r[6]));
     return Promise.race([im.decode(),new Promise((_,no)=>setTimeout(no,6000))]).then(()=>[im,0,0,im.naturalWidth,im.naturalHeight]).catch(()=>heroSprite(g,h,k))};
   const el=document.createElement('div');el.className='hs';el.style.setProperty('--c',GN[g][2]);
   const ready=Promise.all(top.map(load)).then(pics=>{
@@ -3067,25 +3077,29 @@ function heroSlide(g,h){
       const px=cx+(c+(row%2?.5:0))*(w+gap)-w/2,py=cy+row*(ch+gap)-ch/2;if(px>R||px+w<-R||py+ch<-R)continue;
       x.save();x.beginPath();x.roundRect?x.roundRect(px,py,w,ch,w*.045):x.rect(px,py,w,ch);x.clip();x.drawImage(...pic,px,py,w,ch);x.restore()}
     el.appendChild(cv)});
-  $('#bgs').prepend(el);return HERO.el[g]={el,ready}}
+  $('#bgs').prepend(el);return HERO.el[id]={el,ready}}
 /* a turned phone or a much wider window gets freshly drawn slides */
-let heroW=innerWidth;addEventListener('resize',()=>{clearTimeout(HERO.r);HERO.r=setTimeout(()=>{if(Math.abs(innerWidth-heroW)<120)return;heroW=innerWidth;const old=$$('#bgs .hs');HERO.el={};heroShow(HERO.g).then(()=>setTimeout(()=>old.forEach(e=>e.remove()),900))},400)});
-async function heroShow(g){
-  const tok=++HERO.tok;clearTimeout(HERO.t);HERO.g=g;const h=await heroInfo(g);if(tok!==HERO.tok)return;
+let heroW=innerWidth;addEventListener('resize',()=>{clearTimeout(HERO.r);HERO.r=setTimeout(()=>{if(Math.abs(innerWidth-heroW)<120)return;heroW=innerWidth;const old=$$('#bgs .hs');HERO.el={};heroShow(HERO.g,HERO.k).then(()=>setTimeout(()=>old.forEach(e=>e.remove()),900))},400)});
+async function heroShow(g,k=0){
+  const tok=++HERO.tok;clearTimeout(HERO.t);
+  /* another game: its cards replace the old game's at once, never side by side */
+  if(HERO.g!==g){HERO.g=g;HERO.el={};HERO.sets=[];$$('#bgs .hs').forEach(e=>e.remove());$('#heroCap').classList.add('hide');heroDots();
+    heroSets(g).then(L=>{if(HERO.g===g){HERO.sets=L;heroDots();heroNext()}})}
+  HERO.k=k;const h=k?HERO.sets[k]:await heroInfo(g);if(tok!==HERO.tok)return;
   if(h&&h.top.length){const sl=heroSlide(g,h);await sl.ready;if(tok!==HERO.tok)return;
     $$('#bgs .hs').forEach(x=>x.classList.toggle('on',x===sl.el));
-    const c=$('#heroCap');c.dataset.g=g;c.querySelector('i').textContent=heroTag(h.day);c.querySelector('em').textContent=GN[g][1];c.querySelector('b').textContent=h.s[1];c.classList.remove('hide');swish([c]);
-    $$('#heroDots button').forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+    const c=$('#heroCap');c.querySelector('i').textContent=heroTag(h.day,k);c.querySelector('b').textContent=h.s[1];c.classList.remove('hide');swish([c]);HERO.now=h;heroDots()}
   heroNext()}
+function heroDots(){const L=HERO.sets,b=$('#heroDots');b.classList.toggle('hide',L.length<2);if(b.children.length!==L.length||b.dataset.g!==HERO.g){b.dataset.g=HERO.g;b.innerHTML=L.map((h,i)=>`<button type="button" data-k="${i}" translate="no" aria-label="${esc(h.s[1])}" title="${esc(h.s[1])}"></button>`).join('')}
+  [...b.children].forEach((x,i)=>{x.classList.toggle('on',i===HERO.k);x.setAttribute('aria-pressed',i===HERO.k)})}
 /* no turning by itself with Reduce motion or Data saver on; it waits while the tab is hidden, a window is open, or the
    home text is hovered or focused. Away from the home page it turns more slowly, so it does not pull the eye */
 function heroNext(){clearTimeout(HERO.t);if(RM.matches||navigator.connection&&navigator.connection.saveData)return;
   HERO.t=setTimeout(()=>{const x=$('#hero');if(document.hidden||document.querySelector('.dlg:not(.hide)')||homeOn()&&(HOV.matches&&x.matches(':hover')||x.querySelector(':focus-visible')))return heroNext();
-    const i=GAMES.findIndex(y=>y[0]===HERO.g);heroShow(GAMES[(i+1)%GAMES.length][0])},homeOn()?7000:20000)}
-$('#heroDots').innerHTML=GAMES.map(([g,n])=>`<button type="button" data-g="${g}" aria-label="${n}" title="${n}" aria-pressed="false"></button>`).join('');
-$('#heroDots').onclick=e=>{const b=e.target.closest('button');if(b)heroShow(b.dataset.g)};
-$('#heroCap').onclick=async()=>{const g=$('#heroCap').dataset.g,h=await heroInfo(g);pickGame(g);const d=await loadGame(g);if(G!==g)return;
-  const i=d.sets.findIndex(s=>s[0]===h.s[0]);if(i>=0)d.cur=i;DECK=null;STAPLE=false;cq.value='';shown=PAGE;runQuery();location.hash='cards/all';scrollTo({top:0})};
+    if(HERO.sets.length>1)heroShow(HERO.g,(HERO.k+1)%HERO.sets.length)},homeOn()?7000:20000)}
+$('#heroDots').onclick=e=>{const b=e.target.closest('button');if(b)heroShow(HERO.g,+b.dataset.k)};
+$('#heroCap').onclick=async()=>{const g=HERO.g,h=HERO.now,d=await loadGame(g);if(G!==g)return;
+  const i=d.sets.findIndex(s=>s[0]===h.s[0]&&s[1]===h.s[1]);if(i>=0)d.cur=i;DECK=null;STAPLE=false;cq.value='';shown=PAGE;runQuery();location.hash='cards/all';scrollTo({top:0})};
 const SITE=window.BH_CONFIG&&BH_CONFIG.site||{};
 const feeTxt=()=>BH.payments?`Listing is free; Binderhub keeps ${+(window.BH_CONFIG||{}).feePercent||0}% of each sale.`:'Listing and selling are free.';
 function renderSell(){
