@@ -260,8 +260,8 @@ Behind every page is a slow slideshow of the chosen game only: the top cards of 
 nightly check keeps it current. A veil of the page colour keeps text readable; it is thin only at the top of the home page,
 where the set's name and a label from its release date show: “New this week”, “Out now” (up to 60 days), “Coming soon”, or
 the month it came out. Tapping the set name opens the set. It does not turn by itself with Reduce motion or Data saver on.
-It scrolls with the page and is plain pictures: a fixed background, canvases or movement made scrolling lag on slow
-devices. Code: `heroShow`, `heroSlide` and `#bgs` in `index.html`.
+It stands still while the page scrolls, as one layer of plain pictures: canvases, movement or extra see-through layers
+made scrolling lag on slow devices. Code: `heroShow`, `heroSlide` and `#bgs` in `index.html`.
 
 ## Owner dashboard
 

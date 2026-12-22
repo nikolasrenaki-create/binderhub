@@ -53,10 +53,10 @@ try {
     await page.click('#heroCap');
     await page.waitForFunction(() => location.hash === '#cards/all', null, { timeout: 30000 });
     check(await page.locator('#cT').innerText() === pick && await page.locator('#games .on').getAttribute('data-gm') === 'onepiece', `${view}: the set name opens the set`);
-    check(!await page.locator('#hero').isVisible() && await page.locator('.hs.on').count() === 1 && !await page.locator('#bgs.home').count(), `${view}: other pages keep the background, in its faint form`);
+    check(!await page.locator('#hero').isVisible() && await page.locator('.hs.on').count() === 1 && !await page.locator('#bgs.top0').count(), `${view}: other pages keep the background, in its faint form`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${view}: no sideways scrolling`);
     await page.evaluate(() => scrollTo(0, 2600)); await page.waitForTimeout(300);
-    check(await page.evaluate(() => { const r = [...document.querySelectorAll('.hs.on .h1')].filter(c => c.style.display !== 'none').map(c => c.getBoundingClientRect()).sort((a, b) => a.top - b.top); return scrollY > 1500 && getComputedStyle(document.querySelector('#bgs')).position !== 'fixed' && r[0].top <= 0 && r[r.length - 1].bottom >= innerHeight }), `${view}: the background scrolls with the page and still fills the screen far down`);
+    check(await page.evaluate(() => { const r = document.querySelector('.hs.on .h1').getBoundingClientRect(); return scrollY > 1500 && r.top === 0 && r.bottom >= innerHeight }), `${view}: the background stands still and fills the screen far down the page`);
     check(!errors.length, `${view}: no page errors ${errors.join(' | ')}`);
     await ctx.close();
   }).concat((async () => {
