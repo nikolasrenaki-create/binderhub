@@ -87,7 +87,8 @@ class PublishedFusionWorld(unittest.TestCase):
 
     def test_contingency_plan(self):
         cp = [r for r in self.rows if r["name"] == "Contingency Plan"]
-        self.assertEqual([(r["set"], r["number"], r["rarity"], r["img"]) for r in cp], [("FB12", "FB12-120", "C", "FB12-120.webp")])
+        self.assertEqual([(r["number"], r["rarity"], r["img"]) for r in cp if r["set"] == "FB12"], [("FB12-120", "C", "FB12-120.webp")])
+        self.assertEqual({r["number"] for r in cp}, {"FB12-120"}, "also in the release event set (FB12_PR)")
         self.assertEqual([r["name"] for r in find(self.rows, "FB12-112", set="FB12")], ["Frieza"])
 
     def test_piccolo_fb10_067(self):
@@ -301,7 +302,34 @@ class Importer(unittest.TestCase):
         promo = [c for c in out if sets[c[1]][0] == "DBSFW_TPR"][0]
         self.assertEqual(promo[2], "FB10-067")
         self.assertEqual(promo[5], "21", "a promo version keeps its product picture, never another card's parallel")
+        # the whole build: the number was corrected above, the confirmed picture must still arrive (lost on 21 December)
+        fixed, rep = R.validate("dbsfw", sets, out)
+        promo = [c for c in fixed if sets[c[1]][0] == "DBSFW_TPR"][0]
+        self.assertEqual(promo[5], "FB10-067_p1.webp")
 
+    def test_official_site_down_keeps_published_pictures(self):
+        # 21 December: one dropped connection replaced 9,727 official Masters pictures with TCGplayer's
+        import contextlib, io, tempfile
+        def product(i, no):
+            return {"productId": i, "name": f"Card {i}", "extendedData": [{"name": "Number", "value": no}, {"name": "Rarity", "value": "Common"}]}
+        products = [product(1, "BT1-001")]
+        def down():
+            raise OSError("IncompleteRead")
+        old = (bc.tcgcsv, bc.masters_images, bc.OUT, bc.ROOT, R.load_overrides)
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            bc.OUT, bc.ROOT, R.load_overrides = os.path.join(tmp, "data"), tmp, lambda path=None: {}
+            bc.tcgcsv = lambda *a: iter([({"groupId": 1, "abbreviation": "BT1", "name": "Galactic Battle", "publishedOn": "2017-07-28"}, products, [])])
+            try:
+                bc.masters_images = lambda: {"BT1-001": "BT1-001.png"}
+                bc.write("dbsm", "DB Masters", *bc.dragonball(None, True, 27, "masters"), prices=False)
+                bc.masters_images = down
+                products.append(product(2, "BT1-002"))
+                bc.write("dbsm", "DB Masters", *bc.dragonball(None, True, 27, "masters"), prices=False)
+                d, rs = L.read("dbsm", tmp)
+            finally:
+                bc.tcgcsv, bc.masters_images, bc.OUT, bc.ROOT, R.load_overrides = old
+        self.assertEqual({r["number"]: r["img"] for r in rs}, {"BT1-001": "BT1-001.png", "BT1-002": "2"})
+        self.assertNotIn("_keepPictures", d)
 
     def test_great_ape_is_read_as_a_name(self):
         groups = [({"groupId": 1, "abbreviation": "FB11", "name": "Brightness of Hope", "publishedOn": "2026-10-16"}, [
@@ -378,18 +406,16 @@ class PictureSheets(unittest.TestCase):
         self.assertEqual(sorted(sh["sets"]), ["0", "2"])
 
     def test_published_sheets_follow_corrected_pictures(self):
-        # FB11-100 Fasha (Great Ape) and FB10-067 Piccolo got their confirmed pictures after the sheets were cut
+        # a sheet is used by position, so it must hold exactly the set's printings. (Which picture a tile shows is not
+        # recorded: sheets cut after a correction show the right one, older ones list the tile as missing.)
         built, t = L.tiles("dbsfw")
         sh = json.load(open(os.path.join(ROOT, "data", "img", "dbsfw.json"), encoding="utf-8"))
         if sh["built"] != built:
             self.skipTest("sheets from another build are not used by the site")
-        d, rs = L.read("dbsfw")
-        for name, number in (("Fasha (Great Ape)", "FB11-100"), ("Piccolo", "FB10-067")):
-            r = next(x for x in rs if x["name"] == name and x["number"] == number and x["version"] == "")
-            si = next(i for i, s in enumerate(d["sets"]) if s[0] == r["set"])
-            ent = sh["sets"].get(str(si))
-            if ent:
-                self.assertIn(t[si].index(r["img"]), ent["miss"], name)
+        for si, ent in sh["sets"].items():
+            self.assertEqual(ent["n"], len(t[int(si)]), si)
+            self.assertEqual(len(ent["s"]), -(-ent["n"] // sh["per"]), si)
+            self.assertTrue(set(ent["miss"]) <= set(range(ent["n"])), si)
 
 
 class Generated(unittest.TestCase):

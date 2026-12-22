@@ -48,7 +48,7 @@ python3 tools/build_catalogue.py --offline  # rebuild from the .cache downloads
 
 Dragon Ball: one row per TCGplayer product. A foil is a listing option, not a printing of its own; special versions
 (“Alternate Art”, “Gold Stamped”) are the row's version. Pictures come from the official card lists; where none matches
-for sure (some special versions), TCGplayer's picture is used. The sources are not reachable from every network, so the
+for sure (some special versions), TCGplayer's picture is used. If the official site does not answer, cards keep the picture they have. The sources are not reachable from every network, so the
 catalogue is built on GitHub: Actions → “Build catalogue” → Run workflow (games, e.g. `dbsfw dbsm`). It saves the result on
 the `catalogue` branch; merge that into main to publish. Daily prices for both run with the others.
 
@@ -95,7 +95,7 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
 ```
 python3 tools/repair_catalogue.py yugioh     # apply the rules to the published files (no download, prices untouched)
 python3 tools/repair_catalogue.py --check    # are all games clean?
-python3 tools/build_setup.py                 # regenerate binderhub_setup.sql (+ supabase/card_key_aliases.sql)
+python3 tools/build_setup.py                 # regenerate binderhub_setup.sql (+ supabase/card_key_aliases.sql); the nightly check runs it too
 python3 tools/key_continuity.py origin/main  # keys earlier builds retired without an alias (--write to record them)
 ```
 

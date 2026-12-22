@@ -81,6 +81,9 @@ jobs:
           if [ "$(date -u +%u)" = "1" ]; then
             python tools/build_names.py yugioh magic || { echo "::warning::Could not update card names"; git checkout -q HEAD -- 'data/*/names-*.json'; }
           fi
+      # corrected card keys are part of the database setup file, so it has to follow data/<game>/aliases.json
+      - name: Database setup file
+        run: python tools/build_setup.py
       - name: Save to main
         id: save
         env:
@@ -88,7 +91,7 @@ jobs:
         run: |
           cat .catalogue/summary.md >> "$GITHUB_STEP_SUMMARY"
           git checkout -q HEAD -- history   # the build records today's prices there; that history lives on the prices branch
-          git add -A data
+          git add -A data binderhub_setup.sql supabase/card_key_aliases.sql
           if git diff --cached --quiet; then echo "Nothing new today."; exit 0; fi
           { echo "Catalogue update $(date -u +%F)"; echo; cat .catalogue/summary.md; } > /tmp/msg
           git -c user.name="Binderhub catalogue" -c user.email="noreply@github.com" commit -q -F /tmp/msg

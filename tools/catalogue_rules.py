@@ -139,6 +139,15 @@ def validate(game, sets, cards, overrides=None):
                 at = [j for j, c in enumerate(cards) if _match(done, sets, c)]
                 if len(at) == 1:
                     src_fixed.append((was, at[0]))
+            # its confirmed picture still applies: the build chose one itself, and a promo version gets TCGplayer's
+            at = [j for j, c in enumerate(cards) if _match(done, sets, c)]
+            if "to_img" in o and len(at) == 1:
+                c, pic = cards[at[0]], o["to_img"] if o["to_img"] is not None else ""
+                img_ok.add(at[0])
+                if c[5] != pic:
+                    c[5] = pic
+                    report["fixed"].append({"key": old_keys[at[0]], "name": c[0], "change": {"to_img": o["to_img"]},
+                                            "source": o.get("source"), "why": o.get("why")})
             continue                     # already corrected earlier in the build (Dragon Ball: before pictures are chosen)
         if len(hits) != 1:
             report["review"].append({"override": o, "problem": f"matches {len(hits)} rows (expected 1): not applied"})

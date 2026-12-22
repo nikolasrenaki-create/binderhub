@@ -1,6 +1,17 @@
 {
  "fixed": [
   {
+   "key": "DBSFW_TPR|FB10-067|R|Limited Pack 26-27 WAVE2|0",
+   "name": "Piccolo",
+   "change": {
+    "to_img": "FB10-067_p1.webp"
+   },
+   "source": [
+    "https://www.dbs-cardgame.com/fw/en/cardlist/detail.php?card_no=FB10-067&p=_p1"
+   ],
+   "why": "QA audit BH-03: promo of Piccolo FB10-067. Bandai's FB10-067_p1 is the Limited Pack 26-27 WAVE2 version (its picture was FB10-068_p1, another card's parallel)"
+  },
+  {
    "key": "FB11_PR|FB11-100|C||0",
    "name": "Fasha (Great Ape)",
    "change": {

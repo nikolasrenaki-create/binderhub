@@ -211,9 +211,15 @@ WANT_IMAGES = True       # tools/update_prices.py turns this off: the daily pric
 
 
 def page(url):
-    time.sleep(0.3)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Accept": "text/html"}), timeout=120) as r:
-        return r.read().decode("utf-8", "ignore")
+    for wait in (5, 20, None):      # one dropped connection among a hundred pages must not lose every picture
+        time.sleep(0.3)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Accept": "text/html"}), timeout=120) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception:
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 def tcgcsv(cache, offline, category):
@@ -259,15 +265,18 @@ def masters_images():
 
 
 def official(finder, what):
+    """The official pictures by card number; None when the official site gave none (write() then keeps the published ones)."""
     if not WANT_IMAGES:
         return {}
     try:
         got = finder()
+        if not got:
+            raise ValueError("no pictures found")
         print(f"  {len(got)} official {what} pictures")
         return got
-    except Exception as e:  # the official site is down or changed: TCGplayer's pictures stand in
-        print(f"  official {what} pictures not available ({e}); using TCGplayer's")
-        return {}
+    except Exception as e:  # the official site is down or changed: TCGplayer's pictures stand in for new cards
+        print(f"::warning::official {what} pictures not available ({e}); keeping the published ones, TCGplayer's for new cards")
+        return None
 
 
 def dbs_series(code, name):
@@ -334,6 +343,8 @@ def dragonball(cache, offline, category, kind):
         sets.append([code, nm, date, series])
         rows.append(cards)
     imgs = official(fw_images if kind == "fw" else masters_images, kind)
+    keep_pictures = imgs is None
+    imgs = imgs or {}
     # Corrections confirmed against the official list (tools/catalogue_overrides.json) come first, so the picture is
     # chosen by the right number. Then a number is trusted for the official picture only when it is consistent:
     # the number written in the product name agrees, and no other card in the set has the same number (QA audit BH-03).
@@ -390,6 +401,8 @@ def dragonball(cache, offline, category, kind):
     name = "Dragon Ball Super Fusion World" if kind == "fw" else "Dragon Ball Super Card Game (Masters)"
     meta = {"source": "TCGCSV (TCGplayer)", "sourceUrl": "https://tcgcsv.com", "currency": "USD",
             "priceNote": "TCGplayer market price, via TCGCSV", "fullName": name}
+    if keep_pictures:
+        meta["_keepPictures"] = True
     return meta, sets, out
 
 
@@ -447,6 +460,8 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
     hist/s<set>.json, movers.json    price history per set and the week's biggest movers (tools/update_prices.py)
     The price history itself is kept as daily snapshots in history/<key>/ (not served)."""
     cards.sort(key=natural)
+    meta = dict(meta)
+    keep_pictures = meta.pop("_keepPictures", False)
     # validation (tools/catalogue_rules.py): canonical rarities, no non-rarity values, confirmed corrections,
     # old keys of corrected printings kept as aliases so listings, wishlists and price history still find them
     cards, report = catalogue_rules.validate(key, sets, cards)
@@ -456,6 +471,11 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
         now = [(k, sets[c[1]][0], c[2], c[0]) for k, c in zip(catalogue_rules.keys_of(sets, cards), cards)]
         moved, gone = catalogue_rules.continuity([(r["key"], r["set"], r["number"], r["name"]) for r in before], now, report["aliases"])
         report["aliases"].update(moved)
+        if keep_pictures:   # the official site did not answer: a stand-in (a TCGplayer product id) never replaces its picture
+            had = {r["key"]: r["img"] for r in before if r["img"] and not str(r["img"]).isdigit()}
+            for (k, *_), c in zip(now, cards):
+                if k in had and str(c[5]).isdigit():
+                    c[5] = had[k]
         report["review"] += [{"key": k, "problem": "printing no longer in the source; listings with this key keep their text"} for k in gone]
     catalogue_rules.publish_report(key, report, OUT, ROOT)
     counts = [0] * len(sets)
@@ -482,7 +502,6 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
             blocks[-1][1] += 1
         else:
             blocks.append([c[1], 1])
-    meta = dict(meta)
     alts = meta.pop("alts", None)
     tags, staples, tag_order = meta.pop("tags", None), meta.pop("staples", None), meta.pop("_tagOrder", None)
     out = os.path.join(OUT, key)
