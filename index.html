@@ -142,18 +142,20 @@ td input.q{width:60px}
 .kpis em{display:none}
 /* hero for first-time visitors */
 /* site background: the chosen game's newest sets as a slow slideshow that stands still behind every page (#bgs).
-   For smooth scrolling it is one layer the browser paints once and keeps (will-change on #bgs, and on .h0 so that its fade is ready): canvases, movement,
+   For smooth scrolling it is one layer the browser paints once and keeps (will-change on #bgs, and on .v1 so that the browser only blends it): canvases, movement,
    shadows or see-through layers of their own in here make it rebuild the whole screen on every frame.
-   .h1 holds tilted rows of cards under a thick veil of the page colour; .h0, the same with a thin veil beside the welcome
-   text, lies over it at the top of the home page */
+   Each slide (.hs) is tilted rows of cards. Over them lie veils of the page colour: .v0, thin beside the welcome text, on
+   the home page only, and .v1, thick, which follows the scrolling there (heroVeil). The cards themselves are never
+   repainted while scrolling, so nothing can flash or go dark on the way back to the top */
 #bgs{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;contain:strict;will-change:transform;pointer-events:none;background:var(--bg)}
 .hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 .hs.on{opacity:1;visibility:visible;transition:opacity .8s ease}
-.hs>div{position:absolute;left:0;top:0;width:100%;overflow:clip;background:radial-gradient(80% 90% at 75% 25%,color-mix(in srgb,var(--c) 45%,var(--bg)),var(--bg))}
-.hs>div::after{content:"";position:absolute;inset:0;--v:color-mix(in srgb,var(--bg) 91%,transparent);--e:max(8px,calc(50% - 600px));background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 62%,transparent),var(--v) var(--e) calc(100% - var(--e)),color-mix(in srgb,var(--bg) 62%,transparent))}
-.hs>.h0{opacity:0;transition:opacity .15s}.hs.on>.h0{will-change:opacity}#bgs.top0 .h0{opacity:1}
-.hs>.h0::after{--v:color-mix(in srgb,var(--bg) 88%,transparent);background:linear-gradient(transparent 200px,var(--v) 440px),linear-gradient(90deg,var(--v) 25%,color-mix(in srgb,var(--bg) 12%,transparent) 75%)}
-.hr{position:absolute;inset:0;transform:rotate(8deg)}
+.hs{background:radial-gradient(80% 90% at 75% 25%,color-mix(in srgb,var(--c) 45%,var(--bg)),var(--bg))}
+#bgs>.v0,#bgs>.v1{position:absolute;inset:0}
+.v1{--v:color-mix(in srgb,var(--bg) 91%,transparent);--e:max(8px,calc(50% - 600px));will-change:opacity;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 62%,transparent),var(--v) var(--e) calc(100% - var(--e)),color-mix(in srgb,var(--bg) 62%,transparent))}
+.v0{--v:color-mix(in srgb,var(--bg) 88%,transparent);display:none;background:linear-gradient(transparent 200px,var(--v) 440px),linear-gradient(90deg,var(--v) 25%,color-mix(in srgb,var(--bg) 12%,transparent) 75%)}
+#bgs.home>.v0{display:block}
+.hr{position:absolute;left:0;top:0;width:100%;transform:rotate(8deg)}
 .hr>*{position:absolute;border-radius:12px;object-fit:cover}
 @media print{#bgs{display:none}}
 /* the info pages share the class name .doc with printed labels and invoices: keep the paper look off them */
@@ -176,7 +178,7 @@ td input.q{width:60px}
 .hero .dots button.on::before{width:18px;opacity:1}
 @media(max-width:700px){.hero{height:256px;margin-bottom:16px}.hero.in{height:130px}.hero .ht{top:0;max-width:74%}.hero.in .cap b{font-size:24px}
   .hero .cap{bottom:32px;max-width:calc(100% + 12px)}.hero .dots{left:-8px;right:auto;bottom:0;padding:0 2px}
-  .hs>.h0::after{background:linear-gradient(transparent 220px,var(--v) 400px),linear-gradient(90deg,color-mix(in srgb,var(--bg) 74%,transparent) 25%,color-mix(in srgb,var(--bg) 15%,transparent))}.hr>*{border-radius:7px}}
+  .v0{background:linear-gradient(transparent 220px,var(--v) 400px),linear-gradient(90deg,color-mix(in srgb,var(--bg) 74%,transparent) 25%,color-mix(in srgb,var(--bg) 15%,transparent))}.hr>*{border-radius:7px}}
 @media(max-width:380px){.hero h2{font-size:21px;margin-bottom:10px}}
 .foot .logo span{display:inline!important}.foot a.logo{display:flex}
 a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid var(--ln)}
@@ -567,7 +569,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div id="bgs" aria-hidden="true"></div>
+<div id="bgs" aria-hidden="true"><div class="v0"></div><div class="v1"></div></div>
 <header class="top"><div class="row">
 <a class="logo" href="#cards" aria-label="Binderhub"><i></i><span>Binderhub</span></a>
 <div id="games" class="seg" role="group" aria-label="Card game"></div>
@@ -1061,9 +1063,10 @@ function attachSpr(d,sp){
   for(let i=0;i<d.cards.length;i++)d.rk[i]=++cnt[d.cards[i][1]];
 }
 function loadGame(g){
+  if(imgOK&&!CAT[g])getImgs(g);
   if(CAT[g])return Promise.resolve(CAT[g]);
   if(loading[g])return loading[g];
-  return loading[g]=Promise.all([getJSON(`data/${g}/cat.json`,(got,total)=>{const est=total||({magic:3.5e6,yugioh:1.7e6,pokemon:5e5,onepiece:1.5e5,dbsfw:4e5,dbsm:1.5e6}[g]);LP[g]=Math.min(99,Math.round(got/est*100));if(g===G&&!CAT[g]&&cq.value.trim())$('#cN').textContent=`Loading all ${GN[g][1]} cards for search… ${LP[g]}%`}),getSpr(g),getInfo(g),getAliases(g)]).then(([raw,sp,info,al])=>{
+  return loading[g]=Promise.all([getJSON(`data/${g}/cat.json`,(got,total)=>{const est=total||({magic:3.5e6,yugioh:1.7e6,pokemon:5e5,onepiece:1.5e5,dbsfw:4e5,dbsm:1.5e6}[g]);LP[g]=Math.min(99,Math.round(got/est*100));if(g===G&&!CAT[g]&&cq.value.trim())$('#cN').textContent=`Loading all ${GN[g][1]} cards for search… ${LP[g]}%`}),getSpr(g),getInfo(g),getAliases(g),imgOK&&g!=='magic'?getImgs(g):null]).then(([raw,sp,info,al,im])=>{
     const t=performance.now(),f=raw.c,k=raw.stride,n=f.length/k,N=raw.names,Rr=raw.rars,V=raw.vars,T=raw.types,NT=raw.nameType;
     const d={...raw,c:null,key:g,cards:new Array(n)};
     let r=0;for(const [si,cnt] of raw.blocks)for(let e=r+cnt;r<e;r++){const j=r*k,ni=f[j];d.cards[r]=[N[ni],si,String(f[j+1]),Rr[f[j+2]],V[f[j+3]],null,f[j+4],T[f[j+5]?f[j+5]-1:NT[ni]],ni]}
@@ -1082,7 +1085,7 @@ function loadGame(g){
     attachSpr(d,sp);
     d.prep=performance.now()-t;
     idxIdle(d);
-    if(imgOK)loadImgs(d);
+    setImgs(d,im);if(imgOK)loadImgs(d);
     return CAT[g]=d;
   });
 }
@@ -1104,10 +1107,16 @@ function ensureIdx(d){
 }
 function idxIdle(d){if(d.byKey||d.idxX)return;d.idxX=idxNew(d);const later=window.requestIdleCallback||(f=>setTimeout(f,16));
   const step=()=>{const x=d.idxX;if(!x||d.byKey)return;const end=performance.now()+10,n=d.cards.length;while(x.i<n&&performance.now()<end)idxStep(d,x,Math.min(n,x.i+400));if(x.i<n)later(step);else{d.idxX=null;idxDone(d,x)}};later(step)}
-/* remote card images: only used where the browser may load them (not inside a sandboxed preview) */
-let imgOK=null;
-{const pr=new Image();pr.onload=()=>{imgOK=true;const d=CAT[G];if(d)loadImgs(d)};pr.onerror=()=>{imgOK=false};pr.src='https://images.pokemontcg.io/base1/4.png'}
-function loadImgs(d){if(d.imgs||d.imgP)return;d.imgP=fetch(`data/${d.key}/img.json`).then(r=>r.json()).then(a=>{d.imgs=a;d.cards.forEach((c,i)=>c[5]=a[i]);if(d.key===G)renderGrid()}).catch(()=>{})}
+/* remote card images: used at once on the site itself; inside another page (a sandboxed preview) only after a test picture
+   loaded there. A picture that fails is tried twice more (the second time the bigger one), then the card's place in our own sheets is used (artErr) */
+let imgOK=null;try{if(window.top===window)imgOK=true}catch(e){}
+if(!imgOK){const pr=new Image();pr.onload=()=>{imgOK=true;const d=CAT[G];if(d)loadImgs(d);fillArts()};pr.onerror=()=>{imgOK=false};pr.src='https://images.pokemontcg.io/base1/4.png'}
+const IMGJ={};
+const getImgs=g=>IMGJ[g]||(IMGJ[g]=fetch(`data/${g}/img.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>{delete IMGJ[g];return null}));
+function setImgs(d,a){if(!a||d.imgs)return;d.imgs=a;d.cards.forEach((c,i)=>c[5]=a[i])}
+function loadImgs(d){if(d.imgs||d.imgP)return;d.imgP=getImgs(d.key).then(a=>{if(!a){d.imgP=null;return}setImgs(d,a);fillArts()})}
+/* cards drawn before their picture address was known (data-im) get it as soon as it is, wherever they are on the page */
+function fillArts(){if(imgOK!==true)return;$$('.art[data-im]').forEach(e=>{const [g,i]=e.dataset.im.split(':'),d=CAT[g]||(view&&view.key===g?view:null),c=d&&d.cards[+i];if(!c||!c[5])return;e.removeAttribute('data-im');e.insertAdjacentHTML('beforeend',artImg(d,+i))})}
 function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 /* a card's key without the whole index: keys only count repeats inside cards with the same set code */
 function keyOf(d,i){
@@ -1272,13 +1281,20 @@ function runQuery(){
   $('#setBtn').textContent=q||narrow||vAll?'Browse sets':'Change set';setDeckUI(d);$('#saveQ').classList.toggle('hide',!q||q.length<2);
   renderGrid();
 }
+/* our own picture sheets hold 60 cards each (about 500 KB): right for a list of one set (ONESET), wasteful for single cards */
+let ONESET=-1;
+function sprHTML(d,i){const c=d.cards[i],sp=d.spr&&d.spr.sets[c[1]];if(!sp||sp.m.has(d.rk[i]))return '';
+  const r=d.rk[i],P=d.spr.per,C=d.spr.cols,k=Math.floor(r/P),p=r%P,inS=Math.min(P,sp.n-k*P),rows=Math.ceil(inS/C),col=p%C,row=Math.floor(p/C);
+  return `<div class="spr" style="background-image:url('data/${esc(sp.s[k])}');background-size:${C*100}% ${rows*100}%;background-position:${C>1?col/(C-1)*100:0}% ${rows>1?row/(rows-1)*100:0}%"></div>`}
+const artImg=(d,i)=>`<img src="${esc(IMG[d.key](String(d.cards[i][5])))}" data-a="${d.key}:${i}" alt="" loading="lazy" decoding="async" onerror="artErr(this)">`;
+window.artErr=m=>{const [g,i]=m.dataset.a.split(':'),d=CAT[g]||(view&&view.key===g?view:null),c=d&&d.cards[+i];
+  const n=+(m.dataset.r||0);
+  if(n<2&&c&&c[5]){m.dataset.r=n+1;const u=IMG[g](String(c[5])),b=IMGB[g](String(c[5]));setTimeout(()=>{m.src=n&&b!==u?b:u+(u.includes('?')?'&':'?')+'r='+(n+1)},n?2500:700);return}
+  const box=m.parentNode,h=d&&sprHTML(d,+i);m.remove();if(box&&h)box.innerHTML=h};
 function artHTML(d,i,big){
-  const c=d.cards[i],s=d.sets[c[1]];
-  const sp=d.spr&&d.spr.sets[c[1]];
-  if(sp&&!sp.m.has(d.rk[i])){const r=d.rk[i],P=d.spr.per,C=d.spr.cols,k=Math.floor(r/P),p=r%P,inS=Math.min(P,sp.n-k*P),rows=Math.ceil(inS/C),col=p%C,row=Math.floor(p/C);
-    return `<div class="art"><div class="spr" style="background-image:url('data/${esc(sp.s[k])}');background-size:${C*100}% ${rows*100}%;background-position:${C>1?col/(C-1)*100:0}% ${rows>1?row/(rows-1)*100:0}%"></div></div>`}
-  const img=imgOK===true&&c[5]?`<img src="${esc(IMG[d.key](String(c[5])))}" alt="" loading="lazy" onerror="this.remove()">`:'';
-  return `<div class="art"><div class="fb">${big?`<strong>${esc(c[0])}</strong>`:''}<span class="no">${esc(c[2])}</span></div>${img}</div>`;
+  const c=d.cards[i],one=imgOK===true&&c[5]?artImg(d,i):'',sheet=c[1]===ONESET||!one?sprHTML(d,i):'';
+  if(sheet)return `<div class="art">${sheet}</div>`;
+  return `<div class="art"${!one&&imgOK!==false&&!d.imgs?` data-im="${d.key}:${i}"`:''}><div class="fb">${big?`<strong>${esc(c[0])}</strong>`:''}<span class="no">${esc(c[2])}</span></div>${one}</div>`;
 }
 /* short rarity badge on the tile's picture: UC, SR, SCR… (low, mid and high tiers get their own colour) */
 const RAR={Common:'C',Uncommon:'UC',Rare:'R','Super Rare':'SR','Ultra Rare':'UR','Secret Rare':'SCR','Ultimate Rare':'UTR','Ghost Rare':'GR','Gold Rare':'GLR','Gold Secret Rare':'GSR','Ghost/Gold Rare':'GGR','Prismatic Secret Rare':'PSR','Platinum Secret Rare':'PLS','Platinum Rare':'PLR','Starlight Rare':'STR',"Collector's Rare":'CR','Quarter Century Secret Rare':'QCR','Ultra Secret Rare':'USR','Extra Secret':'ESR','Extra Secret Rare':'ESR','10000 Secret Rare':'10K','Premium Gold Rare':'PGR',"Ultra Rare (Pharaoh's Rare)":'PHR','Short Print':'SP','Super Short Print':'SSP','Normal Parallel Rare':'NPR','Super Parallel Rare':'SPR','Ultra Parallel Rare':'UPR','Starfoil Rare':'SFR',Starfoil:'SFR','Shatterfoil Rare':'SHR','Mosaic Rare':'MSR','Grand Master Rare':'GMR',
@@ -1308,9 +1324,10 @@ async function fillOffers(){const g=G,run=++offRun,tiles=[...document.querySelec
 let drawn=0;
 function renderGrid(append){
   const d=view;if(!d)return;
+  {const L=results.slice(0,shown),a=L.length&&d.cards[L[0]][1];ONESET=L.length>11&&L.every(i=>d.cards[i][1]===a)?a:-1}
   if(append&&drawn){$('#grid').insertAdjacentHTML('beforeend',results.slice(drawn,shown).map(i=>tileHTML(d,i)).join(''))}
   else $('#grid').innerHTML=results.slice(0,shown).map(i=>tileHTML(d,i)).join('')||(FOWAIT?`<div class="empty"><h3>Checking which cards are for sale…</h3></div>`:FOERR?`<div class="empty"><h3>Could not check which cards are for sale</h3>${esc(FOERR.message||'')}<p><button class="btn" type="button" data-foretry>Try again</button></p></div>`:`<div class="empty"><h3>No cards match</h3>Try fewer words, another rarity or another set.</div>`);
-  drawn=Math.min(shown,results.length);fillOffers();
+  ONESET=-1;drawn=Math.min(shown,results.length);fillOffers();
   $('#cInfo').textContent=results.length>shown?`Showing ${drawn.toLocaleString(LOC)} of ${results.length.toLocaleString(LOC)}`:'';
   $('#more').classList.toggle('hide',shown>=results.length);
 }
@@ -3033,7 +3050,7 @@ function wirePickup(){const f=$('#pkF');if(!f||!$('#pkOn'))return;
 /* ---------- introduction, sell page, info pages ---------- */
 const homeOn=()=>curView()==='cards'&&CATG==='popular';
 let heroMoved=0;
-function heroVeil(){$('#bgs').classList.toggle('top0',homeOn()&&scrollY<120)}
+function heroVeil(){const h=homeOn(),o=h?Math.min(1,Math.round(scrollY/2.4)/100):1;if(HERO.home!==h){HERO.home=h;$('#bgs').classList.toggle('home',h)}if(HERO.o!==o){HERO.o=o;$('#bgs .v1').style.opacity=o}}
 addEventListener('scroll',()=>{heroMoved=Date.now();heroVeil()},{passive:true});
 function heroVis(){const h=$('#hero');h.classList.toggle('hide',!homeOn());h.classList.toggle('in',!!ME);heroVeil();if(!HERO.g)heroShow(G)}
 /* background slideshow of the chosen game only: its newest set first (data/<game>/first.json, there at once), then, once
@@ -3068,7 +3085,7 @@ async function heroSprite(g,h,k){const sp=await getSpr(g),x=sp&&sp.built===h.bui
 function heroSlide(g,h){
   const id=h.set;if(HERO.el[id])return HERO.el[id];
   const W=document.documentElement.clientWidth,small=W<=700,H=HERO.h||(HERO.h=innerHeight+(small?120:0)),top=h.top.slice(0,small?3:5),n=top.length,w=small?W*.4:Math.min(330,Math.max(150,W*.21)),gap=small?12:20,ch=w*88/63;
-  const load=({r,k})=>{if(!r[6])return heroSprite(g,h,k);const im=new Image();im.alt='';im.src=(g==='yugioh'&&!small?IMGB:IMG)[g](String(r[6]));
+  const load=({r,k})=>{if(!r[6])return heroSprite(g,h,k);const im=new Image();im.alt='';im.fetchPriority='low';im.src=(g==='yugioh'&&!small?IMGB:IMG)[g](String(r[6]));
     return Promise.race([im.decode(),new Promise((_,no)=>setTimeout(no,6000))]).then(()=>im).catch(()=>heroSprite(g,h,k))};
   const el=document.createElement('div');el.className='hs';el.style.setProperty('--c',GN[g][2]);
   const ready=Promise.all(top.map(load)).then(cards=>{
@@ -3080,7 +3097,7 @@ function heroSlide(g,h){
       const mx=cx+(c+(row%2?.5:0))*(w+gap),my=cy+row*(ch+gap),X=mx*cos-my*sin,Y=mx*sin+my*cos,bx=(w*cos+ch*sin)/2,by=(w*sin+ch*cos)/2;
       if(Math.abs(X)>W/2+bx||Math.abs(Y)>H/2+by)continue;
       const e=pic.cloneNode();e.style.left=Math.round(W/2+mx-w/2)+'px';e.style.top=Math.round(H/2+my-ch/2)+'px';e.style.width=Math.round(w)+'px';e.style.height=Math.round(ch)+'px';wall.appendChild(e)}
-    for(const k of ['h1','h0']){const d=document.createElement('div');d.className=k;d.style.height=H+'px';d.appendChild(k==='h0'?wall:wall.cloneNode(true));el.appendChild(d)}});
+    wall.style.height=H+'px';el.appendChild(wall)});
   $('#bgs').prepend(el);return HERO.el[id]={el,ready}}
 /* a turned phone or a much bigger window gets freshly laid out slides */
 let heroW=innerWidth,heroH=innerHeight;

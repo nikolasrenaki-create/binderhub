@@ -37,7 +37,7 @@ try {
   await Promise.all(['desktop', 'phone'].map(async view => {
     const { ctx, page, errors } = await open(browser, view, 'no-preference');
     check(await showing(page, setName('dbsfw')), `${view}: starts with the chosen game's newest set`);
-    check(await page.locator('.hs.on .h1 .hr > div').evaluateAll(x => x.length > 6 && x.every(e => e.style.backgroundImage)), `${view}: picture sheets stand in for blocked pictures`);
+    check(await page.locator('.hs.on .hr > div').evaluateAll(x => x.length > 6 && x.every(e => e.style.backgroundImage)), `${view}: picture sheets stand in for blocked pictures`);
     check(await page.evaluate(() => !document.getAnimations().some(a => a.effect.target && a.effect.target.closest('#bgs') && a.effect.getTiming().iterations === Infinity) && document.querySelectorAll('#bgs canvas').length === 0), `${view}: the background holds still between slides`);
     await page.waitForSelector('#heroDots button:nth-child(3)', { timeout: 30000 });
     const names = await page.locator('#heroDots button').evaluateAll(x => x.map(b => b.title));
@@ -52,11 +52,12 @@ try {
     check(cat('onepiece').includes(pick) && await showing(page, pick), `${view}: a dot shows its set`);
     await page.click('#heroCap');
     await page.waitForFunction(() => location.hash === '#cards/all', null, { timeout: 30000 });
+    await page.waitForSelector('#hero', { state: 'hidden', timeout: 5000 }).catch(() => {}); // the address changes just before the page
     check(await page.locator('#cT').innerText() === pick && await page.locator('#games .on').getAttribute('data-gm') === 'onepiece', `${view}: the set name opens the set`);
-    check(!await page.locator('#hero').isVisible() && await page.locator('.hs.on').count() === 1 && !await page.locator('#bgs.top0').count(), `${view}: other pages keep the background, in its faint form`);
+    check(!await page.locator('#hero').isVisible() && await page.locator('.hs.on').count() === 1 && !await page.locator('#bgs.home').count() && await page.locator('#bgs .v1').evaluate(e => +getComputedStyle(e).opacity === 1), `${view}: other pages keep the background, in its faint form`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${view}: no sideways scrolling`);
     await page.evaluate(() => scrollTo(0, 2600)); await page.waitForTimeout(300);
-    check(await page.evaluate(() => { const r = document.querySelector('.hs.on .h1').getBoundingClientRect(); return scrollY > 1500 && r.top === 0 && r.bottom >= innerHeight }), `${view}: the background stands still and fills the screen far down the page`);
+    check(await page.evaluate(() => { const r = document.querySelector('.hs.on').getBoundingClientRect(); return scrollY > 1500 && r.top === 0 && r.bottom >= innerHeight }), `${view}: the background stands still and fills the screen far down the page`);
     check(!errors.length, `${view}: no page errors ${errors.join(' | ')}`);
     await ctx.close();
   }).concat((async () => {
