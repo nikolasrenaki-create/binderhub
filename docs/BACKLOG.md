@@ -35,6 +35,12 @@ The owner steps, in Greek and in full, are in `OWNER_TODO.md`. This file only tr
 - [ ] Test Back closing windows on a real Android device and iPhone, and in the Capacitor app. So far it was tested only in a phone-sized browser.
 - [ ] Reconcile the QA report status (⚠️ C1) and the overlap between Contact support and Problems with an order (⚠️ C8).
 
+## P1: at go-live, only our own prices (founder's decision, 2026-12-22)
+
+- [ ] Remove every outside price: TCGplayer (Yu-Gi-Oh!, One Piece, both Dragon Ball games) and Cardmarket via Scryfall (Magic). That covers the catalogue files, the price history, the nightly price job and the wording on the site.
+- [ ] Replace them with prices from our own offers and completed sales. Affected: Trend, price charts, Rising this week, Best deals, price-band chips, the price filled in when selling, Sell several, scan a stack and repricing.
+- [ ] Decide what counts as go-live, and what a card shows before it has any sales.
+
 ## P1: payments (on hold; Owner first)
 
 - [ ] Stripe company account with Connect; legal review; DAC7 reporting; VAT position.
