@@ -1026,6 +1026,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <label>Photos <span class="st">(at least one)</span></label><div class="phs" id="boxPh"></div><p class="dn hide" id="boxNoPh">Photos are not switched on yet, so boxes and packs cannot be listed for now.</p>
 <label for="boxD">Description <span class="st">(optional)</span></label><textarea id="boxD" style="min-height:76px" rows="2" maxlength="2000"></textarea>
 <label class="chk"><input type="checkbox" id="boxAO" checked> Accept offers</label>
+<p class="note hide" id="boxPost"><span class="dn">Your postage does not cover this weight yet.</span> <a href="#account/shipping" data-close="boxDlg">Add your own method</a></p>
 <p class="msg" id="boxMsg" role="status"></p><div class="bar"><button class="pri" id="boxGo">List for sale</button></div></form></div>
 <div class="dlg hide" id="lotV" style="z-index:44" role="dialog" aria-modal="true" aria-labelledby="lotVT"><div class="dbox sheet"><div class="dh"><h2 id="lotVT" translate="no">Lot</h2><button class="sm" type="button" data-close="lotV">Close</button></div><div id="lotVB"></div></div></div>
 <div class="dlg hide" id="deckDlg" role="dialog" aria-modal="true" aria-labelledby="deckT"><div class="dbox sheet"><div class="dh"><h2 id="deckT">Decks</h2><button class="sm" id="deckClose">Close</button></div>
@@ -1466,7 +1467,7 @@ function renderCat(){
   $$('#cats a').forEach(a=>{const on=a.dataset.cat===catTab(cat);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   {const bar=$('#cats'),on=$('#cats a.on');if(on&&bar.scrollWidth>bar.clientWidth){const r=on.getBoundingClientRect(),br=bar.getBoundingClientRect();if(r.left<br.left||r.right>br.right)bar.scrollTo({left:bar.scrollLeft+r.left-br.left-24,behavior:RM.matches?'auto':'smooth'})}}tabFade($('#cats'));
   sec.classList.toggle('catmode',!!cat);if(!cat)return;
-  $('#catSub').innerHTML=CATS[catTab(cat)].map(([k,t])=>`<a href="#cards/${k}"${k===cat?' aria-current="page"':''}>${t}</a>`).join('');
+  $('#catSub').innerHTML=CATS[catTab(cat)].map(([k,t])=>`<a href="#cards/${k}"${k===cat?' aria-current="page"':''}>${t}</a>`).join('');requestAnimationFrame(()=>{const n=$('#catSub'),c=n.querySelector('[aria-current]');if(c){const r=c.getBoundingClientRect(),b=n.getBoundingClientRect();n.scrollLeft+=r.left-b.left-(b.width-r.width)/2}});
   const T={popular:'Most popular',rising:'Rising this week',new:'New releases',upcoming:'Upcoming sets',deals:'Best deals',listed:'Just listed',lots:'Lots and bundles'}[cat];
   $('#catT').textContent=`${T} · ${GN[g][1]}`;$('#catN').textContent=CAT[g]?'Loading…':`Loading the ${GN[g][1]} catalogue…`;$('#catGrid').innerHTML='';$('#catNote').textContent='';
   const out=(n,h,note)=>{if(tok!==catTok)return;$('#catN').textContent=n;$('#catGrid').innerHTML=h;$('#catNote').textContent=note||'';fillOffers()};
@@ -2313,7 +2314,7 @@ async function renderCart(){
     +(notes.length?`<div class="changed" role="status"><b>Changed since you added them</b>${notes.slice(0,20).map(t=>`<div class="st">${esc(t)}</div>`).join('')}</div>`:'')
     +[...groups].map(([sid,xs])=>`<h3 class="sec"><button class="lk" data-seller="${esc(sid)}">${esc(xs[0].seller)}</button>${rateChip(st[sid])} <span class="st">· ${eur(xs.filter(x=>!x.gone).reduce((a,x)=>a+x.price*x.qty,0))}</span>${postTxt(sid,gq.get(sid))}</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Card</th><th>Version</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Total</th><th></th></tr></thead><tbody>${xs.map(x=>`<tr data-ci="${x.id}"><td>${cardCell(x)}${x.gone?'<div><span class="dn">No longer for sale</span></div>':''}</td><td>${vers(x)}</td><td class="num">${x.gone?'—':x.offer?x.qty:`<input class="ed q" type="number" min="1" max="${x.avail}" value="${x.qty}" data-cq aria-label="Quantity">`}</td><td class="num">${eur(x.price)}${x.offer?'<div class="st up">Your offer</div>':''}</td><td class="num"><b>${x.gone?'—':eur(x.price*x.qty)}</b></td><td><button class="sm" data-crm="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table></div>`).join('')
-    +`<div class="total"><div><small class="st">${n} card${n===1?'':'s'} from ${sel} seller${sel===1?'':'s'} · cards ${eur(tot)}${blocked?'':` + postage ${eur(post)}`}</small><strong>${blocked?eur(tot)+' + postage':eur(all)}</strong></div><div class="bar" style="margin:0">${CART.some(x=>x.gone)?'<button id="cartClean">Remove unavailable</button>':''}<button id="cartEmpty">Empty cart</button><button class="pri" id="cartGo" ${n&&!blocked&&!risk?'':'disabled'}>${BH.payments?`Pay ${eur(all)} by card`:`Buy all · ${eur(all)}`}</button></div></div>
+    +`<div class="total"><div><small class="st">${n} ${ok.some(x=>x.lot_kind)?'item':'card'}${n===1?'':'s'} from ${sel} seller${sel===1?'':'s'} · ${ok.some(x=>x.lot_kind)?'':'cards '}${eur(tot)}${blocked?'':` + postage ${eur(post)}`}</small><strong>${blocked?eur(tot)+' + postage':eur(all)}</strong></div><div class="bar" style="margin:0">${CART.some(x=>x.gone)?'<button id="cartClean">Remove unavailable</button>':''}<button id="cartEmpty">Empty cart</button><button class="pri" id="cartGo" ${n&&!blocked&&!risk?'':'disabled'}>${BH.payments?`Pay ${eur(all)} by card`:`Buy all · ${eur(all)}`}</button></div></div>
 <p class="note">${blocked?'<span>Some sellers cannot quote postage yet (see above). Remove their cards or choose another country to buy.</span> ':''}${risk?'<span>Choose tracked or untracked postage for each parcel marked above.</span> ':''}${BH.payments?'One card payment for everything. Each seller ships their part and is paid once you confirm it arrived.':BH.mode==='demo'?'Demo mode: no money changes hands.':'Each seller arranges payment with you.'} Each seller sends one parcel. Postage comes from the seller's postal rates and settings, for about 2 g a card plus packaging.</p><p class="note"><a href="#info/orders">Something wrong with an order? We help.</a></p>`;
 }
 $('#cartBody').addEventListener('change',e=>{const t=e.target;
@@ -2866,7 +2867,7 @@ let PROB=null;
 function probCtx(id){const p=PROBS.find(x=>x.id===+id);if(!p)return null;const role=ME&&p.seller_id===ME.id?'seller':'buyer',os=role==='seller'?SALES:PURCH;
   const o=os.find(x=>x.id===p.order_id);return {p,role,os,lines:o?parcelOrders(o,os):[],other:o?(role==='seller'?o.buyer?.username:o.seller?.username):''}}
 const parcelSum=ls=>ls.reduce((a,x)=>a+ +x.total+(+x.shipping||0)-(+x.refunded||0),0);
-const cardsTxt=ls=>{const n=ls.reduce((a,x)=>a+x.quantity,0);return ls.length===1?`${n}× ${esc(ls[0].card_name)}`:n+' cards'};
+const cardsTxt=ls=>{const n=ls.reduce((a,x)=>a+x.quantity,0);return ls.length===1?`${n}× ${esc(ls[0].card_name)}`:n+(ls.some(x=>x.lot_kind)?' items':' cards')};
 async function openProbNew(id){const o=PURCH.find(x=>x.id===id);if(!o)return;const ls=parcelOrders(o,PURCH),most=+parcelSum(ls).toFixed(2),pok=await phReady().catch(()=>false);
   PROB={mode:'new',o,ls,most,photos:[]};$('#probT').textContent='Report a problem';$('#probMsg').textContent='';
   $('#probBody').innerHTML=`<p class="st">${cardsTxt(ls)} · <span translate="no">${esc(o.seller?.username||'')}</span> · <span>Order #</span>${ls.map(x=>x.id).join(', #')}</p>
@@ -2943,7 +2944,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-xf]');if(!
 /* ---------- weekly email: what it would say this week ---------- */
 function digestHTML(d){if(!d)return '<p class="st">Nothing to tell you this week, so no email would go out. Add cards to your wishlist or follow shops to get news.</p>';const out=[];
   if(d.wish&&d.wish.length)out.push(`<h4>On your wishlist</h4><p class="st">${d.wish_total===1?'1 card you want is for sale':`${d.wish_total} cards you want are for sale`}</p><ul>${d.wish.map(w=>`<li><button class="lk" data-card="${esc(w.game)}|${esc(w.card_key)}">${esc(w.card_name)}</button> <span class="st">${w.set_name?esc(w.set_name)+' · ':''}from ${eur(w.price)}</span></li>`).join('')}</ul>`);
-  if(d.shops&&d.shops.length)out.push(`<h4>Shops you follow</h4><ul>${d.shops.map(x=>`<li><a href="#seller/${esc(x.username)}" translate="no">${esc(x.username)}</a> <span class="st">${x.n===1?'1 new card':x.n+' new cards'}</span></li>`).join('')}</ul>`);
+  if(d.shops&&d.shops.length)out.push(`<h4>Shops you follow</h4><ul>${d.shops.map(x=>`<li><a href="#seller/${esc(x.username)}" translate="no">${esc(x.username)}</a> <span class="st">${x.sealed?(x.n===1?'1 new item':x.n+' new items'):x.n===1?'1 new card':x.n+' new cards'}</span></li>`).join('')}</ul>`);
   const sl=[];if(d.sales)sl.push(`${d.sales.orders===1?'1 order':d.sales.orders+' orders'} · ${d.sales.cards===1?'1 card':d.sales.cards+' cards'} · ${eur(d.sales.amount)}`);
   if(d.to_ship)sl.push(`<a href="#orders">${d.to_ship===1?'1 parcel to send':d.to_ship+' parcels to send'}</a>`);if(d.offers)sl.push(`<a href="#account/offers">${d.offers===1?'1 offer waits for your answer':d.offers+' offers wait for your answer'}</a>`);
   if(sl.length)out.push(`<h4>Your sales this week</h4><ul>${sl.map(x=>`<li>${x}</li>`).join('')}</ul>`);
@@ -3050,8 +3051,13 @@ function openBoxForm(){if(!needAuth('Sign in to sell cards.',openBoxForm))return
   $('#boxK').innerHTML=Object.entries(BOXK).map(([k,[n]])=>`<option value="${k}" ${k==='box'?'selected':''}>${n}</option>`).join('');$('#boxLang').innerHTML=BH.LANGS.map(x=>`<option>${x}</option>`).join('');
   ['boxN','boxP','boxD','boxMsg'].forEach(k=>{$('#'+k).value='';});$('#boxMsg').textContent='';$('#boxQ').value=1;$('#boxW').value=BOXK.box[1];$('#boxAO').checked=true;
   paintPh('#boxPh',BOXPH);phReady().then(ok=>{$('#boxNoPh').classList.toggle('hide',ok);$('#boxPh').classList.toggle('hide',!ok)});
-  $('#boxDlg').classList.remove('hide');$('#boxN').focus()}
-$('#boxK').onchange=()=>{$('#boxW').value=BOXK[$('#boxK').value][1]};
+  $('#boxDlg').classList.remove('hide');$('#boxN').focus();boxPost()}
+/* can the seller's own postage carry it, at least inside their country? Without one, nobody can order */
+async function boxPost(){const w=+$('#boxW').value,p=$('#boxPost');let bad=false;
+  if(ME&&w>=4&&w<=2000)try{await shipD();await shipProfs([ME.id]);const me=SHIPP[ME.id]||{};bad=!me.country||!!BHShip.quote(SHIPDV,me,me.country,Math.ceil(w/2),+$('#boxP').value||20,false).error}catch(e){}
+  p.classList.toggle('hide',!bad)}
+$('#boxK').onchange=()=>{$('#boxW').value=BOXK[$('#boxK').value][1];boxPost()};
+$('#boxW').onchange=$('#boxP').onchange=boxPost;
 $('#boxPh').addEventListener('change',e=>{if(e.target.matches('[data-phadd]')){$('#boxMsg').textContent='';addPh(e.target,BOXPH,'#boxPh')}});
 $('#boxPh').addEventListener('click',e=>{const x=e.target.closest('[data-phx]');if(x){e.preventDefault();const [r]=BOXPH.splice(+x.dataset.phx,1);if(r)URL.revokeObjectURL(r.url);paintPh('#boxPh',BOXPH)}});
 $('#boxF').onsubmit=async e=>{e.preventDefault();const b=$('#boxGo'),m=$('#boxMsg');m.className='msg';m.textContent='';

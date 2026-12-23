@@ -34,21 +34,13 @@ async function run(browser, view, opts, lang, theme, full) {
   check(await page.locator('[data-p=orders] [data-pay="0"]').isVisible() && await page.locator('[data-p=orders] [data-pay="1"]').isHidden(), say('the order page says who holds the money today'));
   await page.waitForFunction(() => window.BH && document.querySelector('#v-cards'));
   await page.evaluate(async () => {
-    const B = window.BH, K = 'bh-demo-db', read = () => JSON.parse(localStorage.getItem(K));
-    /* stand-ins until js/backend.js has them (the same shapes) */
-    if (!B.sealed) {
-      const kinds = {}, add = B.addLot.bind(B), one = B.listing.bind(B), lots = B.lots.bind(B), k = l => l && kinds[l.id] ? { ...l, lot_kind: kinds[l.id] } : l;
-      B.addLot = async r => { const l = await add(r); if (r.lot_kind) kinds[l.id] = r.lot_kind; return k(l) };
-      B.listing = async id => k(await one(id));
-      B.sealed = async g => (await lots(g)).map(k).filter(l => l.lot_kind); B.lots = async g => (await lots(g)).filter(l => !kinds[l.id]);
-    }
-    B.soldPrices = async () => ({ n: 4, copies: 5, avg: 3.25, last: [{ day: '2026-12-20', price: 3.5, qty: 2, condition: 'NM', language: 'EN', foil: false }, { day: '2026-12-11', price: 3, qty: 1, condition: 'EX', language: 'DE', foil: false }] });
+    const B = window.BH;
     await B.signUp({ email: 'b@example.test', username: 'seller1', password: 'Passw0rd!x9' });
   });
   await go('sell', '#boxNew'); await page.click('#boxNew'); await page.waitForSelector('#boxDlg:not(.hide)');
   await page.fill('#boxN', 'Quarter Century Bonanza'); await page.click('#boxGo');
   check(await page.locator('#boxMsg').innerText() !== '', say('a missing price is asked for'));
-  await page.fill('#boxP', '79.90'); await page.click('#boxGo'); await page.waitForTimeout(100);
+  await page.fill('#boxP', '79.90'); await page.click('#boxGo'); await page.waitForSelector('#boxPost:not(.hide)'); check(true, say('a seller without postage for it is told'));
   await page.selectOption('#boxK', 'tin'); check(await page.inputValue('#boxW') === '600', say('the usual weight is filled in for the kind'));
   await page.selectOption('#boxK', 'box');
   await page.setInputFiles('#boxPh input[type=file]', path.join(ROOT, 'icons/icon-512.png')); await page.waitForSelector('#boxPh [data-phx]'); await shot('form');
@@ -56,7 +48,8 @@ async function run(browser, view, opts, lang, theme, full) {
   const box = await page.locator('#lotVB').innerText(); check(!/450/.test(box), say('a box is not shown as 450 cards')); await shot('box');
   if (lang === 'en') check(/Booster box/.test(box) && /Sealed/.test(box), say('it says what it is and that it is sealed'));
   await page.click('#lotV [data-close]');
-  await go('cards/sealed', '#catGrid [data-lot]'); check(await page.locator('#catGrid [data-lot]').count() === 1, say('it is under Boxes and packs')); await shot('list');
+  await go('cards/sealed', '#catGrid [data-lot]'); check(await page.locator('#catGrid [data-lot]').count() === 1, say('it is under Boxes and packs')); await page.waitForTimeout(400);
+  check(await page.evaluate(() => { const r = document.querySelector('#catSub [aria-current]').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth }), say('its button is fully in view')); await shot('list');
   if (full) {
     await go('cards/lots', '#catGrid .empty'); check(true, say('and not among the lots'));
     // a buyer: the cart counts one item, and the postage uses its weight
@@ -65,7 +58,12 @@ async function run(browser, view, opts, lang, theme, full) {
     await go('cart', '#cartBody .total'); const tot = await page.locator('#cartBody .total').innerText();
     check(!/450/.test(tot) && /(^|\D)1 /.test(tot), say('the cart counts it as one item')); check(await page.locator('#cartBody a[href="#info/orders"]').count() === 1, say('the cart links to the order help')); await shot('cart');
   }
-  await go('cards/all', '#grid .tile'); await page.locator('#grid .tile').first().click();
+  // four finished sales of the first card, by three buyers
+  await go('cards/all', '#grid .tile'); await page.waitForFunction(() => window.BH_TEST.search().results.length > 0);
+  await page.evaluate(() => { const s = window.BH_TEST.search(), i = +document.querySelector('#grid .tile').dataset.i, K = 'bh-demo-db', db = JSON.parse(localStorage.getItem(K)), c = s.card(i);
+    [['x1', 3.5], ['x2', 3], ['x3', 3.25], ['x1', 3.25]].forEach(([b, p], n) => db.orders.push({ id: 900 + n, buyer_id: b, seller_id: 'sx', game: 'yugioh', card_key: s.key(i), card_name: c[0], condition: 'NM', language: 'EN', foil: false, unit_price: p, quantity: 1, total: p, status: 'received', created_at: new Date(Date.now() - (n + 1) * 864e5).toISOString() }));
+    localStorage.setItem(K, JSON.stringify(db)) });
+  await page.locator('#grid .tile').first().click();
   await page.waitForSelector('#dSold:not(.hide)'); check(/3[.,]25/.test(await page.locator('#dSold summary').innerText()), say('the card page shows what it sold for here')); await page.click('#dSold summary'); await page.locator('#dSold').scrollIntoViewIfNeeded(); await shot('sold');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), say('nothing sticks out sideways'));
   if (lang !== 'en') { const m = await page.evaluate(() => [...(window.__i18nMiss || [])]); if (process.env.MISS) console.log(lang, JSON.stringify(m));

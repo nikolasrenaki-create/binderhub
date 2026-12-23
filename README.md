@@ -280,6 +280,12 @@ In demo mode every signed-in visitor sees the dashboard, with the numbers saved 
 
 Visitor numbers (page views, countries, where people come from) come from Cloudflare Web Analytics, which needs no cookies and no cookie banner. Put its token in `cfAnalyticsToken` in `config.js` to switch it on; the Privacy page then mentions it.
 
+## Help, and when an order goes wrong
+
+`#info/help` answers the usual questions; `#info/orders` shows the steps when something goes wrong with an order and says who
+holds the money. Both have two versions of the payment texts (`data-pay="1"` and `"0"`): `payments` in `config.js` picks the
+one that is true. The cart and the card page (when there are offers) link to the order page.
+
 ## About, Contact, Terms, Privacy and Imprint
 
 The footer links to these pages (`#info/about` and so on). They are plain-language starting points, not legal advice: have them checked before taking real payments. The Contact and Imprint pages show what you put in `site` in `config.js` (operator name, address, email, VAT number); everything there is public.
@@ -483,6 +489,13 @@ category on the cards page (“Lots”), their own window (`#lot/<id>`), show in
 card's window shows “Also in lots” when a lot lists that card. Buy, cart, offers and reports work as for single cards.
 Postage counts every card of the lot. Lots are listings with `lot = true`, `lot_cards`, `lot_items`, `lot_note` and a
 `card_key` that starts with `lot:`; they stay out of “Most popular” and price trends.
+
+**Boxes and packs.** Sell → “Sell a box or pack”: factory-sealed products, under For sale → Boxes and packs. They are lots
+with a `lot_kind` (pack, box, deck, tin, other); `lot_cards` is then only the postage weight (grams / 2) and is never shown.
+The form warns when the seller's own postage cannot carry the weight.
+
+**Sold here.** The card page shows the average price of real sales of that printing in the last 90 days (`sold_prices`) and the
+last ten. The average needs three sales to three different buyers. Nothing shows while there are no sales.
 
 ## Stores and events, offers sorting, listing notes, buying preferences
 
