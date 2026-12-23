@@ -226,12 +226,17 @@ Every seller has a country and shipping settings. Buyers see real postage for th
 | Italy | Poste Italiane | 2026-05-01 | Poste listino, Ed. Maggio 2026 |
 | Spain | Correos | 2026-01-01 | Tarifas 2026, Península y Baleares |
 | Portugal | CTT | 2026-02-03 | Preços 2026 |
+| Greece | ELTA | 2023-07-27 (still current, checked 2026-12-24) | elta.gr Τιμοκατάλογοι, letters and parcels |
+| France | La Poste | 2027-01-01 (checked 2026-12-24) | laposte.fr 2027 tariffs and the press release of 27 July 2026 |
 | Poland | Poczta Polska | 2025-03-01 (still current) | cennik.poczta-polska.pl |
 
 Some things to know:
 
 - International letters and registered letters are for documents only in Germany (Brief International), Belgium, Spain and Portugal. For cards going abroad from those countries, the presets use the operator's small-goods products (Päckchen, parcels, Paq Ligero, pacote).
-- **France, the Netherlands and Greece have no presets yet.** La Poste's pages refused automated reading, PostNL's did not answer, and ELTA's price lists are on a host this build could not reach. Sellers there add their own methods.
+- **The Netherlands has no presets yet** (PostNL's pages did not answer). Sellers there add their own methods.
+- **France uses the prices from 1 January 2027.** La Poste's pages refuse automated reading, so the figures came through web search of laposte.fr and were compared between its pages. Check them by eye when the prices change.
+- **Greece and France have no presets to the USA**, where sending goods has extra customs steps. Sellers can add their own.
+- Greek domestic parcels (only used over 2 kg) are priced for collection at an ELTA office.
 - **Poland's prices are in złoty.** They stay off until `fx.PLN` in `data/shipping.json` holds a euro rate (no exchange-rate source could be reached for this build).
 - Deutsche Post's 2027 prices are not included yet.
 - Buyers' street addresses are not collected yet. Only their country is, and the seller sees it on the order.

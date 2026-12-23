@@ -1,0 +1,32 @@
+// Postage presets of Greece (ELTA) and France (La Poste): prices from their lists, by weight, thickness and country.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const ship = createRequire(import.meta.url)('../../js/shipping.js');
+const data = JSON.parse(fs.readFileSync(new URL('../../data/shipping.json', import.meta.url), 'utf8'));
+const quote = (from, to, cards, value = 10, tracked = false) => { const q = ship.quote(data, { country: from, shipping: null }, to, cards, value, tracked); return q.error ? q.error : [q.method, q.cost] };
+
+for (const [name, args, want] of [
+  // 3 cards = 14 g and 5 mm, 40 cards = 120 g and 20 mm, 100 cards = 280 g and 30 mm, 350 = 1000 g, 1000 = 2300 g
+  ['Greece, 3 cards', ['GR', 'GR', 3], ['gr_economy', 1.2]],
+  ['Greece, 3 cards worth €50 go tracked', ['GR', 'GR', 3, 50], ['gr_economy_track', 1.4]],
+  ['Greece, a stack over 20 mm is a small packet', ['GR', 'GR', 100], ['gr_economy', 3.2]],
+  ['Greece, a box', ['GR', 'GR', 350, 90], ['gr_economy_track', 3.9]],
+  ['Greece, over 2 kg is a parcel', ['GR', 'GR', 1000, 90], ['gr_dema', 6]],
+  ['Greece to Germany', ['GR', 'DE', 3], ['gr_intl_economy_z1', 2]],
+  ['Greece to Germany, tracked', ['GR', 'DE', 3, 50], ['gr_intl_track_z1', 6]],
+  ['Greece to Malta is ELTA zone 2', ['GR', 'MT', 3], ['gr_intl_economy_z2', 2.5]],
+  ['Greece to Japan', ['GR', 'JP', 40, 50], ['gr_intl_track_z2', 10]],
+  ['Greece to Cyprus, a box', ['GR', 'CY', 350, 90], ['gr_dema_z1', 17]],
+  ['Greece to the USA: own methods only', ['GR', 'US', 3], 'This seller does not ship there yet'],
+  ['France, 3 cards', ['FR', 'FR', 3], ['fr_verte', 1.67]],
+  ['France, 3 cards tracked', ['FR', 'FR', 3, 50], ['fr_verte_suivie', 2.17]],
+  ['France to Monaco pays the French price', ['FR', 'MC', 3], ['fr_verte', 1.67]],
+  ['France, a box', ['FR', 'FR', 350, 90], ['fr_colissimo', 10.09]],
+  ['France, over 2 kg', ['FR', 'FR', 1000, 90], ['fr_colissimo', 18.29]],
+  ['France to Greece', ['FR', 'GR', 3], ['fr_intl', 2.45]],
+  ['France to Greece, tracked', ['FR', 'GR', 3, 50], ['fr_intl_suivie', 5.25]],
+  ['France to Croatia has no full letter tracking: Colissimo', ['FR', 'HR', 3, 50], ['fr_colissimo_ue', 15.79]],
+  ['France to the USA: own methods only', ['FR', 'US', 3], 'This seller does not ship there yet'],
+]) test(name, () => assert.deepEqual(quote(...args), want));
