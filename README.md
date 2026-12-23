@@ -235,7 +235,7 @@ Some things to know:
 - International letters and registered letters are for documents only in Germany (Brief International), Belgium, Spain and Portugal. For cards going abroad from those countries, the presets use the operator's small-goods products (Päckchen, parcels, Paq Ligero, pacote).
 - **The Netherlands has no presets yet** (PostNL's pages did not answer). Sellers there add their own methods.
 - **France uses the prices from 1 January 2027.** La Poste's pages refuse automated reading, so the figures came through web search of laposte.fr and were compared between its pages. Check them by eye when the prices change.
-- **Greece and France have no presets to the USA**, where sending goods has extra customs steps. Sellers can add their own.
+- **Greece and France have presets within Europe only.** Sellers can add their own for other countries.
 - Greek domestic parcels (only used over 2 kg) are priced for collection at an ELTA office.
 - **Poland's prices are in złoty.** They stay off until `fx.PLN` in `data/shipping.json` holds a euro rate (no exchange-rate source could be reached for this build).
 - Deutsche Post's 2027 prices are not included yet.

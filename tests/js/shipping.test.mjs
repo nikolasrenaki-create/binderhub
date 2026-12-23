@@ -17,9 +17,8 @@ for (const [name, args, want] of [
   ['Greece to Germany', ['GR', 'DE', 3], ['gr_intl_economy_z1', 2]],
   ['Greece to Germany, tracked', ['GR', 'DE', 3, 50], ['gr_intl_track_z1', 6]],
   ['Greece to Malta is ELTA zone 2', ['GR', 'MT', 3], ['gr_intl_economy_z2', 2.5]],
-  ['Greece to Japan', ['GR', 'JP', 40, 50], ['gr_intl_track_z2', 10]],
+  ['Greece to Iceland, tracked', ['GR', 'IS', 40, 50], ['gr_intl_track_z2', 10]],
   ['Greece to Cyprus, a box', ['GR', 'CY', 350, 90], ['gr_dema_z1', 17]],
-  ['Greece to the USA: own methods only', ['GR', 'US', 3], 'This seller does not ship there yet'],
   ['France, 3 cards', ['FR', 'FR', 3], ['fr_verte', 1.67]],
   ['France, 3 cards tracked', ['FR', 'FR', 3, 50], ['fr_verte_suivie', 2.17]],
   ['France to Monaco pays the French price', ['FR', 'MC', 3], ['fr_verte', 1.67]],
@@ -28,5 +27,5 @@ for (const [name, args, want] of [
   ['France to Greece', ['FR', 'GR', 3], ['fr_intl', 2.45]],
   ['France to Greece, tracked', ['FR', 'GR', 3, 50], ['fr_intl_suivie', 5.25]],
   ['France to Croatia has no full letter tracking: Colissimo', ['FR', 'HR', 3, 50], ['fr_colissimo_ue', 15.79]],
-  ['France to the USA: own methods only', ['FR', 'US', 3], 'This seller does not ship there yet'],
+  ...['US', 'CA', 'JP', 'AU', 'NZ', 'XX'].flatMap(c => ['GR', 'FR'].map(f => [`${f} to ${c}: Europe only`, [f, c, 3], 'This seller does not ship there yet'])),
 ]) test(name, () => assert.deepEqual(quote(...args), want));
