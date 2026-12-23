@@ -34,7 +34,9 @@ async function run(browser, view, opts, lang, theme) {
   await user('german', 'DE'); await go('account/shipping', '#ownAdd'); check(await page.locator('#ownBN').count() === 0, say('only sellers in Greece see it'));
   await go('cards/popular', '#cats'); await user('greek', 'GR'); await go('account/shipping', '#ownBN');
   await page.click('#ownBN'); check(await page.locator('[data-own]').count() === 2 && await page.locator('#ownBN').isHidden() && await page.locator('#bnNote').isVisible(), say('one tap adds both sizes and asks to check the prices'));
-  await page.locator('#ownB').scrollIntoViewIfNeeded(); await shot('seller');
+  check(await page.locator('#shipF select[data-of=zones] option[value=world], #shipF optgroup[label="Outside Europe"]').count() === 0 && await page.locator('#shipPrev th').count() === 5, say('postage is for Europe only'));
+  await page.locator('#bnNote').scrollIntoViewIfNeeded(); await shot('seller');
+  if (lang !== 'en') { const L = await page.evaluate(() => ['Binderhub is for buyers and sellers in Europe only', 'greek: Binderhub is for buyers and sellers in Europe only'].filter(x => BHI18N.t(x) === x)); check(!L.length, say('the Europe-only messages are translated ' + L.join(' | '))) }
   await page.click('#shipF button[type=submit]'); await page.waitForSelector('#shipMsg.okm, #shipF .okm');
   await page.evaluate(() => window.BH.addListing({ game: 'yugioh', card_key: 'TEST-1|x', card_name: 'Test Card', condition: 'NM', language: 'EN', price: 0.3, quantity: 200, accepts_offers: true }));
 
@@ -53,7 +55,7 @@ async function run(browser, view, opts, lang, theme) {
   await go('orders', '[data-os=shipped]'); await page.click('[data-os=shipped]'); await page.waitForSelector('#shipDlg:not(.hide)');
   check(await page.inputValue('#shipCar') === 'boxnow', say('BOX NOW is chosen as the carrier when it ships'));
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), say('nothing sticks out sideways'));
-  if (lang !== 'en') { const bad = await page.evaluate(() => [...(window.__i18nMiss || [])].filter(x => /your locker|a BOX NOW locker|Phone:|Add BOX/i.test(x))); check(!bad.length, say('every new text is translated ' + bad.join(' | '))) }
+  if (lang !== 'en') { const bad = await page.evaluate(() => [...(window.__i18nMiss || [])].filter(x => /your locker|a BOX NOW locker|Phone:|Add BOX|Europe|untick/i.test(x))); check(!bad.length, say('every new text is translated ' + bad.join(' | '))) }
 }
 const browser = await chromium.launch();
 const P = devices['Pixel 7'], D = { viewport: { width: 1366, height: 900 } };

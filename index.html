@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Binderhub">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('bh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/i18n.js" data-v="20261223d"></script>
+<script src="js/i18n.js" data-v="20261223e"></script>
 <title>Binderhub · trading cards from sellers across Europe</title>
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
@@ -795,6 +795,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <article data-p="help" class="faq">
 <h1>Help</h1>
 <h2>Buying</h2>
+<details><summary>Who can use Binderhub?</summary><p>Buyers and sellers who live in Europe.</p></details>
 <details><summary>How do I buy a card?</summary><p>Open the card, choose an offer and add it to your cart. One cart can hold cards from many sellers.</p></details>
 <details><summary>How do I pay?</summary><p data-pay="1">By card, once for the whole cart. We hold the money until your cards arrive.</p><p data-pay="0">Each seller arranges payment with you after you order. Use Message on the order.</p></details>
 <details><summary>What does postage cost?</summary><p>The cart shows it for your country before you buy. Each seller sends one parcel, so several cards from one seller share the postage.</p></details>
@@ -838,7 +839,8 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <h2>1. What Binderhub is</h2>
 <p>Binderhub is a platform where sellers offer trading cards and buyers buy them. The sale contract is between buyer and seller. Binderhub is not the seller of the cards listed by its members.</p>
 <h2>2. Your account</h2>
-<ul><li>You must be at least 16 years old, or have permission from a parent or guardian.</li>
+<ul><li>Binderhub is for buyers and sellers in Europe only.</li>
+<li>You must be at least 16 years old, or have permission from a parent or guardian.</li>
 <li>Give true details, keep your password safe and keep one account per person.</li>
 <li>We may suspend accounts that break these terms, sell counterfeit cards or treat other members badly.</li>
 <li>You can block a member. They can no longer buy from you, make you offers or send you messages, and their cards are hidden from you. Orders you already have still need to be completed.</li>
@@ -2957,9 +2959,10 @@ function digestHTML(d){if(!d)return '<p class="st">Nothing to tell you this week
 
 /* ---------- account → shipping: the seller's postage settings ---------- */
 const ZW={domestic:'In your country',eu:'EU',europe:'Rest of Europe',world:'Outside Europe'};
-const ZONESETS=[['domestic',['domestic']],['abroad',['eu','europe','world']],['eu',['eu']],['europe',['europe']],['world',['world']],['all',['domestic','eu','europe','world']]];
-const ZONELAB={domestic:'In your country',abroad:'Abroad (everywhere)',eu:'EU countries',europe:'Rest of Europe',world:'Outside Europe',all:'Everywhere'};
-const zKey=zs=>(ZONESETS.find(([,v])=>v.length===zs.length&&v.every(z=>zs.includes(z)))||[null])[0];
+const ZONESETS=[['domestic',['domestic']],['abroad',['eu','europe']],['eu',['eu']],['europe',['europe']],['all',['domestic','eu','europe']]];
+const ZONELAB={domestic:'In your country',abroad:'Abroad in Europe',eu:'EU countries',europe:'Rest of Europe',all:'All of Europe'};
+/* Europe only: 'world' in a method saved earlier never matches, so it is ignored here */
+const zKey=(zs,w=zs.filter(z=>z!=='world'))=>(ZONESETS.find(([,v])=>v.length===w.length&&v.every(z=>w.includes(z)))||[null])[0];
 const zText=m=>m.zones.map(z=>ZW[z]||cname(z)).join(', ')+(m.except&&m.except.length?` (not ${m.except.map(cname).join(', ')})`:'');
 let ownRow=null;
 function shipForm(D){
@@ -2982,7 +2985,7 @@ ${fxOff?`<p class="note dn">These rates are in ${esc(pre.currency)} and Binderhu
 <h3>Your own methods</h3><p class="note" style="margin-top:0">For a courier, a flat rate, or a country without postal rates here. Buyers get the cheapest method that fits.</p>
 <div class="scroll"><table class="stack own"><thead><tr><th>Name</th><th>Where</th><th class="num">Up to cards</th><th class="num">Price €</th><th>Tracked</th><th></th></tr></thead><tbody id="ownB">${S.custom.map(own).join('')}</tbody></table></div>
 <div class="bar"><button type="button" id="ownAdd" ${S.custom.length>=10?'disabled':''}>Add a method</button>${c==='GR'?`<button type="button" id="ownBN" class="${S.custom.some(x=>isBN(x.name))?'hide':''}" ${S.custom.length>8?'disabled':''}>Add BOX NOW</button>`:''}</div>
-${c==='GR'?`<p class="note ${S.custom.some(x=>isBN(x.name))?'':'hide'}" id="bnNote"><span>Buyers send you their locker in a message. Check the prices before you save:</span> <a href="https://boxnow.gr" target="_blank" rel="noopener" translate="no">boxnow.gr</a></p>`:''}
+${c==='GR'?`<p class="note ${S.custom.some(x=>isBN(x.name))?'':'hide'}" id="bnNote"><span>Buyers send you their locker in a message. Check the prices before you save:</span> <a href="https://boxnow.gr" target="_blank" rel="noopener" translate="no">boxnow.gr</a><br><span>Buyers get the cheapest method. To use only BOX NOW, untick the postal rates above.</span></p>`:''}
 <h3>What buyers pay</h3><div id="shipPrev"></div>`:''}
 <p class="msg" id="shipMsg" role="status"></p><div class="bar" style="margin-top:12px">${c?'<button class="pri" type="submit">Save shipping</button>':''}</div></form>`}
 function readShip(){const f=$('#shipF'),v=id=>{const x=f.querySelector(id);return x&&x.value!==''?+x.value:null};
@@ -2991,7 +2994,7 @@ function readShip(){const f=$('#shipF'),v=id=>{const x=f.querySelector(id);retur
       return {name:r.querySelector('[data-of=name]').value,zones:set?set[1]:JSON.parse(z),max_cards:+r.querySelector('[data-of=max_cards]').value,price:r.querySelector('[data-of=price]').value,tracked:r.querySelector('[data-of=tracked]').checked}})}}
 function shipPreview(D){const box=$('#shipPrev');if(!box)return;const c=PROFILE.country_code;let S;
   try{S=BHShip.clean(readShip())}catch(e){box.innerHTML=`<p class="dn">${esc(e.message)}</p>`;return}
-  const dests=[[c,cname(c)],[c==='DE'?'FR':'DE',cname(c==='DE'?'FR':'DE')],['GB',cname('GB')],['US',cname('US')]];
+  const dests=[[c,cname(c)],[c==='DE'?'FR':'DE',cname(c==='DE'?'FR':'DE')],['GB',cname('GB')],(x=>[x,cname(x)])(c==='CH'?'NO':'CH')];
   const rows=[[1,2],[4,10],[20,40],[60,150]];
   box.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Parcel</th>${dests.map(([,n])=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,v])=>`<tr><td>${n} card${n===1?'':'s'}, ${eur(v)}</td>${dests.map(([d])=>{const q=BHShip.quote(D,{country:c,shipping:S},d,n,v);return `<td>${q.error?'<span class="st">—</span>':`<b>${q.free?'Free':eur(q.cost)}</b><div class="st">${esc(q.name)}${q.tracked?' · tracked':''}</div>`}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Estimated parcel: about 2 g a card plus packaging (8 g for up to 3 cards, 25 g up to 12, 40 g up to 40, 80 g up to 100). “—” means no method reaches there: buyers in that country cannot order.</p>`}
 function wireShip(D){const f=$('#shipF');if(!f)return;

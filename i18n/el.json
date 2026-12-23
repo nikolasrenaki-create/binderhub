@@ -1793,5 +1793,13 @@
 "Goes to a BOX NOW locker. After you order, send the seller your locker.": "Πηγαίνει σε locker της BOX NOW. Μετά την παραγγελία, στείλτε στον πωλητή το locker σας.",
 "Send your locker": "Στείλτε το locker σας",
 "Locker:": "Locker:",
-"Phone:": "Τηλέφωνο:"
+"Phone:": "Τηλέφωνο:",
+"Abroad in Europe": "Εξωτερικό εντός Ευρώπης",
+"All of Europe": "Όλη η Ευρώπη",
+"Who can use Binderhub?": "Ποιοι μπορούν να χρησιμοποιούν το Binderhub;",
+"Buyers and sellers who live in Europe.": "Αγοραστές και πωλητές που ζουν στην Ευρώπη.",
+"Buyers get the cheapest method. To use only BOX NOW, untick the postal rates above.": "Οι αγοραστές παίρνουν τον φθηνότερο τρόπο. Για να χρησιμοποιείτε μόνο BOX NOW, αποεπιλέξτε τα ταχυδρομικά τέλη πιο πάνω.",
+"Binderhub is for buyers and sellers in Europe only": "Το Binderhub είναι μόνο για αγοραστές και πωλητές στην Ευρώπη",
+"Binderhub is for buyers and sellers in Europe only.": "Το Binderhub είναι μόνο για αγοραστές και πωλητές στην Ευρώπη.",
+"{A}: Binderhub is for buyers and sellers in Europe only": "{A}: Το Binderhub είναι μόνο για αγοραστές και πωλητές στην Ευρώπη"
 }

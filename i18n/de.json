@@ -1793,5 +1793,13 @@
 "Goes to a BOX NOW locker. After you order, send the seller your locker.": "Geht an einen BOX NOW Locker. Schick dem Verkäufer nach der Bestellung deinen Locker.",
 "Send your locker": "Locker senden",
 "Locker:": "Locker:",
-"Phone:": "Telefon:"
+"Phone:": "Telefon:",
+"Abroad in Europe": "Ausland in Europa",
+"All of Europe": "Ganz Europa",
+"Who can use Binderhub?": "Wer kann Binderhub nutzen?",
+"Buyers and sellers who live in Europe.": "Käufer und Verkäufer, die in Europa leben.",
+"Buyers get the cheapest method. To use only BOX NOW, untick the postal rates above.": "Käufer bekommen die günstigste Versandart. Nur BOX NOW? Dann entferne oben die Häkchen bei den Posttarifen.",
+"Binderhub is for buyers and sellers in Europe only": "Binderhub ist nur für Käufer und Verkäufer in Europa",
+"Binderhub is for buyers and sellers in Europe only.": "Binderhub ist nur für Käufer und Verkäufer in Europa.",
+"{A}: Binderhub is for buyers and sellers in Europe only": "{A}: Binderhub ist nur für Käufer und Verkäufer in Europa"
 }
