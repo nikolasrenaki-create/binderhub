@@ -240,7 +240,7 @@ Some things to know:
 
 ## Prices on card tiles
 
-Every card shows two prices: on every tile (full card list and all browse tabs), on the card's page (and for each printing in its table) and in the wishlist. **Trend** is the market reference price (Magic: Cardmarket trend via Scryfall; Yu-Gi-Oh! and One Piece: TCGplayer, converted to euros at the rate in Settings; none for Pokémon). It is updated daily. **From** is the cheapest Binderhub offer, with the number of offers. With no listings the tile says "No offers yet". The offers come from `offer_summary(game, keys)` in `schema.sql`: up to 300 printings per call, for the tiles on screen. They are kept for a minute and refreshed as soon as you list, edit, remove or buy.
+Every card shows two prices: on every tile (full card list and all browse tabs), on the card's page (and for each printing in its table). **Trend** is the market reference price (Magic: Cardmarket trend via Scryfall; Yu-Gi-Oh! and One Piece: TCGplayer, converted to euros at the rate in Settings; none for Pokémon). It is updated daily. **From** is the cheapest Binderhub offer, with the number of offers. With no listings the tile says "No offers yet". The offers come from `offer_summary(game, keys)` in `schema.sql`: up to 300 printings per call, for the tiles on screen. They are kept for a minute and refreshed as soon as you list, edit, remove or buy.
 
 ## Browse categories
 
@@ -308,8 +308,8 @@ Both need nothing extra: they come with `supabase/schema.sql`.
 
 ## Price alerts and emails
 
-- **Price alert:** in a card's window, “🔔 Price alert” asks for a price. It is a wishlist entry with that price as
-  its limit (Account → Wishlist shows it as “Alert under €”). The bell says when an offer is at or under it.
+- **Price alert:** a wish with “Price up to (€)”. The heart in a card's window saves the card; tapped again it opens the wish's
+  options: this or any printing, lowest condition, language, how many, price limit. The bell says when an offer fits them.
 - **Emails:** the bell's news (price alerts, wishlist, orders) also goes out by email, at most one email per member
   every few minutes, in the language the member uses the site in. Each member chooses under Account → Settings →
   Emails. The database queues them (`notify_prefs`, `notifications.emailed_at`, `mail_claim`); the Edge Function
@@ -362,7 +362,7 @@ Needs the database update (`binderhub_setup.sql`): tables `messages` and `offers
 
 Following and holiday mode need the database update (`binderhub_setup.sql`): table `follows`, columns `profiles.away` and `profiles.away_until`.
 
-- **Buy my wishlist:** Account → Wishlist → Find the cheapest. It uses the “Buy a deck” planner on the wishlist: the exact printing on the list or any printing of the name, 1–4 copies of each, a lowest condition, and (optional) only offers within each card's alert price. It picks sellers so cards plus postage cost the least, then “Add to cart”.
+- **Buy my wishlist:** Account → Wishlist → Find the cheapest sellers. It uses the “Buy a deck” planner with one line per wish, each with that wish's own options (`wishFits`). It picks sellers so cards plus postage cost the least, then “Add to cart”.
 - **Following shops:** Follow on a seller's shop page. When the shop lists new cards, followers get one notification per shop (“ann listed 5 new cards”), kept up to date until it is read; by email too if price-alert emails are on. Who follows whom is private; the shop shows only how many. The list (with Unfollow) is at the bottom of Account → Wishlist.
 - **Holiday mode:** Account → Seller tools → Holiday mode, with an optional return date. While away, the seller's listings are hidden everywhere and cannot be bought or receive offers; wishlist and follower alerts are not sent. Listings come back by themselves on the return date. Orders already placed are not affected.
 - **Price chart:** the card window's chart gets 1 month / 3 months / 1 year / All buttons (only those shorter than the history so far) and the low and high of the period. Prices are recorded once a day, so the chart fills in over time.
@@ -371,7 +371,7 @@ Following and holiday mode need the database update (`binderhub_setup.sql`): tab
 
 - **Contact support:** a button on every order (Account → Purchases and the Orders board) and on the Contact page. The member picks a topic and writes what happened; it is saved in `support_requests` (needs the database update, `binderhub_setup.sql`). Owners (the `admins` table) get a notification, and an email if emails are set up. The owner dashboard lists the requests (Open / All) with the member's email, the order and the other party; “Reply by email” opens your mail app, and Close / Reopen keeps track. Members can send up to 10 requests a day.
 - **Sales stats:** Account → Seller tools → Sales stats. From the seller's own orders of the last 12 months: sales value, cards sold, average card price, buyers (and how many came back), monthly charts, best sellers, buyers by country, and “Not selling”: listings older than 60 days whose card has not sold in 60 days. No database change.
-- **Share a list:** “Share this list” under Buy a deck, and “Share my wishlist” in Account → Wishlist. The list travels inside the link (`#list/<game>/<packed text>`, compressed), so nothing is stored. Opening the link fills in Buy a deck and finds the cheapest sellers. No database change.
+- **Share a list:** “Share this list” under Buy a deck, and “Share” in Account → Wishlist. The list travels inside the link (`#list/<game>/<packed text>`, compressed), so nothing is stored. Opening the link fills in Buy a deck and finds the cheapest sellers. No database change.
 
 ## Tracking numbers and trusted seller badges
 

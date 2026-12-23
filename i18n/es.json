@@ -1687,5 +1687,19 @@
 "New this week": "Novedad de la semana",
 "Latest set": "Último set",
 "Coming soon": "Próximamente",
-"All printings": "Todas las impresiones"
+"All printings": "Todas las impresiones",
+"This printing": "Esta impresión",
+"How many": "Cuántas",
+"Find the cheapest sellers": "Buscar los vendedores más baratos",
+"Within your price": "Dentro de tu precio",
+"Above your price": "Por encima de tu precio",
+"No offer fits your options": "Ninguna oferta encaja con tus opciones",
+"Choose {0} to {1} copies": "Elige de {0} a {1} copias",
+"Write a price, or leave it empty": "Escribe un precio o déjalo vacío",
+"up to {0}": "hasta {0}",
+"Any card with this name": "Cualquier carta con este nombre",
+"Wishlist options start with the next site update": "Las opciones de la lista de deseos llegan con la próxima actualización del sitio",
+"Any printing is yes or no": "«Cualquier impresión» es sí o no",
+"Choose a quantity from {0} to {1}": "Elige una cantidad de {0} a {1}",
+"Choose a language from the list": "Elige un idioma de la lista"
 }
