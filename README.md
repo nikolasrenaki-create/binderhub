@@ -232,6 +232,10 @@ Some things to know:
 
 - International letters and registered letters are for documents only in Germany (Brief International), Belgium, Spain and Portugal. For cards going abroad from those countries, the presets use the operator's small-goods products (Päckchen, parcels, Paq Ligero, pacote).
 - **France, the Netherlands and Greece have no presets yet.** La Poste's pages refused automated reading, PostNL's did not answer, and ELTA's price lists are on a host this build could not reach. Sellers there add their own methods.
+- **BOX NOW (Greece).** Sellers in Greece get an “Add BOX NOW” button under Account → Shipping. It adds two of their own methods,
+  “BOX NOW S” (€3, up to 300 cards) and “BOX NOW M” (€5, up to 1000), tracked and inside Greece only; they check and can change the
+  prices. The site knows them by the name (`isBN`): the cart says the parcel goes to a locker, and the buyer's order has a “Send your
+  locker” button that opens a message to the seller.
 - **Poland's prices are in złoty.** They stay off until `fx.PLN` in `data/shipping.json` holds a euro rate (no exchange-rate source could be reached for this build).
 - Deutsche Post's 2027 prices are not included yet.
 - Buyers' street addresses are not collected yet. Only their country is, and the seller sees it on the order.

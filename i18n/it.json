@@ -1787,5 +1787,11 @@
 "Keep the set name under {0} characters": "Tieni il nome del set sotto i {0} caratteri",
 "Choose where to ship": "Scegli dove spedire",
 "Choose the country to ship to": "Scegli il paese di consegna",
-"Card pictures load from the card data sites (Scryfall, YGOPRODeck, the Pokémon TCG API, the One Piece Card Game site, the Dragon Ball Super Card Game site and TCGplayer), which see your IP address like any website.": "Le immagini delle carte arrivano dai siti di dati (Scryfall, YGOPRODeck, la Pokémon TCG API, il sito One Piece Card Game, il sito Dragon Ball Super Card Game e TCGplayer), che vedono il tuo indirizzo IP come ogni sito web."
+"Card pictures load from the card data sites (Scryfall, YGOPRODeck, the Pokémon TCG API, the One Piece Card Game site, the Dragon Ball Super Card Game site and TCGplayer), which see your IP address like any website.": "Le immagini delle carte arrivano dai siti di dati (Scryfall, YGOPRODeck, la Pokémon TCG API, il sito One Piece Card Game, il sito Dragon Ball Super Card Game e TCGplayer), che vedono il tuo indirizzo IP come ogni sito web.",
+"Add BOX NOW": "Aggiungi BOX NOW",
+"Buyers send you their locker in a message. Check the prices before you save:": "Gli acquirenti ti inviano il loro locker in un messaggio. Controlla i prezzi prima di salvare:",
+"Goes to a BOX NOW locker. After you order, send the seller your locker.": "Va in un locker BOX NOW. Dopo l’ordine, invia al venditore il tuo locker.",
+"Send your locker": "Invia il tuo locker",
+"Locker:": "Locker:",
+"Phone:": "Telefono:"
 }

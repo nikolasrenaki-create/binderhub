@@ -1787,5 +1787,11 @@
 "Keep the set name under {0} characters": "Το όνομα του set πρέπει να είναι κάτω από {0} χαρακτήρες",
 "Choose where to ship": "Επιλέξτε πού θα σταλεί",
 "Choose the country to ship to": "Επιλέξτε χώρα αποστολής",
-"Card pictures load from the card data sites (Scryfall, YGOPRODeck, the Pokémon TCG API, the One Piece Card Game site, the Dragon Ball Super Card Game site and TCGplayer), which see your IP address like any website.": "Οι εικόνες των καρτών φορτώνουν από τους ιστότοπους δεδομένων (Scryfall, YGOPRODeck, το Pokémon TCG API, τον ιστότοπο του One Piece Card Game, του Dragon Ball Super Card Game και το TCGplayer), που βλέπουν τη διεύθυνση IP σας όπως κάθε ιστότοπος."
+"Card pictures load from the card data sites (Scryfall, YGOPRODeck, the Pokémon TCG API, the One Piece Card Game site, the Dragon Ball Super Card Game site and TCGplayer), which see your IP address like any website.": "Οι εικόνες των καρτών φορτώνουν από τους ιστότοπους δεδομένων (Scryfall, YGOPRODeck, το Pokémon TCG API, τον ιστότοπο του One Piece Card Game, του Dragon Ball Super Card Game και το TCGplayer), που βλέπουν τη διεύθυνση IP σας όπως κάθε ιστότοπος.",
+"Add BOX NOW": "Προσθήκη BOX NOW",
+"Buyers send you their locker in a message. Check the prices before you save:": "Οι αγοραστές σας στέλνουν το locker τους με μήνυμα. Ελέγξτε τις τιμές πριν αποθηκεύσετε:",
+"Goes to a BOX NOW locker. After you order, send the seller your locker.": "Πηγαίνει σε locker της BOX NOW. Μετά την παραγγελία, στείλτε στον πωλητή το locker σας.",
+"Send your locker": "Στείλτε το locker σας",
+"Locker:": "Locker:",
+"Phone:": "Τηλέφωνο:"
 }
