@@ -37,16 +37,20 @@
     if (p.pickup_info !== undefined) { p.pickup_info = String(p.pickup_info || '').trim() || null; if (p.pickup_info && p.pickup_info.length > 500) fail('Keep the store details under 500 characters') }
     if (p.pickup === true && !p.pickup_info) fail('Write your store address and opening hours');
   };
+  /* sealed products are lots with a lot_kind: always Mint, and their lot_cards is only the postage weight (2 g a card) */
+  const LOT_KINDS = ['pack', 'box', 'deck', 'tin', 'other'];
   const cleanLot = r => {
+    const kind = r.lot_kind || null; if (kind && !LOT_KINDS.includes(kind)) fail('Choose what you are selling');
     const title = String(r.card_name || '').trim().replace(/\s+/g, ' ');
-    if (title.length < 3 || title.length > 120) fail('Give the lot a title of 3 to 120 letters');
-    const n = +r.lot_cards; if (!(Number.isInteger(n) && n >= 2 && n <= 5000)) fail('A lot holds 2 to 5000 cards');
+    if (title.length < 3 || title.length > 120) fail(kind ? 'Write a name of 3 to 120 letters' : 'Give the lot a title of 3 to 120 letters');
+    const n = +r.lot_cards; if (kind) { if (!(Number.isInteger(n) && n >= 2 && n <= 1000)) fail('Write the weight in grams, from 4 to 2000') } else if (!(Number.isInteger(n) && n >= 2 && n <= 5000)) fail('A lot holds 2 to 5000 cards');
+    const set = String(r.set_name || '').trim().replace(/\s+/g, ' '); if (set.length > 200) fail('Keep the set name under 200 characters');
     const items = [...new Set((Array.isArray(r.lot_items) ? r.lot_items : String(r.lot_items || '').split(/\r?\n/)).map(x => String(x).trim().replace(/^\d+\s*[x×]?\s+/i, '')).filter(Boolean))];
     if (items.length > 300) fail('List up to 300 cards'); if (items.some(x => x.length > 200)) fail('A card name is too long');
     const note = String(r.lot_note || '').trim() || null; if (note && note.length > 2000) fail('Keep the description under 2000 characters');
     if (!['yugioh', 'pokemon', 'magic', 'onepiece', 'dbsfw', 'dbsm'].includes(r.game)) fail('Choose the game');
-    if (!(r.photos || []).length) fail('Add at least one photo of the lot');
-    const row = { game: r.game, card_key: 'lot:' + crypto.randomUUID().replace(/-/g, '').slice(0, 16), card_name: title, condition: r.condition || 'EX', language: r.language || 'EN',
+    if (!(r.photos || []).length) fail(kind ? 'Add at least one photo' : 'Add at least one photo of the lot');
+    const row = { game: r.game, card_key: 'lot:' + crypto.randomUUID().replace(/-/g, '').slice(0, 16), card_name: title, condition: kind ? 'MT' : r.condition || 'EX', language: r.language || 'EN', ...(set ? { set_name: set } : {}), ...(kind ? { lot_kind: kind } : {}),
       price: +(+r.price).toFixed(2), quantity: +r.quantity || 1, accepts_offers: r.accepts_offers !== false, photos: r.photos, lot: true, lot_cards: n, lot_items: items, lot_note: note };
     checkListing(row); return row;
   };
@@ -310,17 +314,30 @@
       /* lots: newest first per game; the lots that list a card; one listing with its seller.
          lots() answers null when the database has no lots yet (not the same as "no lots for sale"), and throws on a real failure. */
       async lots(game) {
-        return compat('r10', () => q(sb.from('listings').select('*, seller:profiles(username,country,pro,pickup)').eq('game', game).eq('lot', true).eq('status', 'active').gt('quantity', 0).order('created_at', { ascending: false }).limit(200)), () => null);
+        const get = f => f(sb.from('listings').select('*, seller:profiles(username,country,pro,pickup)').eq('game', game).eq('lot', true));
+        const all = b => q(b.eq('status', 'active').gt('quantity', 0).order('created_at', { ascending: false }).limit(200));
+        return compat('r10', () => compat('lot_kind', () => all(get(b => b.is('lot_kind', null))), () => all(get(b => b))), () => null);
+      },
+      // sealed products (boxes and packs): the same rows as lots(), with their lot_kind; null when the database does not have them yet
+      async sealed(game) {
+        return compat('lot_kind', () => q(sb.from('listings').select('*, seller:profiles(username,country,pro,pickup)').eq('game', game).eq('lot', true).not('lot_kind', 'is', null).eq('status', 'active').gt('quantity', 0).order('created_at', { ascending: false }).limit(200)), () => null);
       },
       async lotsWith(game, name) {
-        return compat('r10', () => q(sb.from('listings').select('id,card_name,lot_cards,price,photos,seller_id').eq('game', game).eq('lot', true).eq('status', 'active').gt('quantity', 0).contains('lot_items', [name]).order('price').limit(10)), () => [])
+        const get = f => q(f(sb.from('listings').select('id,card_name,lot_cards,price,photos,seller_id').eq('game', game).eq('lot', true)).eq('status', 'active').gt('quantity', 0).contains('lot_items', [name]).order('price').limit(10));
+        return compat('r10', () => compat('lot_kind', () => get(b => b.is('lot_kind', null)), () => get(b => b)), () => [])
           .catch(soft([], 'lots with this card'));
       },
       async listing(id) {
         const get = f => q(sb.from('listings').select('*, seller:profiles(' + f + ')').eq(String(id).startsWith('lot:') ? 'card_key' : 'id', String(id).startsWith('lot:') ? String(id) : +id).limit(1).maybeSingle());
         return compat('r10', () => get('username,country,pro,pickup,pickup_info'), () => get('username,country'));
       },
-      async addLot(r) { const row = { ...cleanLot(r), seller_id: uid() }; return compat('r10', () => q(sb.from('listings').insert(row).select().single()), () => fail('Lots start with the next site update')) },
+      async addLot(r) {
+        const row = { ...cleanLot(r), seller_id: uid() }, put = () => q(sb.from('listings').insert(row).select().single());
+        if (row.lot_kind) return compat('lot_kind', put, () => fail('Boxes and packs start with the next site update'));
+        return compat('r10', put, () => fail('Lots start with the next site update'));
+      },
+      // what a printing sold for here in the last 90 days: {n, copies, avg, last: [{day, price, qty, condition, language, foil}]}; null: not available yet
+      async soldPrices(game, key) { return compat('sold_prices', () => q(sb.rpc('sold_prices', { p_game: game, p_key: key })), () => null) },
       /* browse categories */
       /* owner dashboard: only accounts in the admins table (the database refuses everyone else) */
       async isAdmin() { if (!me) return false; return !!(await compat('admins', () => q(sb.rpc('is_admin')), () => false).catch(soft(false, 'admin status'))) },
@@ -624,11 +641,11 @@
       const by = new Map(); ls.filter(l => l.status === 'active' && l.quantity > 0).forEach(l => { if (!by.has(l.seller_id)) by.set(l.seller_id, []); by.get(l.seller_id).push(l) });
       for (const [sid, xs] of by) {
         if (away(sid)) continue; const u = db.users.find(x => x.id === sid); if (!u) continue; const link = 'seller/' + u.username;
-        const say = (n, names) => [u.username + (n === 1 ? ' listed a new card' : ' listed ' + n + ' new cards'), names.slice(0, 3).join(', ') + (n > 3 ? ' …' : '')];
+        const say = (n, names, box) => [u.username + (n === 1 ? ' listed a new ' + (box ? 'item' : 'card') : ' listed ' + n + ' new ' + (box ? 'items' : 'cards')), names.slice(0, 3).join(', ') + (n > 3 ? ' …' : '')];
         for (const f of (db.follows || []).filter(f => f.seller_id === sid)) {
           const open = (db.notes || []).find(n => n.user_id === f.user_id && n.kind === 'follow' && n.link === link && !n.read_at);
-          if (open) { const since = db.listings.filter(l => l.seller_id === sid && l.status === 'active' && l.created_at >= open.created_at).sort((a, b) => b.id - a.id); [open.title, open.body] = say(since.length, since.map(l => l.card_name)) }
-          else { const r = [...xs].sort((a, b) => b.id - a.id); const [t, b] = say(r.length, r.map(l => l.card_name)); note(f.user_id, 'follow', null, t, b, link) }
+          if (open) { const since = db.listings.filter(l => l.seller_id === sid && l.status === 'active' && l.created_at >= open.created_at).sort((a, b) => b.id - a.id); [open.title, open.body] = say(since.length, since.map(l => l.card_name), since.some(l => l.lot_kind)) }
+          else { const r = [...xs].sort((a, b) => b.id - a.id); const [t, b] = say(r.length, r.map(l => l.card_name), r.some(l => l.lot_kind)); note(f.user_id, 'follow', null, t, b, link) }
         }
       }
     }
@@ -687,7 +704,7 @@
     }
     function probNote(p, to, title) {
       const ps = parcel(p.order_id), q = ps.reduce((a, x) => a + x.quantity, 0);
-      note(to, 'order', p.order_id, title + ': ' + (ps.length === 1 ? q + '× ' + ps[0].card_name : q + ' cards'), `Order #${p.order_id} · Refund ${eur(p.refund ?? p.want)}`, to === p.buyer_id ? 'account/purchases' : 'orders');
+      note(to, 'order', p.order_id, title + ': ' + (ps.length === 1 ? q + '× ' + ps[0].card_name : q + (ps.some(x => x.lot_kind) ? ' items' : ' cards')), `Order #${p.order_id} · Refund ${eur(p.refund ?? p.want)}`, to === p.buyer_id ? 'account/purchases' : 'orders');
     }
     const save = () => { try { localStorage.setItem(DB, JSON.stringify(db)) } catch (e) { fail('This browser is out of storage') } };
     let me = null, cb = () => { };
@@ -759,8 +776,18 @@
       async removeEvent(id) { fresh(); db.events = (db.events || []).filter(e => !(e.id === id && e.seller_id === uid())); save() },
       async buyPrefs() { fresh(); const me_ = me && me.id; return me_ ? ((db.buyPrefs || {})[me_] || null) : null },
       async saveBuyPrefs(p) { const prefs = cleanPrefs(p); fresh(); db.buyPrefs = db.buyPrefs || {}; db.buyPrefs[uid()] = prefs; save(); return prefs },
-      async lots(game) { fresh(); return db.listings.filter(l => l.lot && l.game === game && vis(l) && l.quantity > 0).sort((a, b) => b.id - a.id).slice(0, 200).map(l => ({ ...l, seller: prof(l.seller_id) })) },
-      async lotsWith(game, name) { fresh(); return db.listings.filter(l => l.lot && l.game === game && vis(l) && l.quantity > 0 && (l.lot_items || []).includes(name)).sort((a, b) => a.price - b.price).slice(0, 10) },
+      async _lots(game, sealed) { fresh(); return db.listings.filter(l => l.lot && !!l.lot_kind === sealed && l.game === game && vis(l) && l.quantity > 0).sort((a, b) => b.id - a.id).slice(0, 200).map(l => ({ ...l, seller: prof(l.seller_id) })) },
+      async lots(game) { return api._lots(game, false) },
+      async sealed(game) { return api._lots(game, true) },
+      // the same as sold_prices in schema.sql
+      async soldPrices(game, key) {
+        fresh(); const ks = new Set(withOld(game, [newKey(game, key)])), t = Date.now() - 90 * 864e5;
+        const s = db.orders.filter(o => o.game === game && ks.has(o.card_key) && ['shipped', 'received'].includes(o.status) && !o.lot && !(o.refunded > 0) && !o.signed && !o.altered && Date.parse(o.created_at) > t)
+          .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id), copies = s.reduce((a, o) => a + o.quantity, 0);
+        return { n: s.length, copies, avg: s.length >= 3 && new Set(s.map(o => o.buyer_id)).size >= 3 ? +(s.reduce((a, o) => a + o.unit_price * o.quantity, 0) / copies).toFixed(2) : null,
+          last: s.slice(0, 10).map(o => ({ day: o.created_at.slice(0, 10), price: o.unit_price, qty: o.quantity, condition: o.condition, language: o.language, foil: !!o.foil })) };
+      },
+      async lotsWith(game, name) { fresh(); return db.listings.filter(l => l.lot && !l.lot_kind && l.game === game && vis(l) && l.quantity > 0 && (l.lot_items || []).includes(name)).sort((a, b) => a.price - b.price).slice(0, 10) },
       async listing(id) { fresh(); const l = db.listings.find(x => (String(id).startsWith('lot:') ? x.card_key === id : x.id === +id) && (vis(x) || (me && x.seller_id === me.id))); return l ? { ...l, seller: prof(l.seller_id) } : null },
       async addLot(r) {
         const row = cleanLot(r); checkPhotos(row.photos); fresh();
@@ -886,12 +913,12 @@
         const wish = [...hits.values()].sort((a, b) => b.price - a.price), shops = [];
         for (const f of (db.follows || []).filter(f => f.user_id === me_)) {
           const n = db.listings.filter(l => l.seller_id === f.seller_id && l.status === 'active' && l.created_at > wk).length, u = db.users.find(x => x.id === f.seller_id);
-          if (n && u && !away(u.id)) shops.push({ username: u.username, n });
+          if (n && u && !away(u.id)) shops.push({ username: u.username, n, ...(db.listings.some(l => l.seller_id === f.seller_id && l.status === 'active' && l.created_at > wk && l.lot_kind) ? { sealed: true } : {}) });
         }
         shops.sort((a, b) => b.n - a.n);
         const mine = db.orders.filter(o => o.seller_id === me_), wkO = mine.filter(o => o.created_at > wk && ['placed', 'shipped', 'received'].includes(o.status));
         const parcels = os => new Set(os.map(o => o.ship_group || o.id)).size;
-        const sales = wkO.length ? { orders: parcels(wkO), cards: wkO.reduce((a, o) => a + o.quantity, 0), amount: +wkO.reduce((a, o) => a + o.total, 0).toFixed(2) } : undefined;
+        const sales = wkO.length ? { orders: parcels(wkO), cards: wkO.reduce((a, o) => a + o.quantity, 0), amount: +wkO.reduce((a, o) => a + o.total, 0).toFixed(2), ...(wkO.some(o => o.lot_kind) ? { sealed: true } : {}) } : undefined;
         const to_ship = parcels(mine.filter(o => o.status === 'placed')), offers = (db.bids || []).filter(b => b.seller_id === me_ && b.status === 'pending' && Date.parse(b.expires_at) > Date.now()).length;
         if (!wish.length && !shops.length && !sales && !to_ship && !offers) return null;
         return { wish: wish.slice(0, 6), wish_total: wish.length, shops: shops.slice(0, 5), ...(sales ? { sales } : {}), to_ship, offers };
@@ -1004,7 +1031,7 @@
           if (it.offer_id) {
             const b = (db.bids || []).find(x => x.id === +it.offer_id);
             if (!b || b.buyer_id !== me_ || b.listing_id !== l.id || b.status !== 'accepted' || Date.parse(b.expires_at) < Date.now()) fail(`Your accepted offer for ${l.card_name} has expired or was used`);
-            if (q !== b.quantity) fail(`Your offer for ${l.card_name} is for ${b.quantity} cards`);
+            if (q !== b.quantity) fail(`Your offer for ${l.card_name} is for ${b.quantity} ${l.lot_kind ? 'items' : 'cards'}`);
             p = b.price;
           }
           unit.set(it, p);
@@ -1038,7 +1065,7 @@
           const l = db.listings.find(x => x.id === +it.listing_id), q = +it.qty, p = unit.get(it), pl = plan.get(l.seller_id);
           l.quantity -= q;
           if (it.offer_id) { const b = db.bids.find(x => x.id === +it.offer_id); b.status = 'used'; b.decided_at = b.decided_at || now() }
-          const o = { id: db.seq++, buyer_id: me_, seller_id: l.seller_id, listing_id: l.id, ...pick(l, [...CARD_FIELDS, 'condition', 'language', 'foil']), first_ed: !!l.first_ed, signed: !!l.signed, altered: !!l.altered, lot: !!l.lot, lot_cards: l.lot_cards || null, pickup: pk.has(l.seller_id), ship_address: shipAddr, refunded: 0, unit_price: p, quantity: q, total: +(p * q).toFixed(2), offer_id: it.offer_id ? +it.offer_id : null, status: 'placed', shipping: 0, ship_method: null, ship_tracked: false, ship_untracked_ok: false, ship_group: grp.get(l.seller_id), ship_to: dest, created_at: now(), updated_at: now() };
+          const o = { id: db.seq++, buyer_id: me_, seller_id: l.seller_id, listing_id: l.id, ...pick(l, [...CARD_FIELDS, 'condition', 'language', 'foil']), first_ed: !!l.first_ed, signed: !!l.signed, altered: !!l.altered, lot: !!l.lot, lot_cards: l.lot_cards || null, lot_kind: l.lot_kind || null, pickup: pk.has(l.seller_id), ship_address: shipAddr, refunded: 0, unit_price: p, quantity: q, total: +(p * q).toFixed(2), offer_id: it.offer_id ? +it.offer_id : null, status: 'placed', shipping: 0, ship_method: null, ship_tracked: false, ship_untracked_ok: false, ship_group: grp.get(l.seller_id), ship_to: dest, created_at: now(), updated_at: now() };
           db.orders.push(o); ids.push(o.id); amount += o.total;
           if (!first.has(l.seller_id)) { first.add(l.seller_id); o.shipping = pl.cost; shipping += pl.cost }
           orderNote(o, me_);
@@ -1053,7 +1080,7 @@
         if (away(l.seller_id)) fail('This seller is on holiday');
         if (blockedDemo(me_, l.seller_id)) fail('This seller does not take offers from you');
         if (l.seller_id === me_) fail('That is your own listing');
-        if (!(Number.isInteger(qty) && qty >= 1 && qty <= l.quantity)) fail(`Choose 1 to ${l.quantity} cards`);
+        if (!(Number.isInteger(qty) && qty >= 1 && qty <= l.quantity)) fail(`Choose 1 to ${l.quantity}${l.lot_kind ? '' : ' cards'}`);
         if (!(pr >= 0.02)) fail('Offer at least €0.02 a card');
         if (pr >= l.price) fail('Offer less than the asking price, or buy it now');
         db.bids = db.bids || [];

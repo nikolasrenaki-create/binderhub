@@ -192,6 +192,13 @@ create index if not exists listings_lots on public.listings (game, created_at de
 create index if not exists listings_lot_items on public.listings using gin (lot_items) where lot;
 alter table public.orders add column if not exists lot boolean not null default false;
 alter table public.orders add column if not exists lot_cards int;
+-- sealed products (boxes and packs) are lots with a kind; an ordinary lot has none. Their lot_cards is only the
+-- postage weight (2 g a card), never a number of cards to show
+alter table public.listings add column if not exists lot_kind text check (lot_kind is null or lot_kind in ('pack', 'box', 'deck', 'tin', 'other'));
+alter table public.listings drop constraint if exists listings_lot_kind_ok;
+alter table public.listings add constraint listings_lot_kind_ok check (lot_kind is null or (lot and lot_cards <= 1000));
+create index if not exists listings_sealed on public.listings (game, created_at desc) where lot_kind is not null and status = 'active';
+alter table public.orders add column if not exists lot_kind text;
 -- store pickup (professional sellers only): the buyer collects the parcel, no postage
 alter table public.orders add column if not exists pickup boolean not null default false;
 
@@ -1097,7 +1104,7 @@ begin
       if not found or bid.buyer_id <> p_user or bid.listing_id <> l.id or bid.status <> 'accepted' or bid.expires_at < now() then
         raise exception 'Your accepted offer for % has expired or was used', l.card_name using errcode = 'BH409';
       end if;
-      if q <> bid.quantity then raise exception 'Your offer for % is for % cards', l.card_name, bid.quantity using errcode = 'BH422'; end if;
+      if q <> bid.quantity then raise exception 'Your offer for % is for % %', l.card_name, bid.quantity, case when l.lot_kind is null then 'cards' else 'items' end using errcode = 'BH422'; end if;
       unit := bid.price;
       update public.offers set status = 'used', decided_at = coalesce(decided_at, now()) where id = bid.id;
     end if;
@@ -1127,16 +1134,18 @@ begin
     update public.listings set quantity = quantity - q where id = l.id;
     insert into public.orders (buyer_id, seller_id, listing_id, game, card_key, card_name, set_code, set_name, number, version,
       condition, language, foil, unit_price, quantity, total, status, payment_id, fee, ship_group, ship_to, offer_id,
-      ship_address, first_ed, signed, altered, lot, lot_cards, pickup)
+      ship_address, first_ed, signed, altered, lot, lot_cards, lot_kind, pickup)
     values (p_user, l.seller_id, l.id, l.game, l.card_key, l.card_name, l.set_code, l.set_name, l.number, l.version,
       l.condition, l.language, l.foil, unit, q, unit * q, p_status, p_payment,
       round(unit * q * greatest(coalesce(p_fee_percent, 0), 0) / 100, 2), grp, dest, bid.id,
-      addr, l.first_ed, l.signed, l.altered, l.lot, l.lot_cards, coalesce((pk ->> l.seller_id::text)::boolean, false))
+      addr, l.first_ed, l.signed, l.altered, l.lot, l.lot_cards, l.lot_kind, coalesce((pk ->> l.seller_id::text)::boolean, false))
     returning * into o;
     ids := ids || to_jsonb(o.id);
     amount := amount + o.total;
     lines := lines || jsonb_build_object('order_id', o.id, 'name', o.card_name,
-      'description', concat_ws(' · ', case when o.lot then 'Lot of ' || o.lot_cards || ' cards' end, o.set_name, o.number, o.condition, o.language, case when o.foil then 'Foil' end),
+      'description', concat_ws(' · ', case when o.lot_kind = 'other' then 'Sealed product' when o.lot_kind is not null then initcap(o.lot_kind)
+                                    when o.lot then 'Lot of ' || o.lot_cards || ' cards' end,
+                               o.set_name, o.number, case when o.lot_kind is null then o.condition end, o.language, case when o.foil then 'Foil' end),
       'qty', q, 'unit_cents', round(o.unit_price * 100)::int);
   end loop;
   -- one parcel per seller: postage for the whole box, less what was already paid for it when cards were added to an open parcel
@@ -1257,6 +1266,34 @@ language sql stable set search_path = public as $$
 $$;
 revoke all on function public.offer_index(text) from public;
 grant execute on function public.offer_index(text) to anon, authenticated;
+
+-- ---------- prices from real sales ----------
+-- What one printing sold for on this site in the last 90 days: parcels sent or received, nothing refunded, no lots,
+-- no signed or altered copies; the price of a copy without postage. Days only: no names, order numbers or times.
+-- The average needs 3 sales from 3 different buyers, so one person cannot set a price. Orders keep the key they were
+-- sold under, so retired keys are followed through card_key_aliases (made further down).
+create index if not exists orders_card on public.orders (game, card_key, created_at desc) where status in ('shipped', 'received') and not lot;
+create or replace function public.sold_prices(p_game text, p_key text) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare k text; ks text[]; r jsonb;
+begin
+  k := coalesce((select a.new_key from public.card_key_aliases a where a.game = p_game and a.old_key = p_key), p_key);
+  ks := array(select a.old_key from public.card_key_aliases a where a.game = p_game and a.new_key = k) || k;
+  with s as (
+    select o.id, o.buyer_id, o.created_at, o.unit_price, o.quantity, o.condition, o.language, o.foil from public.orders o
+    where o.game = p_game and o.card_key = any (ks) and o.status in ('shipped', 'received') and not o.lot
+      and o.refunded = 0 and o.payout not in ('refunding', 'refunded') and not o.signed and not o.altered
+      and o.created_at > now() - interval '90 days')
+  select jsonb_build_object('n', count(*), 'copies', coalesce(sum(s.quantity), 0),
+    'avg', case when count(*) >= 3 and count(distinct s.buyer_id) >= 3 then round(sum(s.unit_price * s.quantity) / sum(s.quantity), 2) end,
+    'last', (select coalesce(jsonb_agg(jsonb_build_object('day', to_char(x.created_at at time zone 'UTC', 'YYYY-MM-DD'), 'price', x.unit_price,
+               'qty', x.quantity, 'condition', x.condition, 'language', x.language, 'foil', x.foil) order by x.created_at desc, x.id desc), '[]')
+             from (select * from s s2 order by s2.created_at desc, s2.id desc limit 10) x))
+  into r from s;
+  return r;
+end $$;
+revoke all on function public.sold_prices(text, text) from public;
+grant execute on function public.sold_prices(text, text) to anon, authenticated;
 
 -- ---------- owner dashboard ----------
 -- Who may see site-wide numbers. Nobody can add themselves from the site: there is no insert policy.
@@ -1524,7 +1561,7 @@ begin
   if public.seller_away(l.seller_id) then raise exception 'This seller is on holiday'; end if;
   if l.seller_id = me then raise exception 'That is your own listing'; end if;
   if public.blocked_between(me, l.seller_id) then raise exception 'This seller does not take offers from you'; end if;
-  if p_qty is null or p_qty < 1 or p_qty > l.quantity then raise exception 'Choose 1 to % cards', l.quantity; end if;
+  if p_qty is null or p_qty < 1 or p_qty > l.quantity then raise exception 'Choose 1 to %', l.quantity || case when l.lot_kind is null then ' cards' else '' end; end if;
   if pr is null or pr < 0.02 then raise exception 'Offer at least €0.02 a card'; end if;
   if pr >= l.price then raise exception 'Offer less than the asking price, or buy it now'; end if;
   if (select count(*) from public.offers where buyer_id = me and status = 'pending' and expires_at > now()) >= 30 then
@@ -1618,7 +1655,7 @@ grant execute on function public.follower_count(uuid) to anon, authenticated;
 -- new listings: one notification per follower and shop, kept up to date until it is read or emailed
 create or replace function public.notify_followers() returns trigger
 language plpgsql security definer set search_path = public as $$
-declare r record; n_id bigint; since timestamptz; cnt int; names text;
+declare r record; n_id bigint; since timestamptz; cnt int; names text; box boolean;
 begin
   for r in select nw.seller_id, max(p.username) as username from nw join public.profiles p on p.id = nw.seller_id
            where nw.status = 'active' and nw.quantity > 0 group by nw.seller_id loop
@@ -1627,17 +1664,17 @@ begin
     for n_id, since in select n.id, n.created_at from public.notifications n join public.follows f on f.user_id = n.user_id
                where f.seller_id = r.seller_id and n.kind = 'follow' and n.link = 'seller/' || r.username
                  and n.read_at is null and n.emailed_at is null loop
-      select count(*), string_agg(card_name, ', ' order by id desc) filter (where rn <= 3) into cnt, names
-        from (select id, card_name, row_number() over (order by id desc) as rn from public.listings
+      select count(*), string_agg(card_name, ', ' order by id desc) filter (where rn <= 3), bool_or(lot_kind is not null) into cnt, names, box
+        from (select id, card_name, lot_kind, row_number() over (order by id desc) as rn from public.listings
               where seller_id = r.seller_id and status = 'active' and created_at >= since) x;
-      update public.notifications set title = r.username || case when cnt = 1 then ' listed a new card' else ' listed ' || cnt || ' new cards' end,
+      update public.notifications set title = r.username || case when cnt = 1 then ' listed a new ' || case when box then 'item' else 'card' end else ' listed ' || cnt || case when box then ' new items' else ' new cards' end end,
         body = names || case when cnt > 3 then ' …' else '' end where id = n_id;
     end loop;
     -- the rest of the followers: a new one
-    select count(*), string_agg(card_name, ', ' order by id desc) filter (where rn <= 3) into cnt, names
-      from (select id, card_name, row_number() over (order by id desc) as rn from nw where seller_id = r.seller_id and status = 'active' and quantity > 0) x;
+    select count(*), string_agg(card_name, ', ' order by id desc) filter (where rn <= 3), bool_or(lot_kind is not null) into cnt, names, box
+      from (select id, card_name, lot_kind, row_number() over (order by id desc) as rn from nw where seller_id = r.seller_id and status = 'active' and quantity > 0) x;
     insert into public.notifications (user_id, kind, title, body, link)
-    select f.user_id, 'follow', r.username || case when cnt = 1 then ' listed a new card' else ' listed ' || cnt || ' new cards' end,
+    select f.user_id, 'follow', r.username || case when cnt = 1 then ' listed a new ' || case when box then 'item' else 'card' end else ' listed ' || cnt || case when box then ' new items' else ' new cards' end end,
            names || case when cnt > 3 then ' …' else '' end, 'seller/' || r.username
     from public.follows f
     where f.seller_id = r.seller_id and not exists (select 1 from public.notifications n where n.user_id = f.user_id and n.kind = 'follow'
@@ -1837,14 +1874,14 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public._parcel(bigint) from public, anon, authenticated;
 
--- what a problem is about, for the other side's notification: "2× Dark Magician" or "5 cards"
+-- what a problem is about, for the other side's notification: "2× Dark Magician", "5 cards", or "5 items" with a sealed product
 create or replace function public._problem_note(p public.order_problems, p_to uuid, p_title text)
 returns void language plpgsql security definer set search_path = public as $$
-declare n int; nm text; q int;
+declare n int; nm text; q int; box boolean;
 begin
-  select count(*), sum(quantity), min(card_name) into n, q, nm from public._parcel(p.order_id);
+  select count(*), sum(quantity), min(card_name), bool_or(lot_kind is not null) into n, q, nm, box from public._parcel(p.order_id);
   insert into public.notifications (user_id, kind, ref, title, body, link)
-  values (p_to, 'order', p.order_id, p_title || ': ' || case when n = 1 then q || '× ' || nm else q || ' cards' end,
+  values (p_to, 'order', p.order_id, p_title || ': ' || case when n = 1 then q || '× ' || nm else q || case when box then ' items' else ' cards' end end,
           format('Order #%s · Refund €%s', p.order_id, to_char(coalesce(p.refund, p.want), 'FM999999990.00')),
           case when p_to = p.buyer_id then 'account/purchases' else 'orders' end);
 end $$;
@@ -2108,12 +2145,13 @@ begin
     from fits f group by f.game, f.wish_key, f.card_name)
   select (select coalesce(jsonb_agg(to_jsonb(h) order by h.price desc), '[]') from (select * from hits order by price desc limit 6) h),
          (select count(*) from hits) into wish, wn;
-  select coalesce(jsonb_agg(jsonb_build_object('username', x.username, 'n', x.n) order by x.n desc), '[]') into shops from (
-    select p.username, count(*) as n from public.follows f join public.listings l on l.seller_id = f.seller_id
+  select coalesce(jsonb_agg(jsonb_build_object('username', x.username, 'n', x.n, 'sealed', x.sealed) order by x.n desc), '[]') into shops from (
+    select p.username, count(*) as n, nullif(bool_or(l.lot_kind is not null), false) as sealed from public.follows f join public.listings l on l.seller_id = f.seller_id
       join public.profiles p on p.id = f.seller_id
     where f.user_id = p_user and l.status = 'active' and l.created_at > now() - interval '7 days' and not public.seller_away(f.seller_id)
     group by p.username order by count(*) desc limit 5) x;
-  select case when count(*) > 0 then jsonb_build_object('orders', count(distinct coalesce(ship_group::text, id::text)), 'cards', sum(quantity), 'amount', sum(total)) end
+  select case when count(*) > 0 then jsonb_build_object('orders', count(distinct coalesce(ship_group::text, id::text)), 'cards', sum(quantity), 'amount', sum(total),
+                                                                 'sealed', nullif(bool_or(lot_kind is not null), false)) end
     into sales from public.orders where seller_id = p_user and created_at > now() - interval '7 days' and status in ('placed', 'shipped', 'received');
   select count(distinct coalesce(ship_group::text, id::text)) into ship from public.orders where seller_id = p_user and status = 'placed';
   select count(*) into offs from public.offers where seller_id = p_user and status = 'pending' and expires_at > now();
