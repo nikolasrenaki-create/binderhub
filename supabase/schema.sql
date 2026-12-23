@@ -63,6 +63,14 @@ create table if not exists public.wishlist (
   created_at timestamptz not null default now(),
   primary key (user_id, game, card_key)
 );
+-- each wish has its own options (see wish_fits): any printing of the card, how many, worst condition, language.
+-- card_key stays the printing the member picked, also when any printing will do
+alter table public.wishlist add column if not exists any_print boolean not null default false;
+alter table public.wishlist add column if not exists qty int not null default 1 check (qty between 1 and 99);
+alter table public.wishlist add column if not exists min_cond text check (min_cond is null or min_cond in ('MT', 'NM', 'EX', 'GD', 'LP', 'PL', 'PO'));
+alter table public.wishlist add column if not exists lang text check (lang is null or length(lang) <= 10);
+create index if not exists wishlist_card on public.wishlist (game, card_key);
+create index if not exists wishlist_any_print on public.wishlist (game, card_name) where any_print;
 
 -- ---------- orders: one row per purchased listing ----------
 create table if not exists public.orders (
@@ -632,20 +640,21 @@ revoke insert, update, delete on public.notifications from anon, authenticated;
 grant update (read_at) on public.notifications to authenticated;
 grant delete on public.notifications to authenticated;
 
--- a listing goes on sale, gets cheaper, or comes back in stock: tell everyone who wants it at that price (once a day per listing)
+-- a listing goes on sale, gets cheaper, or comes back in stock: tell everyone whose wish it fits (wish_fits), once a day
+-- per listing. "distinct": a member with two wishes that fit (this printing, and any printing) gets one alert
 create or replace function public.notify_wishlist() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
   if new.status <> 'active' or new.quantity < 1 or public.seller_away(new.seller_id) then return new; end if;
   if tg_op = 'UPDATE' and not (new.price < old.price or old.quantity < 1 or old.status <> 'active') then return new; end if;
   insert into public.notifications (user_id, kind, ref, title, body, link)
-  select w.user_id, 'wish', new.id, new.card_name || ' is for sale',
+  select distinct w.user_id, 'wish', new.id, new.card_name || ' is for sale',
          format('%s× %s %s at €%s', new.quantity, new.condition, new.language, to_char(new.price, 'FM999990.00'))
            || coalesce(' · ' || new.set_name, ''),
          'card:' || new.game || '|' || new.card_key
   from public.wishlist w
-  where w.game = new.game and w.card_key = new.card_key and w.user_id <> new.seller_id
-    and (w.max_price is null or new.price <= w.max_price)
+  where w.game = new.game and (w.card_key = new.card_key or (w.any_print and w.card_name = new.card_name))
+    and public.wish_fits(w, new)
     and not exists (select 1 from public.notifications n where n.user_id = w.user_id and n.kind = 'wish'
                     and n.ref = new.id and n.created_at > now() - interval '1 day');
   return new;
@@ -2074,7 +2083,7 @@ grant execute on function public.issue_invoice(bigint) to authenticated;
 
 -- =====================================================================
 -- Weekly email: what happened this week for each member, sent once a week by supabase/functions/mail (POST /mail/digest).
--- Wishlist cards newly for sale (within the alert price, if set), shops followed that listed cards, and for sellers
+-- Wishlist cards newly for sale (that fit the wish, see wish_fits; each listing is counted once), shops followed that listed cards, and for sellers
 -- their orders, parcels to send and offers waiting. Nothing to say: no email.
 -- =====================================================================
 alter table public.notify_prefs add column if not exists email_digest boolean not null default true;
@@ -2084,13 +2093,18 @@ create or replace function public._digest(p_user uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare wish jsonb; wn int; shops jsonb; sales jsonb; ship int; offs int;
 begin
-  with hits as (
-    select w.game, w.card_key, w.card_name, min(l.price) as price, count(*) as n, min(l.set_name) as set_name
-    from public.wishlist w join public.listings l on l.game = w.game and l.card_key = w.card_key
-    where w.user_id = p_user and l.seller_id <> p_user and l.status = 'active' and l.quantity > 0
-      and l.created_at > now() - interval '7 days' and (w.max_price is null or l.price <= w.max_price)
-      and not public.seller_away(l.seller_id)
-    group by w.game, w.card_key, w.card_name)
+  with fits as (   -- each listing under one wish: the one for exactly this printing first
+    select distinct on (l.id) w.game, w.card_key as wish_key, w.card_name, l.id, l.card_key, l.price, l.set_name
+    from public.wishlist w cross join lateral (
+      select * from public.listings x where x.game = w.game and x.status = 'active' and x.quantity > 0
+        and (x.card_key = w.card_key or (w.any_print and x.card_name = w.card_name))
+        and x.created_at > now() - interval '7 days') l
+    where w.user_id = p_user and public.wish_fits(w, l)
+    order by l.id, (l.card_key = w.card_key) desc, w.created_at, w.card_key),
+  hits as (        -- the email names and links the cheapest listing's printing
+    select f.game, (array_agg(f.card_key order by f.price, f.id))[1] as card_key, f.card_name, min(f.price) as price, count(*) as n,
+           (array_agg(f.set_name order by f.price, f.id))[1] as set_name
+    from fits f group by f.game, f.wish_key, f.card_name)
   select (select coalesce(jsonb_agg(to_jsonb(h) order by h.price desc), '[]') from (select * from hits order by price desc limit 6) h),
          (select count(*) from hits) into wish, wn;
   select coalesce(jsonb_agg(jsonb_build_object('username', x.username, 'n', x.n) order by x.n desc), '[]') into shops from (
@@ -2398,6 +2412,36 @@ create or replace function public.cond_rank(c text) returns int language sql imm
   select array_position(array['MT', 'NM', 'EX', 'GD', 'LP', 'PL', 'PO'], c);
 $$;
 
+-- Does this listing fit this wish? The one rule behind the wishlist's alerts, weekly email and offers.
+-- p_any_price: ignore the wish's price limit. A lot is never "any printing" of a card.
+create or replace function public.wish_fits(w public.wishlist, l public.listings, p_any_price boolean default false)
+returns boolean language sql stable set search_path = public as $$
+  select l.game = w.game and (l.card_key = w.card_key or (w.any_print and l.card_name = w.card_name and not l.lot))
+    and l.status = 'active' and l.quantity > 0 and l.seller_id <> w.user_id
+    and (w.min_cond is null or public.cond_rank(l.condition) <= public.cond_rank(w.min_cond))
+    and (w.lang is null or l.language = w.lang)
+    and (p_any_price or w.max_price is null or l.price <= w.max_price)
+    and not public.seller_away(l.seller_id) and not public.blocked_between(w.user_id, l.seller_id);
+$$;
+revoke all on function public.wish_fits(public.wishlist, public.listings, boolean) from public, anon, authenticated;
+
+-- the signed-in member's wishes that have offers: the lowest price that fits, how many offers fit, and the lowest
+-- price when the price limit is ignored ("from €8, over your €5")
+create or replace function public.wish_offers()
+returns table (game text, card_key text, min numeric, n int, low numeric)
+language sql stable security definer set search_path = public as $$
+  select w.game, w.card_key, x.min, x.n, x.low
+  from public.wishlist w cross join lateral (
+    select min(l.price) filter (where w.max_price is null or l.price <= w.max_price) as min,
+           (count(*) filter (where w.max_price is null or l.price <= w.max_price))::int as n, min(l.price) as low
+    from public.listings l
+    where l.game = w.game and l.status = 'active' and l.quantity > 0
+      and (l.card_key = w.card_key or (w.any_print and l.card_name = w.card_name)) and public.wish_fits(w, l, true)) x
+  where w.user_id = auth.uid() and x.low is not null;
+$$;
+revoke all on function public.wish_offers() from public, anon;
+grant execute on function public.wish_offers() to authenticated;
+
 create or replace function public.notify_searches() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
@@ -2633,14 +2677,16 @@ begin
     from public.card_key_aliases a
    where a.new_key is not null and o.game = a.game and o.card_key = a.old_key;
   get diagnostics n = row_count; moved_from := 'offers'; rows_moved := n; return next;
-  -- a member who already wishes for the new printing keeps that row (and the lower price limit of the two)
+  -- a member who already wishes for the new printing keeps that row, with the lower price limit and the higher
+  -- quantity of the two; options it leaves open are taken from the other wish
   insert into public.card_key_moves (tbl, new_key, before)
     select distinct 'wishlist_update', a.new_key, to_jsonb(w)
       from public.wishlist w join public.card_key_aliases a on a.new_key is not null and w.game = a.game and w.card_key = a.new_key
-      join public.wishlist o on o.user_id = w.user_id and o.game = a.game and o.card_key = a.old_key and o.max_price is not null;
-  update public.wishlist w set max_price = least(w.max_price, o.max_price)
+      join public.wishlist o on o.user_id = w.user_id and o.game = a.game and o.card_key = a.old_key;
+  update public.wishlist w set max_price = least(w.max_price, o.max_price), any_print = w.any_print or o.any_print,
+         qty = greatest(w.qty, o.qty), min_cond = coalesce(w.min_cond, o.min_cond), lang = coalesce(w.lang, o.lang)
     from public.wishlist o join public.card_key_aliases a on a.game = o.game and a.old_key = o.card_key and a.new_key is not null
-   where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key and o.max_price is not null;
+   where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key;
   insert into public.card_key_moves (tbl, new_key, before)
     select 'wishlist_delete', a.new_key, to_jsonb(o)
       from public.wishlist o join public.card_key_aliases a on a.new_key is not null and o.game = a.game and o.card_key = a.old_key
