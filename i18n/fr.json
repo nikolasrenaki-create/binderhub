@@ -1687,5 +1687,14 @@
 "New this week": "Nouveau cette semaine",
 "Latest set": "Dernière extension",
 "Coming soon": "Bientôt disponible",
-"All printings": "Toutes les versions imprimées"
+"All printings": "Toutes les versions imprimées",
+"This printing": "Cette version",
+"How many": "Combien",
+"Find the cheapest sellers": "Trouver les vendeurs les moins chers",
+"Within your price": "Dans votre budget",
+"Above your price": "Au-dessus de votre prix",
+"No offer fits your options": "Aucune offre ne correspond à vos options",
+"Choose {0} to {1} copies": "Choisissez de {0} à {1} exemplaires",
+"Write a price, or leave it empty": "Indiquez un prix ou laissez le champ vide",
+"up to {0}": "jusqu’à {0}"
 }
