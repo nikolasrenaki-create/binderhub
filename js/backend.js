@@ -88,6 +88,18 @@
     return { game: s.game, q: q_, names: [...new Set((s.names || []).filter(n => n && n.length <= 200))].slice(0, 30), set_code: s.set_code || null, max_price: max,
       min_cond: s.min_cond || null, lang: s.lang || null, first_ed: !!s.first_ed };
   };
+  /* wishlist options: the same rules as public.wishlist in schema.sql. Fields left out stay as they are; '' or null clears one */
+  const WISH_OPTS = { any_print: false, qty: 1, min_cond: null, lang: null }, WISH_KEYS = Object.keys(WISH_OPTS);
+  const CONDS = ['MT', 'NM', 'EX', 'GD', 'LP', 'PL', 'PO'];
+  const cleanWish = p => {
+    const o = pick(p, WISH_KEYS);
+    if (o.any_print !== undefined && typeof o.any_print !== 'boolean') fail('Any printing is yes or no');
+    if (o.qty !== undefined && !(Number.isInteger(o.qty = +o.qty) && o.qty >= 1 && o.qty <= 99)) fail('Choose a quantity from 1 to 99');
+    if (o.min_cond !== undefined && (o.min_cond = o.min_cond || null) && !CONDS.includes(o.min_cond)) fail('Choose a condition');
+    if (o.lang !== undefined && (o.lang = o.lang || null) && !(typeof o.lang === 'string' && o.lang.length <= 10)) fail('Choose a language from the list');
+    return o;
+  };
+  const wishRow = w => ({ ...WISH_OPTS, ...w });
   const checkCode = c => { c = String(c || '').replace(/\s/g, ''); if (!/^\d{6}$/.test(c)) fail('Type the 6-digit code from your app'); return c };
   const checkMsg = t => { t = (t || '').trim(); if (!t) fail('Write a message first'); if (t.length > 1000) fail('Keep a message under 1,000 characters'); return t };
   // special copies: first edition, signed, altered (sent only when set, so an older database still takes plain listings)
@@ -431,9 +443,21 @@
       /* invoices: one per parcel, made the first time either side opens it */
       async invoice(orderId) { return compat('invoices', () => q(sb.rpc('issue_invoice', { p_order: +orderId })), () => fail('Invoices start with the next site update')) },
       async removeListing(id) { await q(sb.from('listings').update({ status: 'removed' }).eq('id', id)) },
-      async wishlist() { return q(sb.from('wishlist').select('*').eq('user_id', uid()).order('created_at', { ascending: false })) },
-      async addWish(r) { await q(sb.from('wishlist').upsert({ ...pick(r, [...CARD_FIELDS, 'max_price']), user_id: uid() })) },
-      async updateWish(game, key, p) { await q(sb.from('wishlist').update(pick(p, ['max_price'])).eq('user_id', uid()).eq('game', game).eq('card_key', key)) },
+      async wishlist() { return (await q(sb.from('wishlist').select('*').eq('user_id', uid()).order('created_at', { ascending: false }))).map(wishRow) },
+      // `save` gets the options to write along. A database without those columns still saves a plain wish; one that uses an option is refused, not trimmed
+      async _wish(p, save) {
+        const o = cleanWish(p); if (!Object.keys(o).length) return save({});
+        return compat('wish_options', () => save(o), () => WISH_KEYS.some(k => o[k] !== undefined && o[k] !== WISH_OPTS[k]) ? fail('Wishlist options start with the next site update') : save({}));
+      },
+      async addWish(r) { await api._wish(r, o => q(sb.from('wishlist').upsert({ ...pick(r, [...CARD_FIELDS, 'max_price']), ...o, user_id: uid() }))) },
+      async updateWish(game, key, p) {
+        await api._wish(p, o => { const row = { ...pick(p, ['max_price']), ...o }; return Object.keys(row).length ? q(sb.from('wishlist').update(row).eq('user_id', uid()).eq('game', game).eq('card_key', key)) : null });
+      },
+      // per wish with offers, "game|card_key": {min: lowest price that fits, n: how many fit, low: lowest whatever the price limit}; null: not available yet
+      async wishOffers() {
+        uid(); const rows = await compat('wish_offers', () => q(sb.rpc('wish_offers')), () => null), num = v => v == null ? null : +v;
+        return rows && Object.fromEntries(rows.map(r => [r.game + '|' + r.card_key, { min: num(r.min), n: r.n, low: num(r.low) }]));
+      },
       async removeWish(game, key) { await q(sb.from('wishlist').delete().eq('user_id', uid()).eq('game', game).eq('card_key', key)) },
       async lowest(items) {
         const out = {}, by = {};
@@ -608,23 +632,26 @@
         }
       }
     }
+    // the same as wish_fits in schema.sql
+    const wishFits = (w, l, anyPrice) => l.game === w.game && (l.card_key === w.card_key || !!w.any_print && l.card_name === w.card_name && !l.lot)
+      && vis(l) && l.quantity > 0 && l.seller_id !== w.user_id && (!w.min_cond || CONDS.indexOf(l.condition) <= CONDS.indexOf(w.min_cond))
+      && (!w.lang || l.language === w.lang) && (anyPrice || w.max_price == null || l.price <= w.max_price) && !blockedDemo(w.user_id, l.seller_id);
     function wishAlerts(l, old) {
       if (l.status !== 'active' || l.quantity < 1 || away(l.seller_id)) return;
       if (old && !(l.price < old.price || old.quantity < 1 || old.status !== 'active')) return;
       const day = Date.now() - 864e5;
-      db.wishlist.filter(w => w.game === l.game && w.card_key === l.card_key && w.user_id !== l.seller_id && (w.max_price == null || l.price <= w.max_price))
-        .filter(w => !(db.notes || []).some(n => n.user_id === w.user_id && n.kind === 'wish' && n.ref === l.id && Date.parse(n.created_at) > day))
-        .forEach(w => note(w.user_id, 'wish', l.id, l.card_name + ' is for sale', `${l.quantity}× ${l.condition} ${l.language} at ${eur(l.price)}` + (l.set_name ? ' · ' + l.set_name : ''), 'card:' + l.game + '|' + l.card_key));
+      [...new Set(db.wishlist.filter(w => wishFits(w, l)).map(w => w.user_id))]
+        .filter(u => !(db.notes || []).some(n => n.user_id === u && n.kind === 'wish' && n.ref === l.id && Date.parse(n.created_at) > day))
+        .forEach(u => note(u, 'wish', l.id, l.card_name + ' is for sale', `${l.quantity}× ${l.condition} ${l.language} at ${eur(l.price)}` + (l.set_name ? ' · ' + l.set_name : ''), 'card:' + l.game + '|' + l.card_key));
     }
     const blockedDemo = (a, b) => (db.blocks || []).some(x => (x.blocker_id === a && x.blocked_id === b) || (x.blocker_id === b && x.blocked_id === a));
-    const CR = ['MT', 'NM', 'EX', 'GD', 'LP', 'PL', 'PO'];
     // the same as notify_searches in schema.sql
     function searchAlerts(l, old) {
       if (l.status !== 'active' || l.quantity < 1 || away(l.seller_id)) return;
       if (old && !(l.price < old.price || old.quantity < 1 || old.status !== 'active')) return;
       const half = Date.now() - 18e5;
       (db.searches || []).filter(x => x.game === l.game && x.user_id !== l.seller_id && ((x.names || []).includes(l.card_name) || l.card_name.toLowerCase().includes(x.q.toLowerCase()))
-        && (!x.set_code || l.set_code === x.set_code) && (x.max_price == null || l.price <= x.max_price) && (!x.min_cond || CR.indexOf(l.condition) <= CR.indexOf(x.min_cond))
+        && (!x.set_code || l.set_code === x.set_code) && (x.max_price == null || l.price <= x.max_price) && (!x.min_cond || CONDS.indexOf(l.condition) <= CONDS.indexOf(x.min_cond))
         && (!x.lang || l.language === x.lang) && (!x.first_ed || l.first_ed) && !blockedDemo(x.user_id, l.seller_id)
         && !(db.notes || []).some(n => n.user_id === x.user_id && n.kind === 'search' && n.ref === x.id && Date.parse(n.created_at) > half))
         .forEach(x => note(x.user_id, 'search', x.id, `Found for "${x.q}": ${l.card_name}`, `${l.quantity}× ${l.condition} ${l.language} at ${eur(l.price)}` + (l.set_name ? ' · ' + l.set_name : ''), 'find/' + x.id));
@@ -850,11 +877,12 @@
       // the same as public._digest in schema.sql
       async digestPreview() {
         fresh(); const me_ = uid(), wk = new Date(Date.now() - 7 * 864e5).toISOString(), hits = new Map();
-        for (const w of db.wishlist.filter(w => w.user_id === me_))
-          for (const l of db.listings.filter(l => l.game === w.game && l.card_key === w.card_key && l.seller_id !== me_ && vis(l) && l.quantity > 0 && l.created_at > wk && (w.max_price == null || l.price <= w.max_price))) {
-            const k = w.game + '|' + w.card_key, h = hits.get(k) || { game: w.game, card_key: w.card_key, card_name: w.card_name, set_name: l.set_name, price: l.price, n: 0 };
-            h.n++; h.price = Math.min(h.price, l.price); hits.set(k, h);
-          }
+        const wishes = db.wishlist.filter(w => w.user_id === me_).sort((a, b) => a.created_at.localeCompare(b.created_at));
+        for (const l of db.listings.filter(l => l.created_at > wk)) {
+          const fit = wishes.filter(w => wishFits(w, l)), w = fit.find(w => w.card_key === l.card_key) || fit[0]; if (!w) continue;
+          const k = w.game + '|' + w.card_key, h = hits.get(k) || { game: w.game, card_name: w.card_name, price: Infinity, n: 0 };
+          h.n++; if (l.price < h.price) Object.assign(h, { price: l.price, card_key: l.card_key, set_name: l.set_name }); hits.set(k, h);
+        }
         const wish = [...hits.values()].sort((a, b) => b.price - a.price), shops = [];
         for (const f of (db.follows || []).filter(f => f.user_id === me_)) {
           const n = db.listings.filter(l => l.seller_id === f.seller_id && l.status === 'active' && l.created_at > wk).length, u = db.users.find(x => x.id === f.seller_id);
@@ -933,13 +961,21 @@
             subtotal: sub, shipping: ship, ship_method: root.ship_method, total: +(sub + ship).toFixed(2), refunded_before: refd || null, vat_mode: (a && a.vat_mode) || 'none', vat_rate: a && a.vat_rate, note: a && a.inv_note, order_date: root.created_at, shipped_at: root.shipped_at }) };
         db.invoices.push(inv); save(); return inv;
       },
-      async wishlist() { fresh(); return db.wishlist.filter(w => w.user_id === uid()).sort((a, b) => b.created_at.localeCompare(a.created_at)) },
+      async wishlist() { fresh(); return db.wishlist.filter(w => w.user_id === uid()).sort((a, b) => b.created_at.localeCompare(a.created_at)).map(wishRow) },
       async addWish(r) {
-        fresh(); const me_ = uid(), ex = db.wishlist.find(w => w.user_id === me_ && w.game === r.game && w.card_key === r.card_key);
-        if (ex) Object.assign(ex, pick(r, [...CARD_FIELDS, 'max_price'])); else db.wishlist.push({ max_price: null, ...pick(r, [...CARD_FIELDS, 'max_price']), user_id: me_, created_at: now() });
+        fresh(); const me_ = uid(), row = { ...pick(r, [...CARD_FIELDS, 'max_price']), ...cleanWish(r) }, ex = db.wishlist.find(w => w.user_id === me_ && w.game === r.game && w.card_key === r.card_key);
+        if (ex) Object.assign(ex, row); else db.wishlist.push({ max_price: null, ...WISH_OPTS, ...row, user_id: me_, created_at: now() });
         save();
       },
-      async updateWish(game, key, p) { fresh(); const w = db.wishlist.find(x => x.user_id === uid() && x.game === game && x.card_key === key); if (w) { Object.assign(w, pick(p, ['max_price'])); save() } },
+      async updateWish(game, key, p) { fresh(); const w = db.wishlist.find(x => x.user_id === uid() && x.game === game && x.card_key === key); if (w) { Object.assign(w, pick(p, ['max_price']), cleanWish(p)); save() } },
+      async wishOffers() {
+        fresh(); const me_ = uid(), out = {};
+        for (const w of db.wishlist.filter(w => w.user_id === me_)) {
+          const all = db.listings.filter(l => wishFits(w, l, true)).map(l => l.price), fit = all.filter(p => w.max_price == null || p <= w.max_price);
+          if (all.length) out[w.game + '|' + w.card_key] = { min: fit.length ? Math.min(...fit) : null, n: fit.length, low: Math.min(...all) };
+        }
+        return out;
+      },
       async removeWish(game, key) { fresh(); const me_ = uid(); db.wishlist = db.wishlist.filter(w => !(w.user_id === me_ && w.game === game && w.card_key === key)); save() },
       async lowest(items) {
         fresh(); const want = new Set(items.map(w => w.game + '|' + w.card_key)), out = {};

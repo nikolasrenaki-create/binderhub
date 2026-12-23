@@ -24,9 +24,10 @@ begin
         update public.wishlist set card_key = m.before->>'card_key', number = m.before->>'number'
          where user_id = (m.before->>'user_id')::uuid and game = m.before->>'game' and card_key = m.new_key;
       elsif m.tbl = 'wishlist_delete' then
-        insert into public.wishlist select * from jsonb_populate_record(null::public.wishlist, m.before) on conflict do nothing;
+        insert into public.wishlist select * from jsonb_populate_record(null::public.wishlist, '{"any_print": false, "qty": 1}'::jsonb || m.before) on conflict do nothing;
       elsif m.tbl = 'wishlist_update' then
-        update public.wishlist set max_price = (m.before->>'max_price')::numeric
+        update public.wishlist set max_price = (m.before->>'max_price')::numeric, any_print = coalesce((m.before->>'any_print')::boolean, false),
+               qty = coalesce((m.before->>'qty')::int, 1), min_cond = m.before->>'min_cond', lang = m.before->>'lang'
          where user_id = (m.before->>'user_id')::uuid and game = m.before->>'game' and card_key = m.before->>'card_key';
       end if;
       get diagnostics k = row_count;
