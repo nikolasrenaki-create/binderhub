@@ -12,15 +12,17 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'shipping.json')
 OUT = os.path.join(ROOT, 'supabase', 'shipping_data.sql')
-ZONES = {'domestic', 'eu', 'europe', 'world'}
+ZONES = {'domestic', 'eu', 'europe'}  # Binderhub is for buyers and sellers in Europe only
 
 
 def check(d):
     errs = []
     iso = re.compile(r'^[A-Z]{2}$')
-    known = set(d['eu']) | set(d['europe']) | set(d['world'])
-    if len(known) != len(d['eu']) + len(d['europe']) + len(d['world']):
-        errs.append('a country is in more than one of eu / europe / world')
+    known = set(d['eu']) | set(d['europe'])
+    if len(known) != len(d['eu']) + len(d['europe']):
+        errs.append('a country is in both eu and europe')
+    if d['world'] != []:  # kept, empty, because older copies of js/shipping.js read it
+        errs.append('Binderhub is for Europe only: world must stay empty')
     for c in known:
         if not iso.match(c) or c not in d['names']:
             errs.append(f'country {c}: bad code or no name')

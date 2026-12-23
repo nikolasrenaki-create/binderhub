@@ -8,11 +8,11 @@ begin
   select string_agg(f, ', ') into missing from unnest(array['is_admin','admin_stats','admin_support','admin_set_support','contact_support',
     'digest_preview','report_problem','answer_problem','escalate_problem','close_problem','admin_problems','admin_decide_problem',
     'issue_invoice','make_offer','answer_offer','withdraw_offer','send_message','read_messages','set_tracking','follower_count',
-    'rate_buyer','buyer_stats','report_listing','admin_reports','admin_decide_report','save_search','offer_summary','offer_index','apply_card_key_aliases','wish_offers'
+    'rate_buyer','buyer_stats','report_listing','admin_reports','admin_decide_report','save_search','offer_summary','offer_index','apply_card_key_aliases','wish_offers','sold_prices'
   ]) f where not exists (select 1 from pg_proc where pronamespace = 'public'::regnamespace and proname = f);
   if missing is not null then raise exception 'missing functions: %', missing; end if;
   select string_agg(c, ', ') into missing from unnest(array['profiles.pro','profiles.pickup','profiles.pickup_info','listings.lot',
-    'listings.lot_cards','listings.lot_items','listings.photos','wishlist.any_print','wishlist.qty','wishlist.min_cond','wishlist.lang']) c
+    'listings.lot_cards','listings.lot_items','listings.photos','wishlist.any_print','wishlist.qty','wishlist.min_cond','wishlist.lang','listings.lot_kind','orders.lot_kind']) c
     where not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name || '.' || column_name = c);
   if missing is not null then raise exception 'missing columns: %', missing; end if;
   select string_agg(relname::text, ', ') into missing from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity;

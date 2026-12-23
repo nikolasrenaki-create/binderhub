@@ -233,10 +233,14 @@ Every seller has a country and shipping settings. Buyers see real postage for th
 Some things to know:
 
 - International letters and registered letters are for documents only in Germany (Brief International), Belgium, Spain and Portugal. For cards going abroad from those countries, the presets use the operator's small-goods products (Päckchen, parcels, Paq Ligero, pacote).
+- **Europe only.** Buyers and sellers must be in one of the 44 European countries listed under `eu` and `europe` in `data/shipping.json`. The database refuses any other country in a profile, and refuses postage and checkout (store pickup too) for an account that already has one. To add a country, add it to that list and its name, then run `tools/build_shipping.py` and `tools/build_setup.py`.
 - **The Netherlands has no presets yet** (PostNL's pages did not answer). Sellers there add their own methods.
 - **France uses the prices from 1 January 2027.** La Poste's pages refuse automated reading, so the figures came through web search of laposte.fr and were compared between its pages. Check them by eye when the prices change.
-- **Greece and France have presets within Europe only.** Sellers can add their own for other countries.
 - Greek domestic parcels (only used over 2 kg) are priced for collection at an ELTA office.
+- **BOX NOW (Greece).** Sellers in Greece get an “Add BOX NOW” button under Account → Shipping. It adds two of their own methods,
+  “BOX NOW S” (€3, up to 300 cards) and “BOX NOW M” (€5, up to 1000), tracked and inside Greece only; they check and can change the
+  prices. The site knows them by the name (`isBN`): the cart says the parcel goes to a locker, and the buyer's order has a “Send your
+  locker” button that opens a message to the seller.
 - **Poland's prices are in złoty.** They stay off until `fx.PLN` in `data/shipping.json` holds a euro rate (no exchange-rate source could be reached for this build).
 - Deutsche Post's 2027 prices are not included yet.
 - Buyers' street addresses are not collected yet. Only their country is, and the seller sees it on the order.
@@ -284,6 +288,12 @@ insert into public.admins (user_id) select id from auth.users where email = 'you
 In demo mode every signed-in visitor sees the dashboard, with the numbers saved in their own browser.
 
 Visitor numbers (page views, countries, where people come from) come from Cloudflare Web Analytics, which needs no cookies and no cookie banner. Put its token in `cfAnalyticsToken` in `config.js` to switch it on; the Privacy page then mentions it.
+
+## Help, and when an order goes wrong
+
+`#info/help` answers the usual questions; `#info/orders` shows the steps when something goes wrong with an order and says who
+holds the money. Both have two versions of the payment texts (`data-pay="1"` and `"0"`): `payments` in `config.js` picks the
+one that is true. The cart and the card page (when there are offers) link to the order page.
 
 ## About, Contact, Terms, Privacy and Imprint
 
@@ -488,6 +498,13 @@ category on the cards page (“Lots”), their own window (`#lot/<id>`), show in
 card's window shows “Also in lots” when a lot lists that card. Buy, cart, offers and reports work as for single cards.
 Postage counts every card of the lot. Lots are listings with `lot = true`, `lot_cards`, `lot_items`, `lot_note` and a
 `card_key` that starts with `lot:`; they stay out of “Most popular” and price trends.
+
+**Boxes and packs.** Sell → “Sell a box or pack”: factory-sealed products, under For sale → Boxes and packs. They are lots
+with a `lot_kind` (pack, box, deck, tin, other); `lot_cards` is then only the postage weight (grams / 2) and is never shown.
+The form warns when the seller's own postage cannot carry the weight.
+
+**Sold here.** The card page shows the average price of real sales of that printing in the last 90 days (`sold_prices`) and the
+last ten. The average needs three sales to three different buyers. Nothing shows while there are no sales.
 
 ## Stores and events, offers sorting, listing notes, buying preferences
 

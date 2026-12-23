@@ -15,7 +15,9 @@ type Lang = typeof LANGS[number];
 // the same words the site uses (i18n/*.json), so an email reads like the bell
 const T: Record<Lang, Record<string, string>> = {
   en: {
-    cards: '{0} cards', 'Problem reported': 'Problem reported',
+    cards: '{0} cards',
+    items: '{0} items', foli1: '{A} listed a new item', folin: '{A} listed {0} new items',
+    'Problem reported': 'Problem reported',
     'Refund agreed': 'Refund agreed',
     'Refund refused': 'Refund refused',
     'Problem sent to Binderhub': 'Problem sent to Binderhub',
@@ -48,7 +50,9 @@ const T: Record<Lang, Record<string, string>> = {
     settings: 'Email settings',
   },
   de: {
-    cards: '{0} Karten', 'Problem reported': 'Problem gemeldet',
+    cards: '{0} Karten',
+    items: '{0} Artikel', foli1: '{A} hat einen neuen Artikel eingestellt', folin: '{A} hat {0} neue Artikel eingestellt',
+    'Problem reported': 'Problem gemeldet',
     'Refund agreed': 'Erstattung zugestimmt',
     'Refund refused': 'Erstattung abgelehnt',
     'Problem sent to Binderhub': 'Problem an Binderhub übergeben',
@@ -81,7 +85,9 @@ const T: Record<Lang, Record<string, string>> = {
     settings: 'E-Mail-Einstellungen',
   },
   fr: {
-    cards: '{0} cartes', 'Problem reported': 'Problème signalé',
+    cards: '{0} cartes',
+    items: '{0} articles', foli1: '{A} a mis en vente un nouvel article', folin: '{A} a mis en vente {0} nouveaux articles',
+    'Problem reported': 'Problème signalé',
     'Refund agreed': 'Remboursement accepté',
     'Refund refused': 'Remboursement refusé',
     'Problem sent to Binderhub': 'Problème transmis à Binderhub',
@@ -114,7 +120,9 @@ const T: Record<Lang, Record<string, string>> = {
     settings: 'Paramètres e-mail',
   },
   it: {
-    cards: '{0} carte', 'Problem reported': 'Problema segnalato',
+    cards: '{0} carte',
+    items: '{0} articoli', foli1: '{A} ha messo in vendita un nuovo articolo', folin: '{A} ha messo in vendita {0} nuovi articoli',
+    'Problem reported': 'Problema segnalato',
     'Refund agreed': 'Rimborso accettato',
     'Refund refused': 'Rimborso rifiutato',
     'Problem sent to Binderhub': 'Problema inviato a Binderhub',
@@ -147,7 +155,9 @@ const T: Record<Lang, Record<string, string>> = {
     settings: 'Impostazioni e-mail',
   },
   es: {
-    cards: '{0} cartas', 'Problem reported': 'Problema notificado',
+    cards: '{0} cartas',
+    items: '{0} artículos', foli1: '{A} ha puesto a la venta un artículo nuevo', folin: '{A} ha puesto a la venta {0} artículos nuevos',
+    'Problem reported': 'Problema notificado',
     'Refund agreed': 'Reembolso aceptado',
     'Refund refused': 'Reembolso rechazado',
     'Problem sent to Binderhub': 'Problema enviado a Binderhub',
@@ -180,7 +190,9 @@ const T: Record<Lang, Record<string, string>> = {
     settings: 'Ajustes de correo',
   },
   el: {
-    cards: '{0} κάρτες', 'Problem reported': 'Αναφέρθηκε πρόβλημα',
+    cards: '{0} κάρτες',
+    items: '{0} προϊόντα', foli1: 'Νέο προϊόν από {A}', folin: '{0} νέα προϊόντα από {A}',
+    'Problem reported': 'Αναφέρθηκε πρόβλημα',
     'Refund agreed': 'Η επιστροφή χρημάτων εγκρίθηκε',
     'Refund refused': 'Η επιστροφή χρημάτων απορρίφθηκε',
     'Problem sent to Binderhub': 'Το πρόβλημα στάλθηκε στο Binderhub',
@@ -226,7 +238,7 @@ export function line(it: Item, lang: Lang, site: string): { title: string; body:
     body = body.replace(/ at (€[\d.,]+)/, ' · $1');
   } else if (it.kind === 'order') {
     const m = /^(New order|On its way|Ready for pickup|Delivered|Cancelled|Tracking added|Problem reported|Refund agreed|Refund refused|Problem sent to Binderhub|Problem closed|Decision): (.*)$/.exec(title);
-    if (m) title = t[m[1]] + ': ' + m[2].replace(/^(\d+) cards$/, (_, n) => fill(t.cards, { 0: n }));
+    if (m) title = t[m[1]] + ': ' + m[2].replace(/^(\d+) (cards|items)$/, (_, n, w) => fill(t[w], { 0: n }));
     body = body.replace(/^Order #(\d+)/, (_, n) => fill(t.Order, { 0: n })).replace(/ · Tracking (\S+)/, (_, n) => ' · ' + t.Tracking + ' ' + n)
       .replace(/ · Refund (€[\d.,]+)/, (_, a) => ' · ' + t.Refund + ' ' + a);
   } else if (it.kind === 'message') {
@@ -243,8 +255,8 @@ export function line(it: Item, lang: Lang, site: string): { title: string; body:
     if (m) title = fill(t.found, { A: m[1], B: m[2] });
     body = body.replace(/ at (€[\d.,]+)/, ' · $1');
   } else if (it.kind === 'follow') {
-    const m = /^(.*) listed (a|\d+) new cards?$/.exec(title);
-    if (m) title = m[2] === 'a' ? fill(t.fol1, { A: m[1] }) : fill(t.foln, { A: m[1], 0: m[2] });
+    const m = /^(.*) listed (a|\d+) new (card|item)s?$/.exec(title);
+    if (m) title = fill(t[(m[3] === 'item' ? 'foli' : 'fol') + (m[2] === 'a' ? '1' : 'n')], { A: m[1], 0: m[2] });
   } else if (it.kind === 'offer') {
     const m = /^(Offer accepted|Offer declined|Offer): (.*)$/.exec(title);
     if (m) title = t[m[1]] + ': ' + m[2];
@@ -280,7 +292,7 @@ ${rows}
 
 // the weekly email (digest_claim in schema.sql): wishlist cards newly for sale, followed shops, and a seller's week
 type Digest = { wish?: { game: string; card_key: string; card_name: string; set_name?: string; price: number; n: number }[]; wish_total?: number;
-  shops?: { username: string; n: number }[]; sales?: { orders: number; cards: number; amount: number }; to_ship?: number; offers?: number };
+  shops?: { username: string; n: number; sealed?: boolean }[]; sales?: { orders: number; cards: number; amount: number; sealed?: boolean }; to_ship?: number; offers?: number };
 const euro = (n: number) => '€' + Number(n).toFixed(2);
 export function composeDigest(r: { username: string; lang: string; data: Digest }, site: string, name: string) {
   const lang = (LANGS as readonly string[]).includes(r.lang) ? r.lang as Lang : 'en';
@@ -288,9 +300,9 @@ export function composeDigest(r: { username: string; lang: string; data: Digest 
   if (d.wish && d.wish.length) sec.push({ head: t.dwish + ' · ' + fill(t.dwishn, { 0: d.wish_total ?? d.wish.length }), rows: d.wish.map((w) => ({
     title: w.card_name, body: [w.set_name, fill(t.from, { 0: euro(w.price) })].filter(Boolean).join(' · '),
     url: site + '#card/' + w.game + '/' + encodeURIComponent(w.card_key) })) });
-  if (d.shops && d.shops.length) sec.push({ head: t.dshops, rows: d.shops.map((x) => ({ title: fill(x.n === 1 ? t.fol1 : t.foln, { A: x.username, 0: x.n }), url: site + '#seller/' + encodeURIComponent(x.username) })) });
+  if (d.shops && d.shops.length) sec.push({ head: t.dshops, rows: d.shops.map((x) => ({ title: fill(t[(x.sealed ? 'foli' : 'fol') + (x.n === 1 ? '1' : 'n')], { A: x.username, 0: x.n }), url: site + '#seller/' + encodeURIComponent(x.username) })) });
   const sell: { title: string; url: string }[] = [];
-  if (d.sales) sell.push({ title: fill(d.sales.orders === 1 ? t.dsale1 : t.dsale, { 0: d.sales.orders, 1: d.sales.cards, 2: euro(d.sales.amount) }), url: site + '#stats' });
+  if (d.sales) sell.push({ title: fill((d.sales.orders === 1 ? t.dsale1 : t.dsale).replace(/\{1\} [^·]+ ·/, '{1} ·'), { 0: d.sales.orders, 1: fill(d.sales.sealed ? t.items : t.cards, { 0: d.sales.cards }), 2: euro(d.sales.amount) }), url: site + '#stats' });
   if (d.to_ship) sell.push({ title: fill(d.to_ship === 1 ? t.dship1 : t.dship, { 0: d.to_ship }), url: site + '#orders' });
   if (d.offers) sell.push({ title: fill(d.offers === 1 ? t.doffer1 : t.doffers, { 0: d.offers }), url: site + '#account/offers' });
   if (sell.length) sec.push({ head: t.dsales, rows: sell });

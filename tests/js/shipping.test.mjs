@@ -1,4 +1,4 @@
-// Postage presets of Greece (ELTA) and France (La Poste): prices from their lists, by weight, thickness and country.
+// Europe only, and the postage presets of Greece (ELTA) and France (La Poste): prices from their lists, by weight, thickness and country.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,5 +27,20 @@ for (const [name, args, want] of [
   ['France to Greece', ['FR', 'GR', 3], ['fr_intl', 2.45]],
   ['France to Greece, tracked', ['FR', 'GR', 3, 50], ['fr_intl_suivie', 5.25]],
   ['France to Croatia has no full letter tracking: Colissimo', ['FR', 'HR', 3, 50], ['fr_colissimo_ue', 15.79]],
-  ...['US', 'CA', 'JP', 'AU', 'NZ', 'XX'].flatMap(c => ['GR', 'FR'].map(f => [`${f} to ${c}: Europe only`, [f, c, 3], 'This seller does not ship there yet'])),
 ]) test(name, () => assert.deepEqual(quote(...args), want));
+
+const NO = 'Binderhub is for buyers and sellers in Europe only';
+const everywhere = { custom: [{ name: 'Flat', zones: ['domestic', 'eu', 'europe', 'world', 'US'], tracked: true, max_cards: 1000, price: 1 }] };
+test('Europe only: no buyer or seller elsewhere, even with a seller\'s own "everywhere" method', () => {
+  for (const c of ['US', 'CA', 'JP', 'AU', 'NZ', 'XX']) for (const [from, to] of [['GR', c], [c, 'GR'], [c, c]])
+    assert.equal(ship.quote(data, { country: from, shipping: everywhere }, to, 3, 10).error, NO, from + ' to ' + to);
+  // such a saved method keeps working inside Europe
+  assert.equal(ship.quote(data, { country: 'GR', shipping: everywhere }, 'TR', 3, 10).cost, 1);
+});
+test('Europe only: the country list and the presets', () => {
+  const groups = ship.countryGroups(data);
+  assert.deepEqual(groups.map(g => g[0]), ['European Union', 'Rest of Europe']);
+  assert.equal(groups.flatMap(g => g[1]).length, 44);
+  const ok = new Set(['domestic', 'eu', 'europe', ...data.eu, ...data.europe]);
+  for (const c of Object.values(data.countries)) for (const m of c.methods) for (const z of [...m.zones, ...(m.except || [])]) assert.ok(ok.has(z), m.id + ' ' + z);
+});
