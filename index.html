@@ -404,7 +404,7 @@ h3.sec .rate{margin-left:6px}
 .wltop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 6px}
 .wsh{display:flex;gap:14px;align-items:center;margin:0 0 16px}.wsh h2{margin:0}
 .wsp{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:0;margin:0 0 6px;padding:4px;border-radius:12px;background:var(--soft)}.wsp label{margin:0;position:relative}.wsp input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.wsp span{display:grid;place-items:center;min-height:42px;border-radius:9px;font-weight:600;color:var(--mut)}.wsp input:checked+span{background:var(--ink);color:var(--bg)}.wsp input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.wsp span{display:grid;place-items:center;height:100%;box-sizing:border-box;padding:4px 8px;text-align:center;line-height:1.25;min-height:42px;border-radius:9px;font-weight:600;color:var(--mut)}.wsp input:checked+span{background:var(--ink);color:var(--bg)}.wsp input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .ws2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.ws2 input,.ws2 select{width:100%}
 
 .chrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-top:12px;min-height:0}
@@ -948,7 +948,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <p class="msg" id="sqMsg" role="status"></p><div class="bar" style="margin-top:12px"><button class="pri" type="submit">Save search</button><a class="btn" href="#account/wishlist" data-close="sqDlg">My saved searches</a></div></form></div>
 <div class="dlg hide" id="wsDlg" style="z-index:45" role="dialog" aria-modal="true" aria-labelledby="wsT"><form class="dbox sheet" id="wsF" novalidate>
 <div class="wsh"><span id="wsA" style="display:contents"></span><div style="flex:1;min-width:0"><h2 id="wsT" translate="no"></h2><span class="st" id="wsN" translate="no"></span></div><button class="sm" type="button" data-close="wsDlg">Close</button></div>
-<fieldset class="wsp" aria-label="Printing"><label><input type="radio" name="wsP" value=""><span>This printing</span></label><label><input type="radio" name="wsP" value="1"><span>Any printing</span></label></fieldset>
+<fieldset class="wsp" aria-label="Printing"><label><input type="radio" name="wsP" value=""><span>This printing</span></label><label><input type="radio" name="wsP" value="1"><span id="wsAny">Any printing</span></label></fieldset>
 <div class="ws2"><div><label for="wsC">Condition at least</label><select id="wsC"></select></div><div><label for="wsL">Language</label><select id="wsL"></select></div>
 <div><label for="wsQ">How many</label><input id="wsQ" type="number" min="1" max="99" step="1" inputmode="numeric"></div><div><label for="wsM">Price up to (€)</label><input id="wsM" type="number" min="0.02" step="0.01" inputmode="decimal" placeholder="Any"></div></div>
 <p class="msg" id="wsMsg" role="status"></p><div class="bar" style="margin-top:12px;justify-content:space-between"><button type="button" id="wsRm">Remove</button><button class="pri" type="submit" id="wsGo">Save</button></div></form></div>
@@ -1995,10 +1995,13 @@ function setWishBtn(){const b=$('#dWish');if(!b||!dc)return;const on=WISH.has(dc
 /* a wish: one printing or any printing of the card, with its own options. Alerts, the offers shown and the finder follow them */
 let WSH=null;
 const langName=c=>{try{const n=new Intl.DisplayNames([LOC],{type:'language'}).of(c.toLowerCase());return n[0].toUpperCase()+n.slice(1)}catch(e){return c}};
-const wishTxt=w=>[w.any_print?'<span>Any printing</span>':`<span translate="no">${esc([w.number||w.set_name,w.version].filter(Boolean).join(' · '))}</span>`,w.min_cond&&`<span>${esc(w.min_cond)} or better</span>`,w.lang&&`<span translate="no">${esc(langName(w.lang))}</span>`,w.max_price&&`<span>up to ${eur(w.max_price)}</span>`,w.qty>1&&`<span>${w.qty}×</span>`].filter(Boolean).join(' · ');
-const wishFits=(w,o,noMax)=>(w.any_print?o.card_name===w.card_name:o.card_key===w.card_key)&&(!w.min_cond||CONDS.indexOf(o.condition)<=CONDS.indexOf(w.min_cond))&&(!w.lang||o.language===w.lang)&&(noMax||w.max_price==null||o.price<=+w.max_price);
+/* one name is one card in Yu-Gi-Oh! and Magic; in the other games it covers many different cards (every Pikachu) */
+const anyTxt=g=>g==='yugioh'||g==='magic'?'Any printing':'Any card with this name';
+const wishTxt=w=>[w.any_print?`<span>${anyTxt(w.game)}</span>`:`<span translate="no">${esc([w.number||w.set_name,w.version].filter(Boolean).join(' · '))}</span>`,w.min_cond&&`<span>${esc(w.min_cond)} or better</span>`,w.lang&&`<span translate="no">${esc(langName(w.lang))}</span>`,w.max_price&&`<span>up to ${eur(w.max_price)}</span>`,w.qty>1&&`<span>${w.qty}×</span>`].filter(Boolean).join(' · ');
+const wishIs=(w,o)=>o.card_key===w.card_key||!!w.any_print&&o.card_name===w.card_name&&!o.lot; // the same rule as wish_fits in schema.sql
+const wishFits=(w,o)=>wishIs(w,o)&&(!w.min_cond||CONDS.indexOf(o.condition)<=CONDS.indexOf(w.min_cond))&&(!w.lang||o.language===w.lang)&&(w.max_price==null||o.price<=+w.max_price);
 function openWish(k){const w=WISH.get(k);if(!w)return;WSH=k;const d=CAT[w.game],i=d?ensureIdx(d).byKey.get(w.card_key):null,opt=(v,t,on)=>`<option value="${esc(v)}"${on?' selected':''}>${esc(t)}</option>`;
-  $('#wsA').innerHTML=i!=null?artHTML(d,i):'';$('#wsT').textContent=w.card_name;$('#wsN').textContent=[w.set_name,w.number].filter(Boolean).join(' · ');
+  $('#wsAny').textContent=anyTxt(w.game);$('#wsA').innerHTML=i!=null?artHTML(d,i):'';$('#wsT').textContent=w.card_name;$('#wsN').textContent=[w.set_name,w.number].filter(Boolean).join(' · ');
   $$('#wsF [name=wsP]').forEach(r=>r.checked=!!r.value===!!w.any_print);
   $('#wsC').innerHTML=opt('','Any',!w.min_cond)+CONDS.map(c=>opt(c,c,c===w.min_cond)).join('');
   $('#wsL').innerHTML=opt('','Any',!w.lang)+BH.LANGS.map(c=>`<option value="${c}" translate="no"${c===w.lang?' selected':''}>${esc(langName(c))}</option>`).join('');
@@ -2390,7 +2393,7 @@ async function runWish(){const b=$('#wlGo'),out=$('#wlOut');if(!b||!out)return;b
   try{const g=WLG,ws=[...WISH.values()].filter(w=>w.game===g),d=ensureIdx(await loadGame(g)),one=ws.filter(w=>!w.any_print),any=ws.filter(w=>w.any_print);
     const [a,n]=await Promise.all([one.length?BH.offersForKeys(g,one.map(w=>w.card_key)):[],any.length?BH.offersForNames(g,any.map(w=>w.card_name)):[]]);
     const all=[...new Map([...a,...n].map(o=>[o.id,o])).values()].sort((x,y)=>x.price-y.price||x.id-y.id),offers=[],cut=new Set();
-    for(const w of ws)for(const o of all)if((w.any_print?o.card_name===w.card_name:o.card_key===w.card_key)){if(wishFits(w,o))offers.push({...o,wish:w.card_key});else cut.add(w.card_key)}
+    for(const w of ws)for(const o of all)if(wishIs(w,o)){if(wishFits(w,o))offers.push({...o,wish:w.card_key});else cut.add(w.card_key)}
     const lines=ws.map(w=>{const i=d.byKey.get(w.card_key);return {qty:w.qty||1,name:w.card_key,label:w.card_name,idx:i==null?null:i,cell:`<button class="lk" data-card="${esc(w.game)}|${esc(w.card_key)}" translate="no">${esc(w.card_name)}</button><div class="st">${wishTxt(w)}</div>`}});
     if(offers.length&&await shipD().catch(()=>null))await shipProfs(offers.map(o=>o.seller_id)).catch(()=>{});
     if(!$('#wlOut'))return;DK={g,lines,offers,mode:'cheap',wish:true,K:o=>o.wish,cut,minC:CONDS.length-1,out:'#wlOut'};$('#dkOut').innerHTML='';renderDeck();
@@ -2659,11 +2662,12 @@ async function renderAccount(){
       put((recv.length||made.length)?`${recv.length?`<h3 class="sec">Offers on your listings${np?` <span class="mbadge">${np}</span>`:''}</h3>${tbl(recv,'buyer',sell)}`:''}${made.length?`<h3 class="sec">Your offers</h3>${tbl(made,'seller',buy)}`:''}<p class="note">An offer waits 3 days for an answer. Once accepted, the buyer has 48 hours to buy at that price.</p>`
         :`<div class="empty"><h3>No offers yet</h3><p class="st">Use “Make offer” in a card's “For sale” list.</p></div>`);
     }else if(tab==='wishlist'){
-      const [ws,fl]=await Promise.all([BH.wishlist(),BH.following().catch(()=>[])]);FOLLOWING=fl;WISH=new Map(ws.map(x=>[x.game+'|'+x.card_key,x]));const off=ws.length&&BH.wishOffers?await BH.wishOffers():{};await Promise.all([...new Set(ws.map(w=>w.game))].map(g=>loadGame(g).catch(()=>0)));
+      const [ws,fl]=await Promise.all([BH.wishlist(),BH.following().catch(()=>[])]);FOLLOWING=fl;WISH=new Map(ws.map(x=>[x.game+'|'+x.card_key,x]));/* null: the database does not have wish_offers() yet; then the cheapest copy, without a count */
+      let off=ws.length?await BH.wishOffers():{};if(!off){const lo=await BH.lowest(ws);off={};ws.forEach(w=>{const k=w.game+'|'+w.card_key,p=lo[k];if(p!=null)off[k]=w.max_price!=null&&p>w.max_price?{low:p}:{min:p,n:1,old:true}})}await Promise.all([...new Set(ws.map(w=>w.game))].map(g=>loadGame(g).catch(()=>0)));
       const wg=GAMES.map(x=>x[0]).filter(g=>ws.some(w=>w.game===g));if(!wg.includes(WLG))WLG=wg.includes(G)?G:wg[0];
       if(tok!==acTok)return;if(DK&&DK.wish)DK=null;
       const row=w=>{const k=w.game+'|'+w.card_key,o=off[k]||{},d=CAT[w.game],i=d?ensureIdx(d).byKey.get(w.card_key):null;
-        return `<li><button type="button" data-wish="${esc(k)}">${i!=null?artHTML(d,i):'<span class="art"></span>'}<span class="m"><b translate="no">${esc(w.card_name)}</b><span class="st">${wishTxt(w)}</span></span><span class="p">${o.n?`<b>${eur(o.min)}</b><span class="${w.max_price?'up':'st'}">${w.max_price?'Within your price':`${o.n} ${o.n===1?'offer':'offers'}`}</span>`:o.low!=null?`<b>${eur(o.low)}</b><span class="st">Above your price</span>`:'<span class="st">No offers yet</span>'}</span></button></li>`};
+        return `<li><button type="button" data-wish="${esc(k)}">${i!=null?artHTML(d,i):'<span class="art"></span>'}<span class="m"><b translate="no">${esc(w.card_name)}</b><span class="st">${wishTxt(w)}</span></span><span class="p">${o.n?`<b>${eur(o.min)}</b><span class="${w.max_price?'up':'st'}">${w.max_price?'Within your price':o.old?'':`${o.n} ${o.n===1?'offer':'offers'}`}</span>`:o.low!=null?`<b>${eur(o.low)}</b><span class="st">Above your price</span>`:'<span class="st">No offers yet</span>'}</span></button></li>`};
       put(`${ws.length?`${wg.length>1?`<div class="chips" role="group" aria-label="Game" style="margin:0 0 14px">${wg.map(g=>`<button type="button" data-wlg="${g}" aria-pressed="${g===WLG}">${esc(GN[g][1])}</button>`).join('')}</div>`:''}
 <div class="wltop"><button class="pri" type="button" id="wlGo">Find the cheapest sellers</button><button type="button" id="wlShare">Share</button></div><div id="wlOut"></div>
 <ul class="wl">${ws.filter(w=>w.game===WLG).map(row).join('')}</ul>`:`<div class="empty"><h3>Your wishlist is empty</h3></div>`}

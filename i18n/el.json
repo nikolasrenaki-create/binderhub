@@ -1696,5 +1696,10 @@
 "No offer fits your options": "Καμία προσφορά δεν ταιριάζει στις επιλογές σου",
 "Choose {0} to {1} copies": "Διάλεξε από {0} έως {1} αντίτυπα",
 "Write a price, or leave it empty": "Γράψε μια τιμή ή άφησέ το κενό",
-"up to {0}": "έως {0}"
+"up to {0}": "έως {0}",
+"Any card with this name": "Οποιαδήποτε κάρτα με αυτό το όνομα",
+"Wishlist options start with the next site update": "Οι επιλογές της λίστας επιθυμιών ξεκινούν με την επόμενη ενημέρωση του site",
+"Any printing is yes or no": "Το «Οποιαδήποτε έκδοση» είναι ναι ή όχι",
+"Choose a quantity from {0} to {1}": "Διάλεξε ποσότητα από {0} έως {1}",
+"Choose a language from the list": "Διάλεξε γλώσσα από τη λίστα"
 }

@@ -27,16 +27,7 @@ async function run(browser, view, opts, lang, theme) {
   await page.goto(base + '#cards/all');
   await page.waitForFunction(() => { try { return window.BH_TEST.search().results.length > 0 } catch (e) { return false } }, null, { timeout: 60000 });
   await page.evaluate(async () => {
-    const B = window.BH, K = 'bh-demo-db', read = () => JSON.parse(localStorage.getItem(K));
-    /* stand-in until js/backend.js has the options of a wish (the same shapes); it steps aside once wishOffers() is there */
-    if (!B.wishOffers) {
-      const OPT = ['any_print', 'qty', 'min_cond', 'lang'], X = {}, id = (g, k) => g + '|' + k, up = B.updateWish.bind(B), list = B.wishlist.bind(B);
-      B.updateWish = async (g, k, p) => { await up(g, k, p); X[id(g, k)] = { ...X[id(g, k)], ...Object.fromEntries(OPT.filter(o => o in p).map(o => [o, p[o]])) } };
-      B.wishlist = async () => (await list()).map(w => ({ any_print: false, qty: 1, min_cond: null, lang: null, ...w, ...X[id(w.game, w.card_key)] }));
-      B.wishOffers = async () => { const C = ['MT', 'NM', 'EX', 'GD', 'LP', 'PL', 'PO'], out = {}, me = B.user().id;
-        for (const w of await B.wishlist()) { const L = read().listings.filter(l => l.seller_id !== me && l.game === w.game && (w.any_print ? l.card_name === w.card_name : l.card_key === w.card_key) && (!w.min_cond || C.indexOf(l.condition) <= C.indexOf(w.min_cond)) && (!w.lang || l.language === w.lang)), F = L.filter(l => w.max_price == null || l.price <= w.max_price), m = a => a.length ? Math.min(...a.map(l => l.price)) : null;
-          out[id(w.game, w.card_key)] = { min: m(F), n: F.length, low: m(L) } } return out };
-    }
+    const B = window.BH;
     await B.signUp({ email: 'b@example.test', username: 'buyer1', password: 'Passw0rd!x9', country: 'DE', agree: true, age: true, terms: true });
   });
   await page.fill('#cq', 'accesscode talker');
@@ -75,6 +66,8 @@ async function run(browser, view, opts, lang, theme) {
   await row.click(); await page.fill('#wsM', '3'); await page.click('#wsGo'); await saved();
   await page.waitForSelector('.wl .p .up'); check(true, say('within the price limit it says so')); await shot('list');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), say('nothing sticks out sideways'));
+  await page.evaluate(() => { window.BH.wishOffers = async () => null; location.hash = 'account/offers' }); await page.waitForTimeout(400); await page.evaluate(() => { location.hash = 'account/wishlist' });
+  await page.waitForFunction(() => /1[.,]00/.test((document.querySelector('.wl .p') || {}).innerText)); check(true, say('before the database update the list still shows the cheapest copy'));
   await row.click(); await page.click('#wsRm'); await saved(); await page.waitForFunction(() => !document.querySelector('.wl li')); check(true, say('Remove takes it off the list'));
 }
 const browser = await chromium.launch();
