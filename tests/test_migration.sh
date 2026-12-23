@@ -28,7 +28,9 @@ for rev in "${REVS[@]}"; do
   run -d $db --single-transaction -f binderhub_setup.sql
   check $db && echo "PASS upgrade from $rev keeps user data" || { echo "FAIL upgrade from $rev"; PGOPTIONS= psql -q -d $db -f tests/sql/check_upgrade.sql 2>&1 | grep ERROR; bad=1; }
   psql -q -v ON_ERROR_STOP=1 -d $db -f tests/sql/check_rls.sql | grep -q 'rls check passed' && echo "PASS row level security and permissions after upgrade from $rev" || { echo "FAIL row level security after upgrade from $rev"; bad=1; }
-  out=$(PGOPTIONS= psql -q -v ON_ERROR_STOP=1 -d $db -f tests/sql/check_wishlist.sql 2>&1) && grep -q 'wishlist check passed' <<<"$out" && echo "PASS wishlist options after upgrade from $rev" || { echo "FAIL wishlist options after upgrade from $rev"; grep ERROR <<<"$out" || true; bad=1; }
+  for c in wishlist sealed_sold; do
+    out=$(PGOPTIONS= psql -q -v ON_ERROR_STOP=1 -d $db -f tests/sql/check_$c.sql 2>&1) && grep -q 'check passed' <<<"$out" && echo "PASS $c after upgrade from $rev" || { echo "FAIL $c after upgrade from $rev"; grep ERROR <<<"$out" || true; bad=1; }
+  done
 done
 # rollback (supabase/rollback/2026-12-qa-audit.sql): user data back exactly as before the upgrade, new objects gone,
 # and the setup can be run again afterwards
