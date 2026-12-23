@@ -1510,6 +1510,7 @@ function renderCat(){
           h+=`<h3 class="gh">Top cards of ${esc(s[1])}<button data-set="${si}">See the set</button></h3>`+L.map(i=>catTile(d,i)).join('');
           }}
       return out(hits.length?`${hits.length} ${hits.length===1?'card':'cards'} with activity on Binderhub`:'',h,note)}
+    await Promise.resolve(BHUP).catch(()=>{});if(tok!==catTok)return;
     if(cat==='sealed'){let L;try{L=BH.sealed?await BH.sealed(g):null}catch(e){if(tok===catTok)out('',empty('Could not load listings',esc(e.message)));return}if(tok!==catTok)return;
       if(L===null)return out('',empty('Boxes and packs are not available yet','<p class="st">They start with the next site update.</p>'),'');
       return out('',L.length?L.map(lotTile).join(''):empty('No boxes or packs for sale yet','<button class="btn" data-act="boxnew">Sell a box or pack</button>'),L.length?'Postage not included':'')}
@@ -1910,8 +1911,9 @@ function renderMe(){
   if(ME)mfaGate();
   checkAdmin();renderOrders();renderKeys();if(curView()==='account')renderAccount();if(curView()==='cart'&&!location.hash.includes('/deck'))renderCart();if(dc){setWishBtn();loadOffers()}
 }
-BH.init((ev,u,changed)=>{ME=u;if(ev==='PASSWORD_RECOVERY')openAuth('newpass');if(changed)refreshMe();else renderMe()})
-  .then(u=>{ME=u;return refreshMe()}).then(afterOAuth).catch(e=>{console.warn(e);renderMe()});
+/* listing pages wait for this: opened by link, they can otherwise ask before the database connection is there */
+var BHUP=BH.init((ev,u,changed)=>{ME=u;if(ev==='PASSWORD_RECOVERY')openAuth('newpass');if(changed)refreshMe();else renderMe()});
+BHUP.then(u=>{ME=u;return refreshMe()}).then(afterOAuth).catch(e=>{console.warn(e);renderMe()});
 
 /* notifications: wishlist matches and order news, checked every minute while the page is open */
 let NOTES=[],nT=0;
