@@ -166,7 +166,7 @@ try {
     await page.click('#grid .tile[data-ck="WP11|WP11-EN007|||0"]');
     await page.waitForSelector('#dMain', { timeout: 10000 });
     check(/Rarity not confirmed yet/.test(await page.locator('#dMain .facts').textContent()), `${view}: unconfirmed rarity is labelled in the card window`);
-    await page.click('#dSellB');
+    await page.click(view === 'phone' ? '#dBarGo' : '#dSellB');
     check(await page.locator('#dSellP').isVisible() && !(await page.locator('#dMain').isVisible()), `${view}: "Sell this card" opens the sell page`);
     await page.click('#dSBack');
     check(await page.locator('#dMain').isVisible() && !(await page.locator('#dSellP').isVisible()), `${view}: Back returns to the card`);

@@ -47,7 +47,7 @@ async function run(browser, view, opts, lang, theme) {
   await page.click('#dWish'); check(await page.locator('#wsT').innerText() === c.name, say('tapped again, it opens the options'));
   await shot('card'); await page.keyboard.press('Escape');
   check(await page.locator('#wsDlg').isHidden() && await page.locator('#dName').isVisible(), say('Escape closes only the options'));
-  await page.click('#dClose'); await page.waitForFunction(() => !(history.state && history.state.bhDlg)); await page.waitForTimeout(300); // closing a window takes its Back step off first
+  await page.locator('#dClose:visible, #dBarX:visible').first().click(); await page.waitForFunction(() => !(history.state && history.state.bhDlg)); await page.waitForTimeout(300); // closing a window takes its Back step off first
   await page.evaluate(() => { location.hash = 'account/wishlist' });
   await row.waitFor({ timeout: 30000 });
   check(/1[.,]00/.test(await price()), say('a plain wish shows the cheapest copy of that printing'));
