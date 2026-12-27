@@ -37,7 +37,7 @@ async function run(browser, view, opts, lang, theme, full) {
     const B = window.BH;
     await B.signUp({ email: 'b@example.test', username: 'seller1', password: 'Passw0rd!x9' });
   });
-  await go('sell', '#boxNew'); await page.click('#boxNew'); await page.waitForSelector('#boxDlg:not(.hide)');
+  await go('sell', '.sellm summary'); await page.click('.sellm summary'); await page.click('#boxNew'); await page.waitForSelector('#boxDlg:not(.hide)');
   await page.fill('#boxN', 'Quarter Century Bonanza'); await page.click('#boxGo');
   check(await page.locator('#boxMsg').innerText() !== '', say('a missing price is asked for'));
   await page.fill('#boxP', '79.90'); await page.click('#boxGo'); await page.waitForSelector('#boxPost:not(.hide)'); check(true, say('a seller without postage for it is told'));
