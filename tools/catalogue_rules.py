@@ -11,6 +11,8 @@ validate(game, sets, cards) returns (cards, report):
   - another spelling of a rarity the same printing already has ("Starfoil" next to "Starfoil Rare") is a duplicate
     and is dropped;
   - corrections confirmed against an official source (catalogue_overrides.json) are applied;
+  - a row the source lists twice (same set, number, name, rarity, version and picture) is published once; a row the
+    official list confirms as a second artwork ("second_of" in catalogue_overrides.json) gets a version of its own;
   - Fusion World / Masters numbers are checked against the number written in the product name.
 report = {"aliases": {old key: new key or [candidate keys]}, "quarantine": [...], "dropped": [...], "fixed": [...], "review": [...],
           "names": {former name: today's name}}   (published as cat.json "formerNames", so old names are still found)
@@ -88,6 +90,21 @@ def _match(o, sets, c):
 # parentheses ("(Alternate Art)", "(Judge Pack Vol.14)") is a version.
 NAME_PARTS = {"dbsfw": {"Mini", "Great Ape"}, "dbsm": {"Mini", "Great Ape"}}
 
+# games whose source has no id of its own per printing, so a row it lists twice can only be the same printing again.
+# (Magic, Pokemon and Dragon Ball rows each have their own product or picture id: two rows are two products.)
+REPEATS = {"yugioh", "onepiece"}
+
+
+def same_looking(sets, cards):
+    """Printings nobody could tell apart on the site: [[row index, ...], ...]. Rows still waiting for a rarity are
+    left out (quarantine.json lists them)."""
+    by = {}
+    for i, c in enumerate(cards):
+        if c[3]:
+            by.setdefault((c[1], c[2], c[0], c[3], c[4], str(c[5])), []).append(i)
+    return [ix for ix in by.values() if len(ix) > 1]
+
+
 NAME_NO = re.compile(r"\s*-\s*([A-Z]{1,4}\d{0,3}[A-Z]?-[A-Z]?\d{2,4}[A-Z]?)$")
 
 
@@ -96,9 +113,10 @@ def validate(game, sets, cards, overrides=None):
     ov = overrides.get(game, {})
     cards = [list(c) for c in cards]
     old_keys = keys_of(sets, cards)
+    source_rarity = [c[3] for c in cards]
     report = {"aliases": {}, "quarantine": [], "dropped": [], "fixed": [], "review": [], "names": {}}
     used = [False] * len(cards)
-    drop, dup_of = set(), {}
+    drop, dup_of, same_as = set(), {}, {}
 
     par_review, img_ok, src_fixed = [], set(), []
     # 0. Dragon Ball: card numbers are upper case (Bandai's "BT26-016", not "Bt26-016", QA audit BH-05), and words
@@ -127,6 +145,11 @@ def validate(game, sets, cards, overrides=None):
     # 1. corrections confirmed against an official source: number, name, rarity, picture of one exact row
     for o in ov.get("rows", []):
         hits = [i for i, c in enumerate(cards) if _match(o, sets, c)]
+        first = o.get("second_of")
+        if first:
+            # the second artwork: the row that shares the first one's key, or the one the source marks (never the first)
+            twin = first.rsplit("|", 1)[0] + "|1"
+            hits = [i for i, k in enumerate(old_keys) if k == twin and cards[i][0] == o["name"]] or [i for i in hits if old_keys[i] != first]
         done = {**o, "number": o.get("to_number", o["number"]), "name": o.get("to_name", o["name"]),
                 "rarity": o.get("to_rarity", o.get("duplicate_of", o.get("rarity"))), "version": o.get("to_version", o.get("version"))}
         if not hits and any(_match(done, sets, c) for c in cards):
@@ -165,6 +188,8 @@ def validate(game, sets, cards, overrides=None):
                 c[idx] = o[field]
         if "to_img" in o:
             c[5] = o["to_img"] if o["to_img"] is not None else ""
+        if "to_price" in o:
+            c[6] = o["to_price"]
         used[hits[0]] = True
         if "to_img" in o:
             img_ok.add(hits[0])
@@ -230,6 +255,18 @@ def validate(game, sets, cards, overrides=None):
                                              **({"official": pending[old_keys[i]]} if old_keys[i] in pending else {})})
                 c[3] = ""
 
+    # 3b. the same printing listed twice by the source: published once, its key leads to the row that stays
+    if game in REPEATS:
+        seen = {}
+        for i, c in enumerate(cards):
+            if i in drop or i in img_ok or not c[3]:      # without a rarity nobody knows yet whether it is the same
+                continue
+            first = seen.setdefault((c[1], c[2], c[0], source_rarity[i], c[3], c[4], str(c[5])), i)
+            if first != i:
+                drop.add(i); same_as[i] = first
+                report["dropped"].append({"key": old_keys[i], "set": sets[c[1]][0], "number": c[2], "name": c[0], "source_rarity": source_rarity[i],
+                                          "why": "the source lists this printing twice", "duplicate_of": old_keys[first]})
+
     # 4. keys: every row whose key changed, and every dropped row, maps its old key to the new one
     keep = [i for i in range(len(cards)) if i not in drop]
     # a corrected row whose new key base (set|number|rarity|version) is already used by unchanged rows goes after
@@ -254,6 +291,9 @@ def validate(game, sets, cards, overrides=None):
             report["aliases"][was + "|0"] = new_of[j]
     for i in drop:
         c = cards[i]
+        if i in same_as:
+            report["aliases"][old_keys[i]] = new_of[same_as[i]]
+            continue
         cand = [new_of[j] for j in keep if cards[j][1] == c[1] and cards[j][2] == c[2] and cards[j][0] == c[0] and cards[j][4] == c[4]]
         r, kind = canon_rarity(game, c[3])
         if i in dup_of:                      # confirmed duplicate: exactly the printing the official list names
@@ -264,6 +304,14 @@ def validate(game, sets, cards, overrides=None):
     live_names = {c[0] for c in new_cards}
     report["names"] = {o: n for o, n in sorted(report["names"].items()) if o not in live_names and n in live_names}
     live = set(new_keys)
+    # second artworks: while both looked the same nobody could choose one, so every key the second row had leads to the
+    # first (normal) printing. A listing is never turned into the rarer artwork by itself.
+    for o in ov.get("rows", []):
+        first = o.get("second_of")
+        if first in live:
+            for k in (first.rsplit("|", 1)[0] + "|1", f"{o['set']}|{o['number']}|{o['rarity']}|{o.get('version') or ''}|0"):
+                if k not in live:
+                    report["aliases"][k] = first
     for k in [k for k in report["aliases"] if k in live]:      # an old key that is now another row's key stays that row's
         report["review"].append({"key": k, "problem": "old key is reused by another printing; alias not kept", "was": report["aliases"].pop(k)})
     return new_cards, report

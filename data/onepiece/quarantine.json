@@ -1,0 +1,47 @@
+{
+ "dropped": [
+  {
+   "key": "ST-25|ST25-001|C||1",
+   "set": "ST-25",
+   "number": "ST25-001",
+   "name": "Alvida",
+   "source_rarity": "C",
+   "why": "the source lists this printing twice",
+   "duplicate_of": "ST-25|ST25-001|C||0"
+  },
+  {
+   "key": "ST-25|ST25-003|SR||1",
+   "set": "ST-25",
+   "number": "ST25-003",
+   "name": "Crocodile & Mihawk",
+   "source_rarity": "SR",
+   "why": "the source lists this printing twice",
+   "duplicate_of": "ST-25|ST25-003|SR||0"
+  },
+  {
+   "key": "ST-25|ST25-004|SR||1",
+   "set": "ST-25",
+   "number": "ST25-004",
+   "name": "Buggy",
+   "source_rarity": "SR",
+   "why": "the source lists this printing twice",
+   "duplicate_of": "ST-25|ST25-004|SR||0"
+  }
+ ],
+ "fixed": [
+  {
+   "key": "OP14-EB04|OP14-080|L||1",
+   "name": "Gecko Moria - OP14-080",
+   "change": {
+    "to_version": "Alternate Art",
+    "to_img": "OP14-080_p1",
+    "to_price": null
+   },
+   "source": [
+    "https://en.onepiece-cardgame.com/cardlist/?freewords=OP14-080",
+    "https://www.tcgplayer.com/product/666573"
+   ],
+   "why": "Duplicate check 2026-12-27: optcgapi lists the normal leader twice and leaves out the alternate art Bandai lists as OP14-080_p1; like the other leaders of the set, the second row is that printing. Its price is the normal card's, so none is shown"
+  }
+ ]
+}
