@@ -155,6 +155,8 @@ def yugioh(cache, offline):
         sets.append([code, n, s.get("tcg_date") or "", ""])
         prs.sort(key=lambda cp: cp[1]["set_code"])
         for c, p in prs:
+            # YGOPRODeck writes a second artwork's print status ("New") or a deck's copy count ("2") in the rarity field
+            # and gives every row the first artwork's picture: catalogue_rules.validate() sorts these out
             r = p.get("set_rarity") or ""
             cards.append([c["name"], i, p["set_code"], r, "", c["card_images"][0]["id"], num(p.get("set_price")), c.get("humanReadableCardType", c.get("type", ""))])
     meta = {"source": "YGOPRODeck", "sourceUrl": "https://ygoprodeck.com", "currency": "USD", "priceNote": "TCGplayer price for this printing, via YGOPRODeck",
@@ -181,6 +183,8 @@ def onepiece(cache, offline):
     for i, sid in enumerate(sids):
         g = groups[sid]
         sets.append([sid, g[0]["set_name"], "", "Starter deck" if sid.startswith("ST") else "Booster"])
+        # optcgapi lists some prints twice (only the picture file's random suffix differs): both rows are read here, so
+        # catalogue_rules.validate() can drop the second and keep its old key as an alias
         g.sort(key=lambda c: (c["card_set_id"], c["card_image_id"]))
         for c in g:
             name, var = c["card_name"], []
@@ -465,6 +469,12 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
     # validation (tools/catalogue_rules.py): canonical rarities, no non-rarity values, confirmed corrections,
     # old keys of corrected printings kept as aliases so listings, wishlists and price history still find them
     cards, report = catalogue_rules.validate(key, sets, cards)
+    # nothing is written when two printings would look exactly the same: the published files stay, and the row needs a
+    # confirmed correction (second_of: another artwork; duplicate_of: the same card) in tools/catalogue_overrides.json
+    twins = catalogue_rules.same_looking(sets, cards)
+    if twins:
+        raise SystemExit(f"{key}: {len(twins)} printings cannot be told apart: "
+                         + "; ".join(f"{sets[cards[t[0]][1]][0]} {cards[t[0]][2]} {cards[t[0]][0]} ({cards[t[0]][3]})" for t in twins[:20]))
     # keys the source itself retired since the last build (a new version or rarity) keep leading to the card
     if os.path.exists(os.path.join(OUT, key, "cat.json")):
         _, before = catalogue_lib.read(key, os.path.dirname(OUT))

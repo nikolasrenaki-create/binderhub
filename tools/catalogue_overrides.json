@@ -1,5 +1,5 @@
 {
-  "_about": "Corrections confirmed against the publisher's official card list, applied by tools/catalogue_rules.py on every catalogue build and by tools/repair_catalogue.py. Each row matches exactly one printing by set, number, name (and rarity/version when given) and says what to change. to_img null: no picture until the next build supplies the product's own one. Add a row only with an official source. duplicate_of: the official list has no other printing; the row is dropped and its key points to that printing. pending: rows the official list could not settle, with what it says.",
+  "_about": "Corrections confirmed against the publisher's official card list, applied by tools/catalogue_rules.py on every catalogue build and by tools/repair_catalogue.py. Each row matches exactly one printing by set, number, name (and rarity/version when given) and says what to change. to_img null: no picture until the next build supplies the product's own one. Add a row only with an official source. duplicate_of: the official list has no other printing; the row is dropped and its key points to that printing. pending: rows the official list could not settle, with what it says. second_of: the official list has two printings of one set, number and rarity (two artworks); this row is the second one, gets its own version, and the keys it had while both looked the same lead to the first printing (second_of). to_price null: the source's price belongs to the other printing.",
   "dbsfw": {
     "rows": [
       {
@@ -1455,9 +1455,13 @@
         "rarity": "2",
         "to_rarity": "Common",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9122&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9122&request_locale=en",
+          "https://www.tcgplayer.com/product/661275"
         ],
-        "why": "QA audit BH-01: Konami lists L5DD-ENY20 as 2× Common; the catalogue already has Common, so this row is the Common printing"
+        "why": "Duplicate check 2026-12-27: Konami lists L5DD-ENY20 twice as Common, with artwork 1 and artwork 2; TCGplayer lists the second as \"Tuning (Alternate Art)\". Two real printings, not a duplicate",
+        "to_version": "Alternate art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/661275_400w.jpg",
+        "second_of": "L5DD|L5DD-ENY20|Common||0"
       },
       {
         "set": "CH02",
@@ -2390,9 +2394,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22690&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22690&request_locale=en",
+          "https://www.tcgplayer.com/product/714702"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN001 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN001 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Dark Magician, the Pharaoh's Servant (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714702_400w.jpg",
+        "second_of": "MAMO|MAMO-EN001|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2401,9 +2409,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22691&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22691&request_locale=en",
+          "https://www.tcgplayer.com/product/714704"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN002 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN002 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Kuriboh - Multiply! (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714704_400w.jpg",
+        "second_of": "MAMO|MAMO-EN002|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2412,9 +2424,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22692&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22692&request_locale=en",
+          "https://www.tcgplayer.com/product/714706"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN003 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN003 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Dark Magical Curtain (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714706_400w.jpg",
+        "second_of": "MAMO|MAMO-EN003|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2423,9 +2439,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22693&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22693&request_locale=en",
+          "https://www.tcgplayer.com/product/714708"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN004 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN004 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Favorite HERO Shining Flare Wingman (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714708_400w.jpg",
+        "second_of": "MAMO|MAMO-EN004|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2434,9 +2454,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22694&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22694&request_locale=en",
+          "https://www.tcgplayer.com/product/714710"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN005 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN005 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Favorite HERO Flame Wingman (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714710_400w.jpg",
+        "second_of": "MAMO|MAMO-EN005|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2445,9 +2469,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22695&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22695&request_locale=en",
+          "https://www.tcgplayer.com/product/714712"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN006 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN006 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Winged Kuriboh Sabatiel LV10 (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714712_400w.jpg",
+        "second_of": "MAMO|MAMO-EN006|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2456,9 +2484,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22696&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22696&request_locale=en",
+          "https://www.tcgplayer.com/product/714714"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN007 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN007 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Stardust Dragon - Victim Sanctuary (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714714_400w.jpg",
+        "second_of": "MAMO|MAMO-EN007|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2467,9 +2499,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22697&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22697&request_locale=en",
+          "https://www.tcgplayer.com/product/714716"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN008 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN008 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Starjunk Synchron (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714716_400w.jpg",
+        "second_of": "MAMO|MAMO-EN008|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2478,9 +2514,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22698&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22698&request_locale=en",
+          "https://www.tcgplayer.com/product/714718"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN009 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN009 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Synchro Emergency (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714718_400w.jpg",
+        "second_of": "MAMO|MAMO-EN009|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2489,9 +2529,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22699&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22699&request_locale=en",
+          "https://www.tcgplayer.com/product/714720"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN010 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN010 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Number 39: Utopia, Emissary of Light (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714720_400w.jpg",
+        "second_of": "MAMO|MAMO-EN010|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2500,9 +2544,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22700&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22700&request_locale=en",
+          "https://www.tcgplayer.com/product/714722"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN011 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN011 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Gagaga Magician - Gagaga Magic (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714722_400w.jpg",
+        "second_of": "MAMO|MAMO-EN011|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2511,9 +2559,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22701&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22701&request_locale=en",
+          "https://www.tcgplayer.com/product/714724"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN012 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN012 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Gagaga Girl - Cell Phone Subtraction (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714724_400w.jpg",
+        "second_of": "MAMO|MAMO-EN012|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2522,9 +2574,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22702&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22702&request_locale=en",
+          "https://www.tcgplayer.com/product/714726"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN013 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN013 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Odd-Eyes Pendulum Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714726_400w.jpg",
+        "second_of": "MAMO|MAMO-EN013|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2533,9 +2589,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22703&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22703&request_locale=en",
+          "https://www.tcgplayer.com/product/714728"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN014 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN014 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Horoscope Sorcerer, the Stargazer Magician (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714728_400w.jpg",
+        "second_of": "MAMO|MAMO-EN014|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2544,9 +2604,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22704&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22704&request_locale=en",
+          "https://www.tcgplayer.com/product/714730"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN015 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN015 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Astrograph Sorcerer, the Starfrost Magician (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714730_400w.jpg",
+        "second_of": "MAMO|MAMO-EN015|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2555,9 +2619,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22705&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22705&request_locale=en",
+          "https://www.tcgplayer.com/product/714732"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN016 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN016 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Decode Talker Integration (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714732_400w.jpg",
+        "second_of": "MAMO|MAMO-EN016|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2566,9 +2634,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22706&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22706&request_locale=en",
+          "https://www.tcgplayer.com/product/714734"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN017 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN017 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyberse Code Magician (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714734_400w.jpg",
+        "second_of": "MAMO|MAMO-EN017|Ultra Rare||0"
       },
       {
         "set": "MAMO",
@@ -2577,9 +2649,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22707&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22707&request_locale=en",
+          "https://www.tcgplayer.com/product/714736"
         ],
-        "why": "QA audit BH-01: Konami lists MAMO-EN018 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN018 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyberse Contract Witch (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714736_400w.jpg",
+        "second_of": "MAMO|MAMO-EN018|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2588,9 +2664,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22716&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22716&request_locale=en",
+          "https://www.tcgplayer.com/product/731470"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN001 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN001 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Blue-Eyes White Dragon, the White Phantom Beast (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731470_400w.jpg",
+        "second_of": "MAMS|MAMS-EN001|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2599,9 +2679,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22717&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22717&request_locale=en",
+          "https://www.tcgplayer.com/product/731474"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN002 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN002 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Deep-Eyes White Dragon, the Blue Abyss (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731474_400w.jpg",
+        "second_of": "MAMS|MAMS-EN002|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2610,9 +2694,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22718&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22718&request_locale=en",
+          "https://www.tcgplayer.com/product/731478"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN003 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN003 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"The Guiding Flute of Summoning Dragons (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731478_400w.jpg",
+        "second_of": "MAMS|MAMS-EN003|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2621,9 +2709,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22719&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22719&request_locale=en",
+          "https://www.tcgplayer.com/product/731482"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN004 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN004 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyber End Dragon, the Final Strike Dragon (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731482_400w.jpg",
+        "second_of": "MAMS|MAMS-EN004|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2632,9 +2724,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22720&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22720&request_locale=en",
+          "https://www.tcgplayer.com/product/731486"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN005 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN005 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyber Dragon, the Luminous Mech Dragon (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731486_400w.jpg",
+        "second_of": "MAMS|MAMS-EN005|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2643,9 +2739,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22721&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22721&request_locale=en",
+          "https://www.tcgplayer.com/product/731490"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN006 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN006 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Future Fusion Nova (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731490_400w.jpg",
+        "second_of": "MAMS|MAMS-EN006|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2654,9 +2754,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22722&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22722&request_locale=en",
+          "https://www.tcgplayer.com/product/731494"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN007 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN007 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Crimson Dragon Quetzalcoatl (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731494_400w.jpg",
+        "second_of": "MAMS|MAMS-EN007|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2665,9 +2769,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22723&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22723&request_locale=en",
+          "https://www.tcgplayer.com/product/731498"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN008 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN008 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Red Nova Dragon - Burning Soul (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731498_400w.jpg",
+        "second_of": "MAMS|MAMS-EN008|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2676,9 +2784,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22724&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22724&request_locale=en",
+          "https://www.tcgplayer.com/product/731502"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN009 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN009 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Red Dragon Archfiend's Chains (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731502_400w.jpg",
+        "second_of": "MAMS|MAMS-EN009|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2687,9 +2799,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22725&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22725&request_locale=en",
+          "https://www.tcgplayer.com/product/731506"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN010 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN010 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Neo Galaxy-Eyes Photon Dragon - Photon Howling (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731506_400w.jpg",
+        "second_of": "MAMS|MAMS-EN010|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2698,9 +2814,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22726&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22726&request_locale=en",
+          "https://www.tcgplayer.com/product/731510"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN011 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN011 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Galaxy-Eyes Photon Change Dragon (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731510_400w.jpg",
+        "second_of": "MAMS|MAMS-EN011|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2709,9 +2829,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22727&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22727&request_locale=en",
+          "https://www.tcgplayer.com/product/731514"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN012 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN012 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Galaxy Defense Robot Orbital 7 (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731514_400w.jpg",
+        "second_of": "MAMS|MAMS-EN012|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2720,9 +2844,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22728&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22728&request_locale=en",
+          "https://www.tcgplayer.com/product/731518"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN013 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN013 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Starving Venom Fusion Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731518_400w.jpg",
+        "second_of": "MAMS|MAMS-EN013|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2731,9 +2859,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22729&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22729&request_locale=en",
+          "https://www.tcgplayer.com/product/731522"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN014 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN014 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Clear Wing Synchro Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731522_400w.jpg",
+        "second_of": "MAMS|MAMS-EN014|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2742,9 +2874,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22730&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22730&request_locale=en",
+          "https://www.tcgplayer.com/product/731526"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN015 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN015 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Dark Rebellion Xyz Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731526_400w.jpg",
+        "second_of": "MAMS|MAMS-EN015|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2753,9 +2889,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22731&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22731&request_locale=en",
+          "https://www.tcgplayer.com/product/731530"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN016 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN016 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Borreload Liberator Dragon (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731530_400w.jpg",
+        "second_of": "MAMS|MAMS-EN016|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2764,9 +2904,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22732&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22732&request_locale=en",
+          "https://www.tcgplayer.com/product/731534"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN017 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN017 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Rokket Barrage (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731534_400w.jpg",
+        "second_of": "MAMS|MAMS-EN017|Ultra Rare||0"
       },
       {
         "set": "MAMS",
@@ -2775,9 +2919,13 @@
         "rarity": "New",
         "to_rarity": "Ultra Rare",
         "source": [
-          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22733&request_locale=en"
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22733&request_locale=en",
+          "https://www.tcgplayer.com/product/731538"
         ],
-        "why": "QA audit BH-01: Konami lists MAMS-EN018 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
+        "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN018 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Triple Borrel Launch (Extended Art)\". Two real printings, not a duplicate",
+        "to_version": "Extended art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731538_400w.jpg",
+        "second_of": "MAMS|MAMS-EN018|Ultra Rare||0"
       }
     ],
     "pending": {
@@ -2961,5 +3109,25 @@
         "note": "Konami's database does not list this number"
       }
     }
+  },
+  "onepiece": {
+    "rows": [
+      {
+        "set": "OP14-EB04",
+        "number": "OP14-080",
+        "name": "Gecko Moria - OP14-080",
+        "rarity": "L",
+        "version": "",
+        "to_version": "Alternate Art",
+        "to_img": "OP14-080_p1",
+        "to_price": null,
+        "second_of": "OP14-EB04|OP14-080|L||0",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP14-080",
+          "https://www.tcgplayer.com/product/666573"
+        ],
+        "why": "Duplicate check 2026-12-27: optcgapi lists the normal leader twice and leaves out the alternate art Bandai lists as OP14-080_p1; like the other leaders of the set, the second row is that printing. Its price is the normal card's, so none is shown"
+      }
+    ]
   }
 }

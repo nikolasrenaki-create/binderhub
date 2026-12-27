@@ -41,10 +41,11 @@ class PublishedYugioh(unittest.TestCase):
         for no, name in (("WCPP-EN009", "Red-Eyes Darkness Dragon"), ("WCPP-EN010", "Vampire Genesis"), ("WCPP-EN011", "Infernal Flame Emperor")):
             self.assertEqual(sorted(r["rarity"] for r in find(self.rows, no, name=name)), ["Rare"], no)
         self.assertEqual(load("data/yugioh/aliases.json")["WCPP|WCPP-EN009|Reprint||0"], "WCPP|WCPP-EN009|Rare||0")
-        # "New" in MAMO: Konami lists two Ultra Rare printings (artwork 1 and 2); the existing one keeps its key
+        # "New" in MAMO: Konami lists two Ultra Rare printings (artwork 1 and 2); the first keeps its key, the second is
+        # the extended art. Old keys lead to the first: the site never showed which artwork a listing was for
         mamo = load("data/yugioh/aliases.json")["MAMO|MAMO-EN001|New||0"]
-        self.assertEqual(mamo, "MAMO|MAMO-EN001|Ultra Rare||1")
-        self.assertIn("MAMO|MAMO-EN001|Ultra Rare||0", {r["key"] for r in self.rows})
+        self.assertEqual(mamo, "MAMO|MAMO-EN001|Ultra Rare||0")
+        self.assertIn("MAMO|MAMO-EN001|Ultra Rare|Extended art|0", {r["key"] for r in self.rows})
         psy = find(self.rows, "RA05-EN002", name="PSY-Frame Driver")
         self.assertIn("Platinum Secret Rare", [r["rarity"] for r in psy])
         self.assertEqual(len(psy), 7, "the other six legitimate rarities of the printing stay")
@@ -344,6 +345,159 @@ class Importer(unittest.TestCase):
         finally:
             bc.tcgcsv, bc.official = old
         self.assertEqual([(c[0], c[4], c[5]) for c in out], [("Fasha (Great Ape)", "", "FB11-100.webp"), ("Bardock (Great Ape)", "Alternate Art", "32")])
+
+
+class DuplicatePrintings(unittest.TestCase):
+    """The 41 look-alike pairs of 27 December 2026: 3 real duplicates (merged), 38 second artworks (told apart)."""
+    PAIRS = load("tests/fixtures/duplicate_printings_2026-12-27.json")
+    MAMO = ["Dark Magician, the Pharaoh's Servant", 1, "MAMO-EN001"]
+    FIRST = "MAMO|MAMO-EN001|Ultra Rare||0"
+    SECOND = "MAMO|MAMO-EN001|Ultra Rare|Extended art|0"
+    SETS = [["ST-25", "Buggy", "", ""], ["MAMO", "Magnificent Monsters", "", ""], ["OP14-EB04", "Azure", "", ""]]
+
+    def run_rules(self, game, cards, ov=None):
+        """validate() with only the given corrections; checks that running it on its own result changes nothing."""
+        ov = {game: {"rows": ov or []}}
+        out, rep = R.validate(game, self.SETS, cards, ov)
+        again, rep2 = R.validate(game, self.SETS, out, ov)
+        self.assertEqual(out, again)
+        self.assertTrue(all(rep["aliases"].get(k) == v for k, v in rep2["aliases"].items()))
+        self.assertEqual([r for r in rep["review"] + rep2["review"] if "override" in r], [])
+        return out, rep
+
+    def confirmed(self, game, no):
+        return [o for o in R.load_overrides()[game]["rows"] if o["number"] == no]
+
+    def test_every_pair_of_the_list(self):
+        self.assertEqual(len(self.PAIRS), 41)
+        self.assertEqual(sum(p["became"] is None for p in self.PAIRS), 3)
+        for game in ("yugioh", "onepiece"):
+            by = {r["key"]: r for r in rows(game)}
+            al = load(f"data/{game}/aliases.json")
+            for p in (p for p in self.PAIRS if p["game"] == game):
+                a = by[p["first"]]
+                self.assertEqual(a["name"], p["name"])
+                self.assertNotIn(p["second"], by)
+                self.assertEqual(al[p["second"]], p["first"])
+                base = p["first"].rsplit("|", 2)[0]
+                if p["became"]:
+                    b = by[f"{base}|{p['became']}|0"]
+                    self.assertEqual((b["name"], b["rarity"]), (a["name"], a["rarity"]))
+                    self.assertNotEqual(b["img"], a["img"], "its own picture")
+                    self.assertIsNone(b["price"], "never the other artwork's price")
+                else:
+                    self.assertEqual([k for k in by if k.startswith(base + "|")], [p["first"]])
+
+    def test_second_artworks_have_official_sources(self):
+        for game, host in (("yugioh", "https://www.db.yugioh-card.com/yugiohdb/"), ("onepiece", "https://en.onepiece-cardgame.com/cardlist/")):
+            two = [o for o in R.load_overrides()[game]["rows"] if "second_of" in o]
+            self.assertEqual(len(two), 37 if game == "yugioh" else 1)
+            for o in two:
+                self.assertTrue(o["source"][0].startswith(host) and "tcgplayer.com/product/" in o["source"][1], o["number"])
+                self.assertTrue(o["to_version"] and o["to_img"])
+
+    def test_no_game_publishes_two_printings_that_look_the_same(self):
+        for g in L.GAMES:
+            seen = {}
+            for r in rows(g):
+                if r["rarity"]:
+                    k = (r["set"], r["set_name"], r["number"], r["name"], r["rarity"], r["version"], str(r["img"]))
+                    self.assertNotIn(k, seen, g)
+                    seen[k] = 1
+
+    def test_print_the_source_lists_twice_is_published_once(self):
+        a = ["Alvida", 0, "ST25-001", "C", "", "ST25-001", 4.66, "Character"]
+        out, rep = self.run_rules("onepiece", [a, list(a), ["Buggy", 0, "ST25-004", "SR", "", "ST25-004", 1.3, ""]])
+        self.assertEqual([c[2] for c in out], ["ST25-001", "ST25-004"])
+        self.assertEqual(rep["aliases"], {"ST-25|ST25-001|C||1": "ST-25|ST25-001|C||0"})
+        self.assertEqual([d["duplicate_of"] for d in rep["dropped"]], ["ST-25|ST25-001|C||0"])
+
+    def test_another_picture_name_or_version_is_not_a_duplicate(self):
+        a = ["Jack", 0, "X-1", "SR", "", "X-1", 1, ""]
+        cards = [a, ["Jack", 0, "X-1", "SR", "", "X-1_p1", 6, ""], ["Jack (SP)", 0, "X-1", "SR", "", "X-1", 9, ""], ["Jack", 0, "X-1", "SR", "Parallel", "X-1", 6, ""]]
+        out, rep = self.run_rules("onepiece", cards)
+        self.assertEqual((out, rep["aliases"], rep["dropped"]), (cards, {}, []))
+
+    def test_games_with_an_id_per_product_never_merge(self):
+        a = ["Son Goku", 0, "P-001", "PR", "", "P-001.webp", 1, ""]
+        self.assertEqual(len(self.run_rules("dbsfw", [a, list(a)])[0]), 2)
+
+    def test_rows_waiting_for_a_rarity_are_not_merged(self):
+        a = self.MAMO
+        out, rep = self.run_rules("yugioh", [a + ["New", "", 5, None, ""], a + ["2", "", 5, None, ""]])
+        self.assertEqual((len(out), rep["dropped"]), (2, []))
+
+    def test_second_artwork_whatever_the_source_writes(self):
+        ov, a = self.confirmed("yugioh", "MAMO-EN001"), self.MAMO
+        ur = a + ["Ultra Rare", "", 88570003, None, "Effect Monster"]
+        ext = a + ["Ultra Rare", "Extended art", 88570003, None, "Effect Monster"]
+        for other in (a + ["New", "", 88570003, None, "Effect Monster"], list(ur), ext):     # today, plainly twice, corrected
+            for cards in ([ur, other], [other, ur]):
+                out, rep = self.run_rules("yugioh", cards, ov)
+                self.assertEqual(set(R.keys_of(self.SETS, out)), {self.FIRST, self.SECOND})
+                pic = {c[4]: c[5] for c in out}
+                self.assertEqual(pic[""], 88570003)
+                self.assertIn("/product/714702_", pic["Extended art"])
+                self.assertEqual(rep["aliases"], {"MAMO|MAMO-EN001|Ultra Rare||1": self.FIRST, "MAMO|MAMO-EN001|New||0": self.FIRST})
+
+    def test_first_artwork_alone_is_never_taken_for_the_second(self):
+        cards = [self.MAMO + ["Ultra Rare", "", 88570003, None, ""]]
+        out, rep = R.validate("yugioh", self.SETS, cards, {"yugioh": {"rows": self.confirmed("yugioh", "MAMO-EN001")}})
+        self.assertEqual(out, cards)
+        self.assertEqual(len([r for r in rep["review"] if "override" in r]), 1, "the build stops and says so")
+
+    def test_gecko_moria_alternate_art(self):
+        a = ["Gecko Moria - OP14-080", 2, "OP14-080", "L", "", "OP14-080", 0.13, "Leader"]
+        out, rep = self.run_rules("onepiece", [a, list(a)], self.confirmed("onepiece", "OP14-080"))
+        self.assertEqual([(c[4], c[5], c[6]) for c in out], [("", "OP14-080", 0.13), ("Alternate Art", "OP14-080_p1", None)])
+        self.assertEqual(rep["aliases"], {"OP14-EB04|OP14-080|L||1": "OP14-EB04|OP14-080|L||0"})
+        # the source adds the printing itself: its own price stays
+        out, _ = self.run_rules("onepiece", [a, a[:4] + ["Alternate Art", "OP14-080_p1", 10.82, "Leader"]], self.confirmed("onepiece", "OP14-080"))
+        self.assertEqual([c[6] for c in out], [0.13, 10.82])
+
+    def test_importer_with_the_source_answers(self):
+        """onepiece() and yugioh() on the answers the two sources gave, then the rules: no look-alikes, nothing lost."""
+        import tempfile
+        op = lambda name, no, img, sfx: {"card_name": name, "set_id": "ST-25", "set_name": "Buggy", "card_set_id": no, "rarity": "C", "card_image_id": img,
+                                         "market_price": 4.66, "card_type": "Character", "card_color": "Blue", "sub_types": "", "card_image": f"https://x/{no}{sfx}.jpg"}
+        ygo = lambda r: {"set_name": "Magnificent Monsters", "set_code": "MAMO-EN001", "set_rarity": r, "set_price": "0"}
+        files = {"op/sets.json": [], "op/setcards.json": [], "op/stcards.json": [op("Alvida", "ST25-001", "ST25-001", ""), op("Alvida", "ST25-001", "ST25-001", "_xelVoJm"),
+                                                                                op("Alvida (Alternate Art)", "ST25-001", "ST25-001_p1", "")],
+                 "ygo/sets.json": [{"set_name": "Magnificent Monsters", "set_code": "MAMO", "tcg_date": "2026-01-01"}], "ygo/staples.json": {"data": []},
+                 "ygo/cards.json": {"data": [{"name": self.MAMO[0], "type": "Effect Monster", "card_images": [{"id": 88570003}],
+                                              "card_sets": [ygo(r) for r in ("Grand Master Rare", "New", "Starlight Rare", "Ultra Rare")]}]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            for p, v in files.items():
+                os.makedirs(os.path.dirname(os.path.join(tmp, p)), exist_ok=True)
+                with open(os.path.join(tmp, p), "w") as f:
+                    json.dump(v, f)
+            for fn, game, ov, want in ((bc.onepiece, "onepiece", [], {"ST-25|ST25-001|C||0", "ST-25|ST25-001|C|Alternate Art|0"}),
+                                       (bc.yugioh, "yugioh", self.confirmed("yugioh", "MAMO-EN001"),
+                                        {self.FIRST, self.SECOND, "MAMO|MAMO-EN001|Grand Master Rare||0", "MAMO|MAMO-EN001|Starlight Rare||0"})):
+                _, sets, cards = fn(tmp, True)
+                out, _ = R.validate(game, sets, cards, {game: {"rows": ov}})
+                self.assertEqual(set(R.keys_of(sets, out)), want)
+                self.assertEqual(R.same_looking(sets, out), [])
+
+    def test_build_refuses_look_alikes(self):
+        # a correction that makes a row look like another one must say whether it is a second artwork or a duplicate
+        import unittest.mock as m
+        a = ["Card", 0, "ST25-009", "C", "", "x", 1, ""]
+        with m.patch.object(R, "validate", lambda g, s, c: (c, {})), m.patch.object(R, "publish_report") as pub:
+            with self.assertRaisesRegex(SystemExit, "cannot be told apart.*ST25-009"):
+                bc.write("onepiece", "One Piece", {}, [["ST-25", "Buggy", "", ""]], [a, list(a)], prices=False)
+        pub.assert_not_called()
+
+    def test_price_history_follows(self):
+        import gzip, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "history", "onepiece"))
+            p = os.path.join(tmp, "history", "onepiece", "2026-12-14.json.gz")
+            with gzip.open(p, "wt") as f:
+                json.dump({"ST-25|ST25-001|C||0": 6.42, "ST-25|ST25-001|C||1": 6.4, "ST-25|ST25-003|SR||1": 7.19}, f)
+            R.rekey_history("onepiece", load("data/onepiece/aliases.json"), tmp)
+            with gzip.open(p, "rt") as f:
+                self.assertEqual(json.load(f), {"ST-25|ST25-001|C||0": 6.42, "ST-25|ST25-003|SR||0": 7.19}, "the kept row's price wins, no price is lost")
 
 
 class Continuity(unittest.TestCase):

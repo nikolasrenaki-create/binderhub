@@ -39,10 +39,29 @@ def decode(game):
     return d, meta, sets, cards
 
 
+def keep_findings(path, had):
+    """The published rows no longer show what the source wrote (a quarantined row has an empty rarity), so what earlier
+    builds found stays listed in quarantine.json; this run's findings are added."""
+    now = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    out = {}
+    for part in ("quarantine", "dropped", "fixed", "review"):
+        new = now.get(part, [])
+        keys = {x.get("key") for x in new if x.get("key")}
+        rows = [x for x in had.get(part, []) if x.get("key") not in keys and x not in new] + new
+        if rows:
+            out[part] = rows
+    if out:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+
+
 def repair(game):
     d, meta, sets, cards = decode(game)
     built, before = tiles(game)
+    qpath = os.path.join(bc.OUT, game, "quarantine.json")
+    had = json.load(open(qpath, encoding="utf-8")) if os.path.exists(qpath) else {}
     info = bc.write(game, d["game"], meta, sets, cards, prices=False, built=d["built"])
+    keep_findings(qpath, had)
     # picture sheets cut from the uncorrected catalogue (same build date, so the site still uses them)
     sp_path = os.path.join(bc.OUT, "img", game + ".json")
     if os.path.exists(sp_path):

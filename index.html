@@ -1074,12 +1074,12 @@ const GAMES=[['yugioh','Yu-Gi-Oh!','#8b3fd1'],['pokemon','Pokémon','#c99700'],[
 const PLAY={yugioh:3,pokemon:4,magic:4,onepiece:4,dbsfw:4,dbsm:4};
 const GN=Object.fromEntries(GAMES.map(g=>[g[0],g])),CONDS=['MT','NM','EX','GD','LP','PL','PO'];
 const KEY='bh-v3';
-const IMG={magic:id=>`https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`,pokemon:id=>id.startsWith("http")?id:`https://images.pokemontcg.io/${id}`,yugioh:id=>`https://images.ygoprodeck.com/images/cards_small/${id}.jpg`,onepiece:id=>`https://optcgapi.com/media/static/Card_Images/${id}.jpg`,
+const IMG={magic:id=>`https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`,pokemon:id=>id.startsWith("http")?id:`https://images.pokemontcg.io/${id}`,yugioh:id=>String(id).startsWith('http')?id:`https://images.ygoprodeck.com/images/cards_small/${id}.jpg`,onepiece:id=>`https://optcgapi.com/media/static/Card_Images/${id}.jpg`,
   dbsfw:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_400w.jpg`:`https://www.dbs-cardgame.com/fw/images/cards/card/en/${id}`,
   dbsm:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_400w.jpg`:`https://www.dbs-cardgame.com/images/cardlist/cardimg/${id}`};
 
 /* bigger pictures for the full-screen view; the normal one stays as the fallback */
-const IMGB={magic:id=>IMG.magic(id).replace('/normal/','/large/'),pokemon:id=>id.startsWith("http")?id:IMG.pokemon(id).replace(/\.png$/,'_hires.png'),yugioh:id=>`https://images.ygoprodeck.com/images/cards/${id}.jpg`,onepiece:id=>IMG.onepiece(id),dbsfw:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsfw(id),dbsm:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsm(id)};
+const IMGB={magic:id=>IMG.magic(id).replace('/normal/','/large/'),pokemon:id=>id.startsWith("http")?id:IMG.pokemon(id).replace(/\.png$/,'_hires.png'),yugioh:id=>String(id).startsWith('http')?id.replace('_400w.','_in_1000x1000.'):`https://images.ygoprodeck.com/images/cards/${id}.jpg`,onepiece:id=>IMG.onepiece(id),dbsfw:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsfw(id),dbsm:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsm(id)};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.stock)S={stock:[],orders:[],keys:[],fx:0.9};
 S.stock.forEach(x=>{if(x.k&&x.k.split('|').length===4)x.k=`${x.set}|${x.no}|${x.rar}|${x.v}|0`});

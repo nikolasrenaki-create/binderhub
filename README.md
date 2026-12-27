@@ -70,6 +70,11 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
 - **Confirmed corrections** go in `tools/catalogue_overrides.json`, one row per printing, with the official source.
   If the source changes so that a correction no longer matches, the build stops. A corrected name keeps its old name
   searchable and importable (`formerNames` in `cat.json`).
+- **Look-alike printings**: One Piece and Yu-Gi-Oh! rows the source lists twice (same set, number, name, rarity, version and
+  picture) are published once, and the second key leads to the first. A second artwork the official list confirms has a
+  `second_of` row in `tools/catalogue_overrides.json`: it gets its own version (“Extended art”) and picture, and old keys
+  lead to the first, normal artwork, because the site could not show which one a listing meant. The build stops if two
+  printings would still look the same. (27 December 2026: 41 pairs checked, 3 merged, 38 told apart.)
 - **Dragon Ball names**: words in brackets that are part of Bandai's card name (“(Great Ape)”, “(Mini)”, `NAME_PARTS`)
   stay in the name; other brackets (“(Alternate Art)”) are the version. Card numbers are upper case.
 - **Dragon Ball numbers**: a number is trusted for the official picture only if the number in the product name agrees and
