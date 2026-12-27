@@ -3,8 +3,8 @@
   "key": "magic",
   "game": "Magic",
   "sets": 1008,
-  "cards": 111150,
-  "built": "2026-12-25",
+  "cards": 111153,
+  "built": "2026-12-27",
   "source": "Scryfall",
   "currency": "EUR",
   "assets": [
@@ -28,9 +28,9 @@
  {
   "key": "yugioh",
   "game": "Yu-Gi-Oh!",
-  "sets": 1035,
-  "cards": 44931,
-  "built": "2026-12-19",
+  "sets": 1034,
+  "cards": 44910,
+  "built": "2026-12-27",
   "source": "YGOPRODeck",
   "currency": "USD",
   "assets": [

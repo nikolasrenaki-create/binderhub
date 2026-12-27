@@ -436,6 +436,16 @@
     "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=23419&request_locale=en",
     "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
    }
+  },
+  {
+   "key": "NKC1|NKC1-EN002|Reprint||0",
+   "set": "NKC1",
+   "set_name": "Nike collaboration cards",
+   "number": "NKC1-EN002",
+   "name": "Red-Eyes Black Dragon",
+   "source_rarity": "Reprint",
+   "why": "not a rarity",
+   "siblings": []
   }
  ],
  "dropped": [
@@ -1981,12 +1991,15 @@
    "key": "L5DD|L5DD-ENY20|2||0",
    "name": "Tuning",
    "change": {
-    "to_rarity": "Common"
+    "to_rarity": "Common",
+    "to_version": "Alternate art",
+    "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/661275_400w.jpg"
    },
    "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9122&request_locale=en"
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9122&request_locale=en",
+    "https://www.tcgplayer.com/product/661275"
    ],
-   "why": "QA audit BH-01: Konami lists L5DD-ENY20 as 2× Common; the catalogue already has Common, so this row is the Common printing"
+   "why": "Duplicate check 2026-12-27: Konami lists L5DD-ENY20 twice as Common, with artwork 1 and artwork 2; TCGplayer lists the second as \"Tuning (Alternate Art)\". Two real printings, not a duplicate"
   },
   {
    "key": "CH02|CH02-EN001|New artwork||0",
@@ -2916,416 +2929,6 @@
    "key": "MAMO|MAMO-EN001|New||0",
    "name": "Dark Magician, the Pharaoh's Servant",
    "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22690&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN001 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN002|New||0",
-   "name": "Kuriboh - Multiply!",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22691&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN002 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN003|New||0",
-   "name": "Dark Magical Curtain",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22692&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN003 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN004|New||0",
-   "name": "Favorite HERO Shining Flare Wingman",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22693&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN004 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN005|New||0",
-   "name": "Favorite HERO Flame Wingman",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22694&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN005 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN006|New||0",
-   "name": "Winged Kuriboh Sabatiel LV10",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22695&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN006 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN007|New||0",
-   "name": "Stardust Dragon - Victim Sanctuary",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22696&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN007 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN008|New||0",
-   "name": "Starjunk Synchron",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22697&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN008 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN009|New||0",
-   "name": "Synchro Emergency",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22698&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN009 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN010|New||0",
-   "name": "Number 39: Utopia, Emissary of Light",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22699&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN010 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN011|New||0",
-   "name": "Gagaga Magician - Gagaga Magic",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22700&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN011 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN012|New||0",
-   "name": "Gagaga Girl - Cell Phone Subtraction",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22701&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN012 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN013|New||0",
-   "name": "Odd-Eyes Pendulum Dragon, Four Heavenly Dragons",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22702&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN013 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN014|New||0",
-   "name": "Horoscope Sorcerer, the Stargazer Magician",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22703&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN014 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN015|New||0",
-   "name": "Astrograph Sorcerer, the Starfrost Magician",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22704&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN015 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN016|New||0",
-   "name": "Decode Talker Integration",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22705&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN016 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN017|New||0",
-   "name": "Cyberse Code Magician",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22706&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN017 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMO|MAMO-EN018|New||0",
-   "name": "Cyberse Contract Witch",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22707&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMO-EN018 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN001|New||0",
-   "name": "Blue-Eyes White Dragon, the White Phantom Beast",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22716&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN001 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN002|New||0",
-   "name": "Deep-Eyes White Dragon, the Blue Abyss",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22717&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN002 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN003|New||0",
-   "name": "The Guiding Flute of Summoning Dragons",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22718&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN003 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN004|New||0",
-   "name": "Cyber End Dragon, the Final Strike Dragon",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22719&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN004 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN005|New||0",
-   "name": "Cyber Dragon, the Luminous Mech Dragon",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22720&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN005 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN006|New||0",
-   "name": "Future Fusion Nova",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22721&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN006 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN007|New||0",
-   "name": "Crimson Dragon Quetzalcoatl",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22722&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN007 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN008|New||0",
-   "name": "Red Nova Dragon - Burning Soul",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22723&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN008 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN009|New||0",
-   "name": "Red Dragon Archfiend's Chains",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22724&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN009 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN010|New||0",
-   "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22725&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN010 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN011|New||0",
-   "name": "Galaxy-Eyes Photon Change Dragon",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22726&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN011 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN012|New||0",
-   "name": "Galaxy Defense Robot Orbital 7",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22727&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN012 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN013|New||0",
-   "name": "Starving Venom Fusion Dragon, Four Heavenly Dragons",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22728&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN013 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN014|New||0",
-   "name": "Clear Wing Synchro Dragon, Four Heavenly Dragons",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22729&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN014 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN015|New||0",
-   "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22730&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN015 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN016|New||0",
-   "name": "Borreload Liberator Dragon",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22731&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN016 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN017|New||0",
-   "name": "Rokket Barrage",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22732&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN017 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "MAMS|MAMS-EN018|New||0",
-   "name": "Triple Borrel Launch",
-   "change": {
-    "to_rarity": "Ultra Rare"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22733&request_locale=en"
-   ],
-   "why": "QA audit BH-01: Konami lists MAMS-EN018 as 2× Ultra Rare, Starlight Rare, Grand Master Rare; the catalogue already has Grand Master Rare, Starlight Rare, Ultra Rare, so this row is the Ultra Rare printing"
-  },
-  {
-   "key": "L5DD|L5DD-ENY20|Common||1",
-   "name": "Tuning",
-   "change": {
-    "to_rarity": "Common",
-    "to_version": "Alternate art",
-    "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/661275_400w.jpg"
-   },
-   "source": [
-    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=9122&request_locale=en",
-    "https://www.tcgplayer.com/product/661275"
-   ],
-   "why": "Duplicate check 2026-12-27: Konami lists L5DD-ENY20 twice as Common, with artwork 1 and artwork 2; TCGplayer lists the second as \"Tuning (Alternate Art)\". Two real printings, not a duplicate"
-  },
-  {
-   "key": "MAMO|MAMO-EN001|Ultra Rare||1",
-   "name": "Dark Magician, the Pharaoh's Servant",
-   "change": {
     "to_rarity": "Ultra Rare",
     "to_version": "Extended art",
     "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/714702_400w.jpg"
@@ -3337,7 +2940,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN001 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Dark Magician, the Pharaoh's Servant (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN002|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN002|New||0",
    "name": "Kuriboh - Multiply!",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3351,7 +2954,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN002 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Kuriboh - Multiply! (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN003|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN003|New||0",
    "name": "Dark Magical Curtain",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3365,7 +2968,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN003 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Dark Magical Curtain (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN004|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN004|New||0",
    "name": "Favorite HERO Shining Flare Wingman",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3379,7 +2982,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN004 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Favorite HERO Shining Flare Wingman (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN005|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN005|New||0",
    "name": "Favorite HERO Flame Wingman",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3393,7 +2996,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN005 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Favorite HERO Flame Wingman (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN006|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN006|New||0",
    "name": "Winged Kuriboh Sabatiel LV10",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3407,7 +3010,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN006 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Winged Kuriboh Sabatiel LV10 (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN007|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN007|New||0",
    "name": "Stardust Dragon - Victim Sanctuary",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3421,7 +3024,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN007 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Stardust Dragon - Victim Sanctuary (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN008|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN008|New||0",
    "name": "Starjunk Synchron",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3435,7 +3038,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN008 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Starjunk Synchron (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN009|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN009|New||0",
    "name": "Synchro Emergency",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3449,7 +3052,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN009 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Synchro Emergency (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN010|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN010|New||0",
    "name": "Number 39: Utopia, Emissary of Light",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3463,7 +3066,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN010 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Number 39: Utopia, Emissary of Light (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN011|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN011|New||0",
    "name": "Gagaga Magician - Gagaga Magic",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3477,7 +3080,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN011 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Gagaga Magician - Gagaga Magic (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN012|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN012|New||0",
    "name": "Gagaga Girl - Cell Phone Subtraction",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3491,7 +3094,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN012 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Gagaga Girl - Cell Phone Subtraction (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN013|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN013|New||0",
    "name": "Odd-Eyes Pendulum Dragon, Four Heavenly Dragons",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3505,7 +3108,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN013 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Odd-Eyes Pendulum Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN014|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN014|New||0",
    "name": "Horoscope Sorcerer, the Stargazer Magician",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3519,7 +3122,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN014 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Horoscope Sorcerer, the Stargazer Magician (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN015|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN015|New||0",
    "name": "Astrograph Sorcerer, the Starfrost Magician",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3533,7 +3136,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN015 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Astrograph Sorcerer, the Starfrost Magician (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN016|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN016|New||0",
    "name": "Decode Talker Integration",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3547,7 +3150,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN016 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Decode Talker Integration (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN017|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN017|New||0",
    "name": "Cyberse Code Magician",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3561,7 +3164,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN017 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyberse Code Magician (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMO|MAMO-EN018|Ultra Rare||1",
+   "key": "MAMO|MAMO-EN018|New||0",
    "name": "Cyberse Contract Witch",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3575,7 +3178,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMO-EN018 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyberse Contract Witch (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN001|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN001|New||0",
    "name": "Blue-Eyes White Dragon, the White Phantom Beast",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3589,7 +3192,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN001 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Blue-Eyes White Dragon, the White Phantom Beast (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN002|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN002|New||0",
    "name": "Deep-Eyes White Dragon, the Blue Abyss",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3603,7 +3206,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN002 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Deep-Eyes White Dragon, the Blue Abyss (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN003|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN003|New||0",
    "name": "The Guiding Flute of Summoning Dragons",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3617,7 +3220,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN003 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"The Guiding Flute of Summoning Dragons (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN004|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN004|New||0",
    "name": "Cyber End Dragon, the Final Strike Dragon",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3631,7 +3234,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN004 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyber End Dragon, the Final Strike Dragon (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN005|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN005|New||0",
    "name": "Cyber Dragon, the Luminous Mech Dragon",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3645,7 +3248,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN005 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Cyber Dragon, the Luminous Mech Dragon (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN006|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN006|New||0",
    "name": "Future Fusion Nova",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3659,7 +3262,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN006 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Future Fusion Nova (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN007|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN007|New||0",
    "name": "Crimson Dragon Quetzalcoatl",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3673,7 +3276,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN007 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Crimson Dragon Quetzalcoatl (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN008|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN008|New||0",
    "name": "Red Nova Dragon - Burning Soul",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3687,7 +3290,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN008 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Red Nova Dragon - Burning Soul (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN009|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN009|New||0",
    "name": "Red Dragon Archfiend's Chains",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3701,7 +3304,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN009 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Red Dragon Archfiend's Chains (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN010|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN010|New||0",
    "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3715,7 +3318,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN010 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Neo Galaxy-Eyes Photon Dragon - Photon Howling (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN011|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN011|New||0",
    "name": "Galaxy-Eyes Photon Change Dragon",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3729,7 +3332,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN011 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Galaxy-Eyes Photon Change Dragon (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN012|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN012|New||0",
    "name": "Galaxy Defense Robot Orbital 7",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3743,7 +3346,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN012 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Galaxy Defense Robot Orbital 7 (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN013|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN013|New||0",
    "name": "Starving Venom Fusion Dragon, Four Heavenly Dragons",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3757,7 +3360,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN013 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Starving Venom Fusion Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN014|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN014|New||0",
    "name": "Clear Wing Synchro Dragon, Four Heavenly Dragons",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3771,7 +3374,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN014 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Clear Wing Synchro Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN015|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN015|New||0",
    "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3785,7 +3388,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN015 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Dark Rebellion Xyz Dragon, Four Heavenly Dragons (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN016|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN016|New||0",
    "name": "Borreload Liberator Dragon",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3799,7 +3402,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN016 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Borreload Liberator Dragon (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN017|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN017|New||0",
    "name": "Rokket Barrage",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3813,7 +3416,7 @@
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN017 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Rokket Barrage (Extended Art)\". Two real printings, not a duplicate"
   },
   {
-   "key": "MAMS|MAMS-EN018|Ultra Rare||1",
+   "key": "MAMS|MAMS-EN018|New||0",
    "name": "Triple Borrel Launch",
    "change": {
     "to_rarity": "Ultra Rare",
@@ -3825,6 +3428,264 @@
     "https://www.tcgplayer.com/product/731538"
    ],
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN018 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Triple Borrel Launch (Extended Art)\". Two real printings, not a duplicate"
+  }
+ ],
+ "review": [
+  {
+   "key": "YGLD|YGLD-ENB03|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "YGLD|YGLD-ENA04|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "YGLD|YGLD-ENC10|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "SESL|SESL-EN027|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MAGO|MAGO-EN024|Premium Gold Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MGED|MGED-EN024|Premium Gold Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "HAC1|HAC1-EN003|Duel Terminal Ultra Parallel Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "GFP2|GFP2-EN176|Ghost Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "GFP2|GFP2-EN177|Ghost Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "GFP2|GTP2-EN176|Ghost Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "GFP2|GTP2-EN177|Ghost Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "LDS3|LDS3-EN082|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MP22|MP22-EN267|Prismatic Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MP22|MP22-EN268|Prismatic Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MAMA|MAMA-EN105|Ultra Rare (Pharaoh's Rare)||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MAMA|MAMA-EN107|Ultra Rare (Pharaoh's Rare)||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "SGX3|SGX3-ENB02|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "LC01|LC01-EN006|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "SBC1|SBC1-ENA05|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "SBC1|SBC1-ENA05|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "SBC1|SBC1-ENF01|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "SBC1|SBC1-ENF01|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "TN23|TN23-EN003|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "TN23|TN23-EN011|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN005|Collector's Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN005|Platinum Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN005|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN005|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN005|Super Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN005|Ultimate Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN005|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN019|Collector's Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN019|Platinum Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN019|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN019|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN019|Super Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN019|Ultimate Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA01|RA01-EN019|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "STAS|STAX-EN016|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "STAS|STAX-EN020|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "LART|LART-EN066|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MP24|MP24-EN009|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "MP24|MP24-EN053|Prismatic Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA03|RA03-EN123|Platinum Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA03|RA03-EN123|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "CRBR|CRBR-EN041|Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "CRBR|CRBR-EN041|Super Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA04|RA04-EN107|Platinum Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA04|RA04-EN107|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA04|RA04-EN157|Platinum Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA04|RA04-EN157|Quarter Century Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "L5DD|L5DD-ENS01|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "L5DD|L5DD-ENY36|Common||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "CH02|CH02-EN008|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA05|RA05-EN084|Starlight Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA05|RA05-EN084|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA05|RA05-EN090|Starlight Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA05|RA05-EN090|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA05|RA05-EN097|Starlight Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "RA05|RA05-EN097|Ultra Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "BLGG|BLGG-EN003|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "BLGG|BLGG-EN003|Starlight Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "BLGG|BLGG-EN005|Secret Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
+  },
+  {
+   "key": "BLGG|BLGG-EN005|Starlight Rare||0",
+   "problem": "printing no longer in the source; listings with this key keep their text"
   }
  ]
 }
