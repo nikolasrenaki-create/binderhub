@@ -2926,6 +2926,17 @@
         "to_version": "Extended art",
         "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/731538_400w.jpg",
         "second_of": "MAMS|MAMS-EN018|Ultra Rare||0"
+      },
+      {
+        "set": "NKC1",
+        "number": "NKC1-EN002",
+        "name": "Red-Eyes Black Dragon",
+        "rarity": "Reprint",
+        "to_rarity": "Prismatic Secret Rare",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4088&request_locale=en"
+        ],
+        "why": "Checked 2026-12-28: Konami lists NKC1-EN002 only as Prismatic Secret Rare"
       }
     ],
     "pending": {

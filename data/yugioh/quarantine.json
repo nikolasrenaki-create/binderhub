@@ -436,16 +436,6 @@
     "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=23419&request_locale=en",
     "note": "Konami lists Ultra Rare, Secret Rare, Starlight Rare; the source has fewer rows, so which printing this row is cannot be told"
    }
-  },
-  {
-   "key": "NKC1|NKC1-EN002|Reprint||0",
-   "set": "NKC1",
-   "set_name": "Nike collaboration cards",
-   "number": "NKC1-EN002",
-   "name": "Red-Eyes Black Dragon",
-   "source_rarity": "Reprint",
-   "why": "not a rarity",
-   "siblings": []
   }
  ],
  "dropped": [
@@ -3428,6 +3418,17 @@
     "https://www.tcgplayer.com/product/731538"
    ],
    "why": "Duplicate check 2026-12-27: Konami lists MAMS-EN018 twice as Ultra Rare, with artwork 1 and artwork 2; TCGplayer lists the second as \"Triple Borrel Launch (Extended Art)\". Two real printings, not a duplicate"
+  },
+  {
+   "key": "NKC1|NKC1-EN002|Reprint||0",
+   "name": "Red-Eyes Black Dragon",
+   "change": {
+    "to_rarity": "Prismatic Secret Rare"
+   },
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4088&request_locale=en"
+   ],
+   "why": "Checked 2026-12-28: Konami lists NKC1-EN002 only as Prismatic Secret Rare"
   }
  ],
  "review": [
