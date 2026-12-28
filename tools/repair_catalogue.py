@@ -3,11 +3,12 @@
 touching prices: the same checks every build now runs (QA audit BH-01, BH-02, BH-03).
 
     python3 tools/repair_catalogue.py yugioh dbsfw     # rewrite those games' files
+    python3 tools/repair_catalogue.py yugioh --from 9c11013   # also bring back printings that commit had and data/ lost
     python3 tools/repair_catalogue.py --check          # exit 1 if any game's files would change (used by the tests)
 
 Writes data/<game>/cat.json, img.json, first.json, aliases.json (old key -> new key) and quarantine.json, and moves
 the price history of renamed printings (history/<game>/)."""
-import json, os, sys
+import json, os, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_catalogue as bc, catalogue_rules
@@ -53,7 +54,7 @@ def keep_findings(path, had):
     in quarantine.json; this run's findings are added. (Rows waiting for a rarity are found again: source_rarities.)"""
     now = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     out = {}
-    for part in ("quarantine", "dropped", "fixed", "review"):
+    for part in ("quarantine", "kept", "dropped", "fixed", "review"):
         new = now.get(part, [])
         keys = {x.get("key") for x in new if x.get("key")}
         rows = [x for x in (had.get(part, []) if part != "quarantine" else []) if x.get("key") not in keys and x not in new] + new
@@ -64,14 +65,14 @@ def keep_findings(path, had):
             json.dump(out, f, ensure_ascii=False, indent=1)
 
 
-def repair(game):
+def repair(game, restore=None):
     d, meta, sets, cards = decode(game)
     built, before = tiles(game)
     qpath = os.path.join(bc.OUT, game, "quarantine.json")
     had = json.load(open(qpath, encoding="utf-8")) if os.path.exists(qpath) else {}
     apath = os.path.join(bc.OUT, game, "aliases.json")
     source_rarities(sets, cards, had, {k: v for k, v in json.load(open(apath, encoding="utf-8")).items() if isinstance(v, str)} if os.path.exists(apath) else {})
-    info = bc.write(game, d["game"], meta, sets, cards, prices=False, built=d["built"])
+    info = bc.write(game, d["game"], meta, sets, cards, prices=False, built=d["built"], restore=restore)
     keep_findings(qpath, had)
     # picture sheets cut from the uncorrected catalogue (same build date, so the site still uses them)
     sp_path = os.path.join(bc.OUT, "img", game + ".json")
@@ -96,6 +97,9 @@ def repair(game):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    rev = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else None
+    if rev:
+        args.remove(rev)
     if "--check" in sys.argv:
         bad = []
         for g in args or GAMES:
@@ -112,7 +116,13 @@ def main():
         return
     for g in args:
         print(g)
-        repair(g)
+        if not rev:
+            repair(g)
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            tar = subprocess.run(["git", "archive", rev, f"data/{g}"], cwd=bc.ROOT, capture_output=True, check=True).stdout
+            subprocess.run(["tar", "-x", "-C", tmp], input=tar, check=True)
+            repair(g, tmp)
 
 
 if __name__ == "__main__":

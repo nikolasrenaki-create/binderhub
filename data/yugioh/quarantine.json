@@ -438,6 +438,584 @@
    }
   }
  ],
+ "kept": [
+  {
+   "key": "BLGG|BLGG-EN003|Secret Rare||0",
+   "set": "BLGG",
+   "number": "BLGG-EN003",
+   "name": "Dark Magician Girl",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "BLGG|BLGG-EN003|Starlight Rare||0",
+   "set": "BLGG",
+   "number": "BLGG-EN003",
+   "name": "Dark Magician Girl",
+   "rarity": "Starlight Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "BLGG|BLGG-EN005|Secret Rare||0",
+   "set": "BLGG",
+   "number": "BLGG-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "BLGG|BLGG-EN005|Starlight Rare||0",
+   "set": "BLGG",
+   "number": "BLGG-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Starlight Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "CH02|CH02-EN008|Ultra Rare||0",
+   "set": "CH02",
+   "number": "CH02-EN008",
+   "name": "Familiar-Possessed - Aussa",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "CRBR|CRBR-EN041|Rare||0",
+   "set": "CRBR",
+   "number": "CRBR-EN041",
+   "name": "Senju of the Thousand Hands",
+   "rarity": "Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "CRBR|CRBR-EN041|Super Rare||0",
+   "set": "CRBR",
+   "number": "CRBR-EN041",
+   "name": "Senju of the Thousand Hands",
+   "rarity": "Super Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "GFP2|GFP2-EN176|Ghost Rare||0",
+   "set": "GFP2",
+   "number": "GFP2-EN176",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Ghost Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "GFP2|GFP2-EN177|Ghost Rare||0",
+   "set": "GFP2",
+   "number": "GFP2-EN177",
+   "name": "Dark Magician Girl",
+   "rarity": "Ghost Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "GFP2|GTP2-EN176|Ghost Rare||0",
+   "set": "GFP2",
+   "number": "GTP2-EN176",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Ghost Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "GFP2|GTP2-EN177|Ghost Rare||0",
+   "set": "GFP2",
+   "number": "GTP2-EN177",
+   "name": "Dark Magician Girl",
+   "rarity": "Ghost Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "HAC1|HAC1-EN003|Duel Terminal Ultra Parallel Rare||0",
+   "set": "HAC1",
+   "number": "HAC1-EN003",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Duel Terminal Ultra Parallel Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "L5DD|L5DD-ENS01|Secret Rare||0",
+   "set": "L5DD",
+   "number": "L5DD-ENS01",
+   "name": "Stardust Dragon",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "L5DD|L5DD-ENY36|Common||0",
+   "set": "L5DD",
+   "number": "L5DD-ENY36",
+   "name": "Stardust Dragon",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "LART|LART-EN066|Ultra Rare||0",
+   "set": "LART",
+   "number": "LART-EN066",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "LC01|LC01-EN006|Quarter Century Secret Rare||0",
+   "set": "LC01",
+   "number": "LC01-EN006",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "LDS3|LDS3-EN082|Ultra Rare||0",
+   "set": "LDS3",
+   "number": "LDS3-EN082",
+   "name": "Dark Magician Girl",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MAGO|MAGO-EN024|Premium Gold Rare||0",
+   "set": "MAGO",
+   "number": "MAGO-EN024",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Premium Gold Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MAMA|MAMA-EN105|Ultra Rare (Pharaoh's Rare)||0",
+   "set": "MAMA",
+   "number": "MAMA-EN105",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Ultra Rare (Pharaoh's Rare)",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MAMA|MAMA-EN107|Ultra Rare (Pharaoh's Rare)||0",
+   "set": "MAMA",
+   "number": "MAMA-EN107",
+   "name": "Dark Magician Girl",
+   "rarity": "Ultra Rare (Pharaoh's Rare)",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MGED|MGED-EN024|Premium Gold Rare||0",
+   "set": "MGED",
+   "number": "MGED-EN024",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Premium Gold Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MP22|MP22-EN267|Prismatic Secret Rare||0",
+   "set": "MP22",
+   "number": "MP22-EN267",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Prismatic Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MP22|MP22-EN268|Prismatic Secret Rare||0",
+   "set": "MP22",
+   "number": "MP22-EN268",
+   "name": "Dark Magician Girl",
+   "rarity": "Prismatic Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MP24|MP24-EN009|Quarter Century Secret Rare||0",
+   "set": "MP24",
+   "number": "MP24-EN009",
+   "name": "Dark Magician Girl",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "MP24|MP24-EN053|Prismatic Secret Rare||0",
+   "set": "MP24",
+   "number": "MP24-EN053",
+   "name": "Dark Magician Girl",
+   "rarity": "Prismatic Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN005|Collector's Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Collector's Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN005|Platinum Secret Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN005|Quarter Century Secret Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN005|Secret Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN005|Super Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Super Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN005|Ultimate Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Ultimate Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN005|Ultra Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN005",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Collector's Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Collector's Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Platinum Secret Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Quarter Century Secret Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Secret Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Super Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Super Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Ultimate Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Ultimate Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Ultra Rare||0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA03|RA03-EN123|Platinum Secret Rare||0",
+   "set": "RA03",
+   "number": "RA03-EN123",
+   "name": "Dark Magician Girl",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA03|RA03-EN123|Quarter Century Secret Rare||0",
+   "set": "RA03",
+   "number": "RA03-EN123",
+   "name": "Dark Magician Girl",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA04|RA04-EN107|Platinum Secret Rare||0",
+   "set": "RA04",
+   "number": "RA04-EN107",
+   "name": "Dark Magician Girl",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA04|RA04-EN107|Quarter Century Secret Rare||0",
+   "set": "RA04",
+   "number": "RA04-EN107",
+   "name": "Dark Magician Girl",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA04|RA04-EN157|Platinum Secret Rare||0",
+   "set": "RA04",
+   "number": "RA04-EN157",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA04|RA04-EN157|Quarter Century Secret Rare||0",
+   "set": "RA04",
+   "number": "RA04-EN157",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA05|RA05-EN084|Starlight Rare||0",
+   "set": "RA05",
+   "number": "RA05-EN084",
+   "name": "Dark Magician Girl",
+   "rarity": "Starlight Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA05|RA05-EN084|Ultra Rare||0",
+   "set": "RA05",
+   "number": "RA05-EN084",
+   "name": "Dark Magician Girl",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA05|RA05-EN090|Starlight Rare||0",
+   "set": "RA05",
+   "number": "RA05-EN090",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Starlight Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA05|RA05-EN090|Ultra Rare||0",
+   "set": "RA05",
+   "number": "RA05-EN090",
+   "name": "Tour Guide From the Underworld",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA05|RA05-EN097|Starlight Rare||0",
+   "set": "RA05",
+   "number": "RA05-EN097",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Starlight Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA05|RA05-EN097|Ultra Rare||0",
+   "set": "RA05",
+   "number": "RA05-EN097",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "SBC1|SBC1-ENA05|Common||0",
+   "set": "SBC1",
+   "number": "SBC1-ENA05",
+   "name": "Dark Magician Girl",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "SBC1|SBC1-ENA05|Secret Rare||0",
+   "set": "SBC1",
+   "number": "SBC1-ENA05",
+   "name": "Dark Magician Girl",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "SBC1|SBC1-ENF01|Common||0",
+   "set": "SBC1",
+   "number": "SBC1-ENF01",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "SBC1|SBC1-ENF01|Secret Rare||0",
+   "set": "SBC1",
+   "number": "SBC1-ENF01",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "SESL|SESL-EN027|Secret Rare||0",
+   "set": "SESL",
+   "number": "SESL-EN027",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "SGX3|SGX3-ENB02|Common||0",
+   "set": "SGX3",
+   "number": "SGX3-ENB02",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "STAS|STAX-EN016|Common||0",
+   "set": "STAS",
+   "number": "STAX-EN016",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "STAS|STAX-EN020|Common||0",
+   "set": "STAS",
+   "number": "STAX-EN020",
+   "name": "Dark Magician Girl",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "TN23|TN23-EN003|Quarter Century Secret Rare||0",
+   "set": "TN23",
+   "number": "TN23-EN003",
+   "name": "Red-Eyes Black Dragon",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "TN23|TN23-EN011|Quarter Century Secret Rare||0",
+   "set": "TN23",
+   "number": "TN23-EN011",
+   "name": "Odd-Eyes Pendulum Dragon",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "YGLD|YGLD-ENA04|Common||0",
+   "set": "YGLD",
+   "number": "YGLD-ENA04",
+   "name": "Dark Magician Girl",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "YGLD|YGLD-ENB03|Ultra Rare||0",
+   "set": "YGLD",
+   "number": "YGLD-ENB03",
+   "name": "Dark Magician Girl",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "YGLD|YGLD-ENC10|Common||0",
+   "set": "YGLD",
+   "number": "YGLD-ENC10",
+   "name": "Dark Magician Girl",
+   "rarity": "Common",
+   "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  }
+ ],
  "dropped": [
   {
    "key": "WCPP|WCPP-EN009|Reprint||0",

@@ -456,13 +456,26 @@ def dump(path, obj):
     return os.path.getsize(path)
 
 
-def write(key, title, meta, sets, cards, prices=True, built=None):
+def keep_details(meta, old, names):
+    """Archetypes, staple mark and number of artworks of kept printings whose card the source leaves out altogether."""
+    at = {n: i for i, n in enumerate(old["names"])}
+    for n in sorted(names):
+        if "tags" in meta and old.get("nameTags") and n not in meta["tags"] and old["nameTags"][at[n]]:
+            meta["tags"][n] = [old["tags"][t] for t in old["nameTags"][at[n]]]
+        if "alts" in meta and n in old.get("alts", {}) and n not in meta["alts"]:
+            meta["alts"][n] = [0] * old["alts"][n]
+        if "staples" in meta and at[n] in old.get("staples", []) and n not in meta["staples"]:
+            meta["staples"] = [*meta["staples"], n]
+
+
+def write(key, title, meta, sets, cards, prices=True, built=None, restore=None):
     """Write the files the app loads, all under data/<key>/:
     cat.json    compact catalogue: names, types, rarities and versions stored once, rows as indexes
     first.json  the default set only, for an instant first screen
     img.json    image ids per row, loaded only where remote images can show
     hist/s<set>.json, movers.json    price history per set and the week's biggest movers (tools/update_prices.py)
-    The price history itself is kept as daily snapshots in history/<key>/ (not served)."""
+    The price history itself is kept as daily snapshots in history/<key>/ (not served).
+    restore: the folder of an earlier copy of data/, to bring back printings that have gone since (repair_catalogue.py)."""
     cards.sort(key=natural)
     meta = dict(meta)
     keep_pictures = meta.pop("_keepPictures", False)
@@ -475,9 +488,10 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
     if twins:
         raise SystemExit(f"{key}: {len(twins)} printings cannot be told apart: "
                          + "; ".join(f"{sets[cards[t[0]][1]][0]} {cards[t[0]][2]} {cards[t[0]][0]} ({cards[t[0]][3]})" for t in twins[:20]))
+    report["kept"], kept_rows = [], set()
     # keys the source itself retired since the last build (a new version or rarity) keep leading to the card
-    if os.path.exists(os.path.join(OUT, key, "cat.json")):
-        _, before = catalogue_lib.read(key, os.path.dirname(OUT))
+    for root in ([os.path.dirname(OUT)] if os.path.exists(os.path.join(OUT, key, "cat.json")) else []) + ([restore] if restore else []):
+        old_doc, before = catalogue_lib.read(key, root)
         now = [(k, sets[c[1]][0], c[2], c[0]) for k, c in zip(catalogue_rules.keys_of(sets, cards), cards)]
         moved, gone = catalogue_rules.continuity([(r["key"], r["set"], r["number"], r["name"]) for r in before], now, report["aliases"])
         report["aliases"].update(moved)
@@ -486,6 +500,28 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
             for (k, *_), c in zip(now, cards):
                 if k in had and str(c[5]).isdigit():
                     c[5] = had[k]
+        # what the source leaves out stays, also when it only has the same name under another number (moved: a list)
+        number = {r["key"]: r["number"] for r in before}
+        gone += [k for k, v in moved.items() if isinstance(v, list) and not any(n == number[k] for a, _, n, _ in now if a in v)]
+        if root == restore:
+            published = catalogue_rules.merge_aliases(os.path.join(OUT, key, "aliases.json"), report["aliases"])
+            gone = [k for k in gone if not isinstance(published.get(k), str)]
+        qpath = os.path.join(OUT, key, "quarantine.json")
+        listed = json.load(open(qpath, encoding="utf-8")) if os.path.exists(qpath) else {}
+        cards, kept, gone = catalogue_rules.keep_dropped(key, sets, cards, before, old_doc["sets"], gone, TODAY, listed)
+        kept_rows |= {x["key"] for x in kept}
+        for k in kept_rows:
+            report["aliases"].pop(k, None)
+        report["kept"] = sorted(report["kept"] + kept, key=lambda x: x["key"])   # a steady order: the same list is no change
+        cards.sort(key=natural)
+        keep_details(meta, old_doc, {x["name"] for x in kept})
+        # a kept row still waiting for its rarity stays listed as such
+        known = catalogue_rules.merge_aliases(os.path.join(OUT, key, "aliases.json"), report["aliases"])
+        report["quarantine"] += [x for x in listed.get("quarantine", []) if known.get(x["key"], x["key"]) in kept_rows and x["key"] not in {q["key"] for q in report["quarantine"]}]
+        # a confirmed correction whose printing is missing today is still in place on the kept row
+        here = {(x["set"], x["number"], x["name"]) for x in kept}
+        report["review"] = [r for r in report["review"] if not ("override" in r and r["problem"].startswith("matches 0 rows")
+                            and any((r["override"]["set"], r["override"].get("to_number", r["override"]["number"]), n) in here for n in (r["override"]["name"], r["override"].get("to_name"))))]
         report["review"] += [{"key": k, "problem": "printing no longer in the source; listings with this key keep their text"} for k in gone]
     catalogue_rules.publish_report(key, report, OUT, ROOT)
     counts = [0] * len(sets)
@@ -542,7 +578,7 @@ def write(key, title, meta, sets, cards, prices=True, built=None):
     # price history: one snapshot per day in history/<key>/, then the served prices, history slices and movers
     if meta.get("currency") and prices:
         import update_prices
-        update_prices.record(key, TODAY, {k: c[6] for c, k in zip(cards, keys) if c[6] is not None})
+        update_prices.record(key, TODAY, {k: c[6] for c, k in zip(cards, keys) if c[6] is not None and k not in kept_rows})   # a kept row has no price of today
         update_prices.apply(key)
     print(f"  {title}: {len(sets)} sets, {len(cards)} printings, catalogue {size / 1e6:.1f} MB")
     return {"key": key, "game": title, "sets": len(sets), "cards": len(cards), "built": built or TODAY, "source": meta["source"], "currency": meta.get("currency")}
