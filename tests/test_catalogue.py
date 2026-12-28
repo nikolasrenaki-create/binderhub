@@ -501,6 +501,129 @@ class DuplicatePrintings(unittest.TestCase):
                 self.assertEqual(json.load(f), {"ST-25|ST25-001|C||0": 6.42, "ST-25|ST25-003|SR||0": 7.19}, "the kept row's price wins, no price is lost")
 
 
+class KeptPrintings(unittest.TestCase):
+    """27 December 2026: YGOPRODeck left out 64 real cards for a day and the nightly update removed them."""
+    SETS = [["RA01", "Rarity Collection", "2023-11-02", "", 3], ["LDS3", "Legendary Duelists", "2022-07-29", "", 1]]
+    ROWS = [["Tour Guide", 0, "RA01-EN005", "Super Rare", "", 1, 2.5, "Effect Monster"], ["Tour Guide", 0, "RA01-EN005", "Ultra Rare", "", 1, None, "Effect Monster"],
+            ["Eldlich", 0, "RA01-EN019", "Super Rare", "", 2, 1, "Effect Monster"], ["Dark Magician Girl", 1, "LDS3-EN082", "Ultra Rare", "", 3, 9, "Normal Monster"]]
+
+    def build(self, tmp, rows, sets=None, ov=None, meta=None, restore=None):
+        import contextlib, io, unittest.mock as m
+        with m.patch.object(bc, "OUT", os.path.join(tmp, "data")), m.patch.object(bc, "ROOT", tmp), \
+                m.patch.object(R, "load_overrides", lambda *a: {"yugioh": ov or {"rows": []}}), contextlib.redirect_stdout(io.StringIO()):
+            bc.write("yugioh", "Yu-Gi-Oh!", {"source": "x", **(meta or {})}, [list(x[:4]) for x in sets or self.SETS], [list(r) for r in rows], prices=False, restore=restore)
+        q = os.path.join(tmp, "data", "yugioh", "quarantine.json")
+        return L.read("yugioh", tmp)[1], (json.load(open(q)) if os.path.exists(q) else {}), json.load(open(os.path.join(tmp, "data", "yugioh", "aliases.json")))
+
+    def run_in(self, fn):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            fn(tmp)
+
+    strip = staticmethod(lambda rows: [{k: v for k, v in r.items() if k != "i"} for r in rows])
+
+    def test_gap_changes_nothing_and_ends_by_itself(self):
+        def go(tmp):
+            full, q, _ = self.build(tmp, self.ROWS)
+            self.assertNotIn("kept", q)
+            for _ in range(2):       # two nights in a row, a whole set missing too
+                got, q, al = self.build(tmp, self.ROWS[2:3], self.SETS[:1])
+                self.assertEqual(self.strip(got), self.strip(full))
+                self.assertEqual({x["key"] for x in q["kept"]}, {r["key"] for r in full} - {"RA01|RA01-EN019|Super Rare||0"})
+                self.assertEqual(al, {})
+            got, q, _ = self.build(tmp, self.ROWS)
+            self.assertEqual((self.strip(got), q.get("kept")), (self.strip(full), None))
+        self.run_in(go)
+
+    def test_date_of_the_gap_is_remembered(self):
+        import unittest.mock as m
+        def go(tmp):
+            self.build(tmp, self.ROWS)
+            for day in ("2026-12-27", "2026-12-28"):
+                with m.patch.object(bc, "TODAY", day):
+                    _, q, _ = self.build(tmp, self.ROWS[1:])
+                self.assertEqual([x["since"] for x in q["kept"]], ["2026-12-27"])
+        self.run_in(go)
+
+    def test_renamed_rarity_is_an_alias_not_a_second_card(self):
+        def go(tmp):
+            self.build(tmp, self.ROWS)
+            got, q, al = self.build(tmp, [*self.ROWS[:3], [*self.ROWS[3][:3], "Secret Rare", *self.ROWS[3][4:]]])
+            self.assertEqual((len(got), q.get("kept"), al), (4, None, {"LDS3|LDS3-EN082|Ultra Rare||0": "LDS3|LDS3-EN082|Secret Rare||0"}))
+        self.run_in(go)
+
+    def test_kept_when_only_the_name_is_new_under_another_number(self):
+        def go(tmp):
+            self.build(tmp, self.ROWS)
+            got, q, al = self.build(tmp, [*self.ROWS[:3], ["Dark Magician Girl", 1, "LDS3-EN083", "Ultra Rare", "", 3, 9, "Normal Monster"]])
+            self.assertEqual(([x["number"] for x in q["kept"]], len(got), al), (["LDS3-EN082"], 5, {}))
+        self.run_in(go)
+
+    def test_printings_sharing_a_key_keep_their_own(self):
+        a, b = ["Lava Golem", 0, "SBCB-EN147", "Common", "", 7, 1, ""], ["Ra", 0, "SBCB-EN147", "Common", "", 8, 2, ""]
+        def go(tmp):
+            full = self.build(tmp, [a, b])[0]
+            self.assertEqual(self.strip(self.build(tmp, [b])[0]), self.strip(full), "the first one missing: the other does not take its key")
+            self.assertEqual(self.strip(self.build(tmp, [a])[0]), self.strip(full))
+        self.run_in(go)
+
+    def test_confirmed_removal(self):
+        def go(tmp):
+            self.build(tmp, self.ROWS)
+            got, q, _ = self.build(tmp, self.ROWS[:3], ov={"rows": [], "removed": {"LDS3|LDS3-EN082|Ultra Rare||0": {"source": "x", "why": "x"}}})
+            self.assertEqual((len(got), q.get("kept")), (3, None))
+        self.run_in(go)
+
+    def test_gap_in_a_corrected_card_does_not_stop_the_build(self):
+        ov = {"rows": [{"set": "LDS3", "number": "LDS3-EN082", "name": "Dark Magician Girl", "rarity": "New", "to_rarity": "Ultra Rare", "source": ["x"], "why": "x"}]}
+        raw = [*self.ROWS[:3], [*self.ROWS[3][:3], "New", *self.ROWS[3][4:]]]
+        def go(tmp):
+            full = self.build(tmp, raw, ov=ov)[0]
+            got, q, _ = self.build(tmp, raw[:3], ov=ov)
+            self.assertEqual((self.strip(got), len(q["kept"])), (self.strip(full), 1))
+            with self.assertRaises(SystemExit):      # the source writes something new there: still stops
+                self.build(tmp, [*raw[:3], [*raw[3][:3], "Mosaic Rare", *raw[3][4:]]], ov=ov)
+        self.run_in(go)
+
+    def test_row_waiting_for_a_rarity_stays_listed(self):
+        raw = [*self.ROWS[:3], [*self.ROWS[3][:3], "New", *self.ROWS[3][4:]]]
+        def go(tmp):
+            self.build(tmp, raw)
+            for _ in range(2):
+                got, q, _ = self.build(tmp, raw[:3])
+                self.assertEqual(([r["rarity"] for r in got if r["set"] == "LDS3"], [x["key"] for x in q["quarantine"]]), ([""], ["LDS3|LDS3-EN082|New||0"]))
+        self.run_in(go)
+
+    def test_card_details_stay(self):
+        meta = lambda names: {"tags": {n: ["Magician"] for n in names}, "alts": {n: [0, 0] for n in names}, "staples": list(names)}
+        def go(tmp):
+            self.build(tmp, self.ROWS, meta=meta(["Dark Magician Girl", "Eldlich"]))
+            self.build(tmp, self.ROWS[:3], meta=meta(["Eldlich"]))
+            d = L.read("yugioh", tmp)[0]
+            i = d["names"].index("Dark Magician Girl")
+            self.assertEqual((d["alts"]["Dark Magician Girl"], [d["tags"][t] for t in d["nameTags"][i]], i in d["staples"]), (2, ["Magician"], True))
+        self.run_in(go)
+
+    def test_restore_from_an_earlier_copy(self):
+        def go(tmp):
+            old, new = os.path.join(tmp, "old"), os.path.join(tmp, "new")
+            full = self.build(old, self.ROWS)[0]
+            self.build(new, self.ROWS[2:])
+            got, q, _ = self.build(new, self.ROWS[2:], restore=old)
+            self.assertEqual((self.strip(got), len(q["kept"])), (self.strip(full), 2))
+        self.run_in(go)
+
+    def test_the_cards_of_27_december_are_back(self):
+        keys = {r["key"] for r in rows("yugioh")}
+        for r in ("Super Rare", "Ultra Rare", "Secret Rare", "Collector's Rare", "Ultimate Rare", "Platinum Secret Rare", "Quarter Century Secret Rare"):
+            self.assertIn(f"RA01|RA01-EN005|{r}||0", keys)
+            self.assertIn(f"RA01|RA01-EN019|{r}||0", keys)
+        for k in ("LDS3|LDS3-EN082|Ultra Rare||0", "GFP2|GFP2-EN176|Ghost Rare||0", "MP22|MP22-EN267|Prismatic Secret Rare||0", "TN23|TN23-EN011|Quarter Century Secret Rare||0"):
+            self.assertIn(k, keys)
+        q = load("data/yugioh/quarantine.json")
+        self.assertLessEqual({x["key"] for x in q.get("kept", [])}, keys)
+
+
 class Repair(unittest.TestCase):
     def test_correction_finds_a_row_published_without_a_rarity(self):
         import repair_catalogue as rc

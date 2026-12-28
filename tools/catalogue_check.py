@@ -54,8 +54,11 @@ def look(game):
                          imgs[r] if r < len(imgs) else None])
             r += 1
     sets = [s[:4] + [s[-1]] for s in d["sets"]]  # code, name, date, type, printings
-    h = hashlib.sha256(json.dumps([sets, rows], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-    return {"sets": sets, "cards": len(rows), "hash": h}
+    # printings the source leaves out and the build kept (catalogue_rules.keep_dropped): a change there is worth saving too
+    qp = os.path.join(DATA, game, "quarantine.json")
+    held = sorted([x["key"], x["name"]] for x in (load(qp) if os.path.exists(qp) else {}).get("kept", []))
+    h = hashlib.sha256(json.dumps([sets, rows, held], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    return {"sets": sets, "cards": len(rows), "hash": h, "kept": held}
 
 
 def git(*a):
@@ -122,7 +125,15 @@ def after(games):
             lines.append(f"  - {b[1]} ({b[0]}): date or type corrected")
         for s in gone[:10]:
             lines.append(f"  - set no longer in the source: {s[1]} ({s[0]})")
-        if not (added or grown or moved or gone):
+        held = [x for x in new["kept"] if x not in old.get("kept", [])]
+        back = [x for x in old.get("kept", []) if x not in new["kept"]]
+        if held:
+            names = ", ".join(f"{n} ({k.split('|')[1]})" for k, n in held[:10]) + (f" and {len(held) - 10} more" if len(held) > 10 else "")
+            lines.append(f"  - the source leaves out {len(held)} printings, kept as they were: {names}")
+            warn.append(f"{title}: the source leaves out {len(held)} printings, kept as they were (data/{g}/quarantine.json, \"kept\")")
+        if back:
+            lines.append(f"  - {len(back)} kept printings are back in the source or were corrected")
+        if not (added or grown or moved or gone or held or back):
             lines.append("  - card details corrected (names, rarities, versions or pictures)")
     # index.json: new figures for the games kept, the old entry for every other game
     merged = [new_index[k] if k in kept and k in new_index else old_index[k] for k in [g["key"] for g in st["index"]] if k in old_index or k in new_index]

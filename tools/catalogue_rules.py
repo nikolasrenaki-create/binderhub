@@ -353,6 +353,56 @@ def continuity(prev, now, known=()):
     return out, gone
 
 
+def keep_dropped(game, sets, cards, before, before_sets, gone, today, listed=None, overrides=None):
+    """Printings the last build published and today's source leaves out stay in the catalogue. (On 27 December 2026
+    YGOPRODeck left out 64 real cards for a day; their listings, wishlists and collections lost their card.)
+    gone: keys continuity() found no printing for. listed: the published quarantine.json. Adds the rows to sets and
+    cards with everything they had, and returns (cards, [quarantine.json "kept" entry], keys that were not kept).
+    A printing the publisher confirms never existed goes in catalogue_overrides.json: "removed": {key: {source, why}}."""
+    removed = ((overrides if overrides is not None else load_overrides()).get(game) or {}).get("removed", {})
+    since = {x["key"]: x["since"] for x in (listed or {}).get("kept", [])}
+    base = lambda k: k.rsplit("|", 1)[0]
+    gone, rest = [k for k in gone if k not in removed], [k for k in gone if k in removed]
+    lost, rows = {}, {}
+    for k in gone:
+        lost.setdefault(base(k), []).append(k)
+    for r in before:
+        if base(r["key"]) in lost:
+            rows.setdefault(base(r["key"]), []).append(r)
+    now = {}
+    for i, k in enumerate(keys_of(sets, cards)):
+        if base(k) in lost:
+            now.setdefault(base(k), []).append(i)
+    at = {}
+    for i, s in enumerate(sets):
+        at.setdefault((s[0], s[1]), i)
+    cards, kept = list(cards), []
+    for b, ks in lost.items():
+        # several printings can share a key up to its last number: the ones missing are those whose name and picture are
+        here = [(cards[i][0], str(cards[i][5])) for i in now.get(b, [])]
+        order = [(r["name"], str(r["img"])) for r in rows.get(b, [])]
+        missing = [r for r in rows.get(b, []) if (r["name"], str(r["img"])) not in here][-len(ks):]
+        rest += ks[len(missing):]
+        if not missing:
+            continue
+        new = []
+        for r in missing:
+            s = (r["set"], r["set_name"])
+            if s not in at:      # the whole set is missing: it goes last, so the other sets keep their place
+                at[s] = len(sets)
+                sets.append(next(list(x[:4]) for x in before_sets if (x[0], x[1]) == s))
+            new.append([r["name"], at[s], r["number"], r["rarity"], r["version"], r["img"], r["price"], r["type"]])
+            kept.append({"key": r["key"], "set": r["set"], "number": r["number"], "name": r["name"], "rarity": r["rarity"],
+                         "since": since.get(r["key"], today), "why": "the source leaves this printing out; it stays as it was"})
+        # the same order as before, so every one of them keeps its own key
+        place = lambda c: order.index((c[0], str(c[5]))) if (c[0], str(c[5])) in order else len(order)
+        group = sorted([cards[i] for i in now.get(b, [])] + new, key=place)
+        for i, c in zip(now.get(b, []), group):
+            cards[i] = c
+        cards += group[len(now.get(b, [])):]
+    return cards, kept, rest
+
+
 def merge_aliases(path, new):
     """data/<game>/aliases.json keeps every old key ever retired, pointing at today's key."""
     old = {}
@@ -408,7 +458,7 @@ def publish_report(game, report, out_dir, root):
     with open(apath, "w", encoding="utf-8") as f:   # always written (also empty): the site loads it for every game
         json.dump(aliases, f, ensure_ascii=False, indent=0, sort_keys=True)
     qpath = os.path.join(base, "quarantine.json")
-    q = {k: report[k] for k in ("quarantine", "dropped", "fixed", "review") if report[k]}
+    q = {k: report[k] for k in ("quarantine", "kept", "dropped", "fixed", "review") if report.get(k)}
     if q:
         with open(qpath, "w", encoding="utf-8") as f:
             json.dump(q, f, ensure_ascii=False, indent=1)
@@ -416,7 +466,7 @@ def publish_report(game, report, out_dir, root):
         os.remove(qpath)
     moved = rekey_history(game, report["aliases"], root)
     print(f"  checked: {len(report['fixed'])} corrected, {len(report['dropped'])} duplicates dropped, {len(report['quarantine'])} quarantined, "
-          f"{len(report['review'])} to review, {len(report['aliases'])} keys renamed ({moved} price history entries moved)")
+          f"{len(report.get('kept', []))} kept that the source leaves out, {len(report['review'])} to review, {len(report['aliases'])} keys renamed ({moved} price history entries moved)")
     stale = [r for r in report["review"] if "override" in r]
     if stale:
         raise SystemExit(f"{game}: {len(stale)} confirmed corrections in tools/catalogue_overrides.json no longer match the source: {stale}")

@@ -75,6 +75,10 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
   `second_of` row in `tools/catalogue_overrides.json`: it gets its own version (“Extended art”) and picture, and old keys
   lead to the first, normal artwork, because the site could not show which one a listing meant. The build stops if two
   printings would still look the same. (27 December 2026: 41 pairs checked, 3 merged, 38 told apart.)
+- **Printings the source leaves out** stay in the catalogue with their last price, listed under `kept` in
+  `data/<game>/quarantine.json` and as a warning on the nightly run, until the source has them again. One that never
+  existed goes under `removed` in `tools/catalogue_overrides.json` (key, official source, why).
+  `python3 tools/repair_catalogue.py yugioh --from <commit>` brings back printings an earlier commit had.
 - **Dragon Ball names**: words in brackets that are part of Bandai's card name (“(Great Ape)”, “(Mini)”, `NAME_PARTS`)
   stay in the name; other brackets (“(Alternate Art)”) are the version. Card numbers are upper case.
 - **Dragon Ball numbers**: a number is trusted for the official picture only if the number in the product name agrees and
