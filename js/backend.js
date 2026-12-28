@@ -1047,12 +1047,14 @@
           .filter(o => !db.orders.some(x => x.ship_group === o.ship_group && !['placed', 'cancelled'].includes(x.status))).sort((a, b) => b.id - a.id); return xs.length ? xs[0].ship_group : null };
         const grp = new Map(), joined = [];
         for (const sid of sellers) { const g = open(sid); if (g) joined.push(sid); grp.set(sid, g || crypto.randomUUID()) }
+        if (!window.BHShip.inEurope(data, dest)) fail(window.BHShip.NOT_EUROPE);
         const plan = new Map();
         for (const sid of sellers) {
           const old = db.orders.filter(o => o.ship_group === grp.get(sid) && o.status !== 'cancelled');
           let cards = old.reduce((a, o) => a + o.quantity * (o.lot_cards || 1), 0), value = old.reduce((a, o) => a + o.total, 0);
           for (const it of items) { const l = db.listings.find(x => x.id === +it.listing_id); if (l.seller_id === sid) { cards += +it.qty * (l.lot_cards || 1); value += unit.get(it) * it.qty } }
           const u = db.users.find(x => x.id === sid) || {};
+          if (u.country_code && !window.BHShip.inEurope(data, u.country_code)) fail(`${u.username || 'A seller'}: ${window.BHShip.NOT_EUROPE}`);
           if (pk.has(sid)) { plan.set(sid, { qt: { name: 'Pickup at the store', cost: 0, tracked: false }, cost: 0, old }); continue }
           const qt = window.BHShip.quote(data, { country: u.country_code, shipping: u.shipping }, dest, cards, +value.toFixed(2), trk.has(sid) || old.some(o => o.ship_tracked));
           if (qt.error) fail(`${u.username || 'A seller'}: ${qt.error}`);

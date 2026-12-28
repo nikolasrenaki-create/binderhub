@@ -4,14 +4,17 @@
    The database has the same rules in public.ship_quote (supabase/schema.sql); tools/shipcheck.mjs compares them.
    Works in the browser (window.BHShip) and in Node (module.exports). */
 (function (root) {
-  const ZONE_WORDS = ['domestic', 'eu', 'europe', 'world'];
+  const ZONE_WORDS = ['domestic', 'eu', 'europe', 'world']; // 'world' only so settings saved before the Europe-only rule stay valid; it never matches
+  const NOT_EUROPE = 'Binderhub is for buyers and sellers in Europe only';
   const ISO = /^[A-Z]{2}$/;
+
+  // Binderhub is for Europe only: the countries of the eu and europe lists
+  const inEurope = (data, c) => data.eu.includes(c) || data.europe.includes(c);
 
   function zoneOf(data, from, to) {
     if (from === to) return 'domestic';
     if (data.eu.includes(from) && data.eu.includes(to)) return 'eu';
-    if (data.eu.includes(to) || data.europe.includes(to)) return 'europe';
-    return 'world';
+    return 'europe';
   }
 
   // estimated parcel: grams and thickness for n cards, or null when there are too many for one parcel
@@ -70,6 +73,7 @@
     const from = seller && seller.country;
     if (!to) return { error: 'Choose the country to ship to' };
     if (!from) return { error: 'This seller has not set their country yet' };
+    if (!inEurope(data, from) || !inEurope(data, to)) return { error: NOT_EUROPE };
     const n = Math.max(1, Math.floor(cards || 0));
     const p = parcel(data, n);
     if (!p) return { error: 'Too many cards for one parcel: ask the seller' };
@@ -108,10 +112,10 @@
   // every country a buyer can choose, grouped for a <select>
   function countryGroups(data) {
     const by = list => list.map(c => [c, data.names[c] || c]).sort((a, b) => a[1].localeCompare(b[1]));
-    return [['European Union', by(data.eu)], ['Rest of Europe', by(data.europe)], ['Outside Europe', by(data.world)]];
+    return [['European Union', by(data.eu)], ['Rest of Europe', by(data.europe)]];
   }
 
-  const api = { quote, clean, zoneOf, parcel, countryGroups };
+  const api = { quote, clean, zoneOf, parcel, countryGroups, inEurope, NOT_EUROPE };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BHShip = api;
 })(typeof window !== 'undefined' ? window : globalThis);

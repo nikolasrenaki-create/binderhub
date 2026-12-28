@@ -19,7 +19,7 @@ const N = +nArg || 3000;
 let seed = +seedArg || 12345;
 const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 const pick = a => a[Math.floor(rnd() * a.length)];
-const countries = [...data.eu, ...data.europe, ...data.world];
+const countries = [...data.eu, ...data.europe, 'US', 'JP', 'XX'] /* the last three must be refused */;
 const presetIds = Object.values(data.countries).flatMap(c => c.methods.map(m => m.id));
 // test with a PLN rate too, so the conversion is compared (the real file may leave it unset)
 const fxData = { ...data, fx: { ...data.fx, PLN: 0.2347 } };

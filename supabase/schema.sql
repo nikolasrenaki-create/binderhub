@@ -953,6 +953,9 @@ declare
 begin
   if coalesce(p_to, '') = '' then return jsonb_build_object('error', 'Choose the country to ship to'); end if;
   if coalesce(p_from, '') = '' then return jsonb_build_object('error', 'This seller has not set their country yet'); end if;
+  if not (d -> 'eu' ? p_from or d -> 'europe' ? p_from) or not (d -> 'eu' ? p_to or d -> 'europe' ? p_to) then
+    return jsonb_build_object('error', 'Binderhub is for buyers and sellers in Europe only');
+  end if;
   select b into band from jsonb_array_elements(d -> 'packaging' -> 'bands') b
   where n <= (b ->> 0)::int order by (b ->> 0)::int limit 1;
   if band is null then return jsonb_build_object('error', 'Too many cards for one parcel: ask the seller'); end if;
@@ -961,8 +964,7 @@ begin
   s := coalesce(s, '{}');
   zone := case when p_from = p_to then 'domestic'
                when d -> 'eu' ? p_from and d -> 'eu' ? p_to then 'eu'
-               when d -> 'eu' ? p_to or d -> 'europe' ? p_to then 'europe'
-               else 'world' end;
+               else 'europe' end;
   preset := d -> 'countries' -> p_from;
   if preset is not null then
     fx := case when preset ->> 'currency' = 'EUR' then 1 else (d -> 'fx' ->> (preset ->> 'currency'))::numeric end;
@@ -1002,6 +1004,22 @@ begin
     'zone', zone, 'grams', grams, 'mm', mm, 'free', free, 'warn', warn, 'limit', lim, 'need', p_value > lim,
     'can_track', exists (select 1 from jsonb_array_elements(cands) c where (c ->> 'tracked')::boolean));
 end $$;
+
+-- Binderhub is for buyers and sellers in Europe only: a member can only choose a country of the postage table's
+-- eu and europe lists. Accounts that already have another country keep it, but cannot buy or sell.
+create or replace function public._country_in_europe() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.country_code is not null and (tg_op = 'INSERT' or new.country_code is distinct from old.country_code)
+     and exists (select 1 from public.shipping_data where id and not (data -> 'eu' ? new.country_code or data -> 'europe' ? new.country_code)) then
+    raise exception 'Binderhub is for buyers and sellers in Europe only' using errcode = 'BH422';
+  end if;
+  return new;
+end $$;
+revoke all on function public._country_in_europe() from public, anon, authenticated;
+drop trigger if exists country_in_europe on public.profiles;
+create trigger country_in_europe before insert or update of country_code on public.profiles
+  for each row execute function public._country_in_europe();
 
 -- postage for a seller's parcel to a country (anyone may ask: it is what the cart shows)
 drop function if exists public.ship_quote(uuid, text, int, numeric);
@@ -1077,6 +1095,9 @@ begin
   end if;
   select data into d from public.shipping_data where id;
   if d is null then raise exception 'Shipping is not set up yet (run supabase/shipping_data.sql)' using errcode = 'BH409'; end if;
+  if not (d -> 'eu' ? dest or d -> 'europe' ? dest) then
+    raise exception 'Binderhub is for buyers and sellers in Europe only' using errcode = 'BH422';
+  end if;
   -- lock listings in id order so two carts never wait on each other
   for it in select x from jsonb_array_elements(p_items) x
             order by case when jsonb_typeof(x -> 'listing_id') = 'number' then (x ->> 'listing_id')::numeric end loop
@@ -1158,6 +1179,9 @@ begin
     where o2.ship_group = g.ship_group and o2.id in (select (x #>> '{}')::bigint from jsonb_array_elements(ids) x);
     select coalesce(sum(o2.shipping), 0), coalesce(bool_or(o2.ship_tracked), false) into paid, was_tracked from public.orders o2
     where o2.ship_group = g.ship_group and o2.status <> 'cancelled' and o2.id < first_new;
+    if g.country_code is not null and not (d -> 'eu' ? g.country_code or d -> 'europe' ? g.country_code) then
+      raise exception '%: %', g.username, 'Binderhub is for buyers and sellers in Europe only' using errcode = 'BH409';
+    end if;
     if g.pickup then
       update public.orders set ship_method = 'Pickup at the store', ship_tracked = false where ship_group = g.ship_group and status <> 'cancelled';
       continue;
