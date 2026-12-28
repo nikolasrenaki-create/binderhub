@@ -557,9 +557,10 @@ def write(key, title, meta, sets, cards, prices=True, built=None, restore=None):
         import shutil; shutil.rmtree(os.path.join(out, "hist"))
     doc = {"game": title, "built": built or TODAY, **meta, "sets": sets, **{t: list(d) for t, d in tabs.items()}, "nameType": name_type,
            "blocks": blocks, "stride": 6, "c": flat}
-    other = set(art.get("alternate", []))
-    if other:             # rows showing another artwork than usual: labelled on the site, the key stays
-        doc["artAlt"] = [i for i, k in enumerate(keys) if k in other]
+    for field, part in (("artAlt", "alternate"), ("artExt", "extended")):   # another artwork than usual: labelled on the site, the key stays
+        other = set(art.get(part, []))
+        if other:
+            doc[field] = [i for i, k in enumerate(keys) if k in other]
     if report["names"]:   # former names of corrected cards, so searches and imports with the old name still find them
         doc["formerNames"] = report["names"]
     if alts:

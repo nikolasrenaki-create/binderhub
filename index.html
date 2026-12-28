@@ -1144,7 +1144,7 @@ function loadGame(g){
     d.aliases=al;if(BH.setAliases)BH.setAliases(g,al);
     /* corrected names (cat.json formerNames: old name -> today's name) stay searchable and importable */
     d.formerBy={};for(const [o,n] of Object.entries(raw.formerNames||{}))d.formerBy[n]=(d.formerBy[n]?d.formerBy[n]+' ':'')+o;
-    d.stapleSet=new Set(raw.staples||[]);d.artAlt=new Set(raw.artAlt||[]);d.rar=raw.rars.filter(Boolean);/* every version term with its number of printings, most common first (QA audit UI-20: not only the first 20) */
+    d.stapleSet=new Set(raw.staples||[]);d.artAlt=new Set(raw.artAlt||[]);d.artExt=new Set(raw.artExt||[]);d.rar=raw.rars.filter(Boolean);/* every version term with its number of printings, most common first (QA audit UI-20: not only the first 20) */
     {const vc=new Map();for(const c of d.cards)if(c[4])for(const v of c[4].split(' · '))vc.set(v,(vc.get(v)||0)+1);
      d.varN=vc;d.vars=[...vc.keys()].sort((a,b)=>vc.get(b)-vc.get(a)||a.localeCompare(b))}
     attachSpr(d,sp);
@@ -1374,7 +1374,7 @@ function rarBadge(g,r){if(!r)return '';const a=g==='onepiece'?(r.length<=3?r:'')
   return a?`<span class="rb${RAR_LO.has(a)?' lo':RAR_HI.has(a)?' hi':''}" title="${esc(g==='onepiece'&&OPR[r]||r)}" translate="no">${esc(a)}</span>`:''}
 /* a card tile: market trend (reference price in euros) and, once loaded, the cheapest offer on Binderhub */
 /* the version shown: the printing's own, or that it has another artwork than usual (tools/yugioh_art.json; not part of its key) */
-const verOf=(d,i)=>d.cards[i][4]||(d.artAlt&&d.artAlt.has(i)?'Alternate art':'');
+const verOf=(d,i)=>d.cards[i][4]||(d.artAlt&&d.artAlt.has(i)?'Alternate art':d.artExt&&d.artExt.has(i)?'Extended art':'');
 function tileHTML(d,i,line){const c=d.cards[i],ref=refEUR(d,c[6]),k=d.lk?d.lk[i]:ck(d,i);
   return `<button class="tile" data-i="${i}" data-ck="${esc(k)}"><span class="rbw">${rarBadge(d.key,c[3])}</span>${artHTML(d,i)}<span class="nm">${esc(c[0])}</span><span class="sub"><span>${esc(c[2])}</span>${d.currency&&ref!=null?`<span title="Market trend: ${esc(d.priceNote||'')}${d.currency==='USD'?', converted to euros':''}">Trend <b>${fmt(ref,'EUR')}</b></span>`:''}</span>${verOf(d,i)?`<span><span class="tag v">${esc(verOf(d,i))}</span></span>`:''}${line?`<span class="sub"><span class="ln">${line}</span></span>`:''}<span class="sub of">${offTxt(offerOf(d.key,k))}</span></button>`}
 /* offers per printing, fetched for the tiles on screen and kept for a minute: OFF[game] = Map(key -> {v, t}) */
