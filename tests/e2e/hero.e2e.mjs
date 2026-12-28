@@ -54,10 +54,10 @@ try {
     await page.waitForFunction(() => location.hash === '#cards/all', null, { timeout: 30000 });
     await page.waitForSelector('#hero', { state: 'hidden', timeout: 5000 }).catch(() => {}); // the address changes just before the page
     check(await page.locator('#cT').innerText() === pick && await page.locator('#games .on').getAttribute('data-gm') === 'onepiece', `${view}: the set name opens the set`);
-    check(!await page.locator('#hero').isVisible() && await page.locator('.hs.on').count() === 1 && !await page.locator('#bgs.home').count() && await page.locator('#bgs .v1').evaluate(e => +getComputedStyle(e).opacity === 1), `${view}: other pages keep the background, in its faint form`);
+    check(!await page.locator('#hero').isVisible() && !await page.locator('#bgs.home').count() && await page.locator('#bgs .v1').evaluate(e => +getComputedStyle(e).opacity === 1), `${view}: other pages have a plain background`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${view}: no sideways scrolling`);
     await page.evaluate(() => scrollTo(0, 2600)); await page.waitForTimeout(300);
-    check(await page.evaluate(() => { const r = document.querySelector('.hs.on').getBoundingClientRect(); return scrollY > 1500 && r.top === 0 && r.bottom >= innerHeight }), `${view}: the background stands still and fills the screen far down the page`);
+    check(await page.evaluate(() => { const r = document.querySelector('.hs.on').getBoundingClientRect(); return scrollY > 1500 && r.top === 0 && r.bottom >= innerHeight }), `${view}: the background layer stands still far down the page`);
     check(!errors.length, `${view}: no page errors ${errors.join(' | ')}`);
     await ctx.close();
   }).concat((async () => {

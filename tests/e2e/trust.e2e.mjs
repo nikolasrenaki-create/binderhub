@@ -49,7 +49,7 @@ async function run(browser, view, opts, lang, theme, full) {
   if (lang === 'en') check(/Booster box/.test(box) && /Sealed/.test(box), say('it says what it is and that it is sealed'));
   await page.click('#lotV [data-close]');
   await go('cards/sealed', '#catGrid [data-lot]'); check(await page.locator('#catGrid [data-lot]').count() === 1, say('it is under Boxes and packs')); await page.waitForTimeout(400);
-  check(await page.evaluate(() => { const r = document.querySelector('#catSub [aria-current]').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth }), say('its button is fully in view')); await shot('list');
+  check(await page.locator('#catT').isVisible(), say('its page has a title'));
   if (full) {
     await go('cards/lots', '#catGrid .empty'); check(true, say('and not among the lots'));
     // a buyer: the cart counts one item, and the postage uses its weight

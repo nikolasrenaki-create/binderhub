@@ -138,7 +138,7 @@ try {
     check(msg === '"Φόρτωση…"', `BH-13 loading line while the words arrive (${msg})`);
     await page.waitForFunction(() => !document.documentElement.classList.contains('i18n-wait'), null, { timeout: 5000 });
     const head = await page.locator('#cats a[data-cat="popular"]').textContent();
-    check(head === 'Δημοφιλέστερες', `BH-13 header in Greek as soon as the page shows (${head})`);
+    check(head === 'Δημοφιλή', `BH-13 header in Greek as soon as the page shows (${head})`);
     check(await page.locator('#i18nNote').count() === 0, 'BH-13 no notice once loaded');
     await ctx.close();
   }
@@ -153,7 +153,7 @@ try {
     const el = await head();
     await pick('en');
     const back = await head();
-    check(en === 'Most popular' && el === 'Δημοφιλέστερες' && back === 'Most popular', `locale change en -> el -> en (${en} / ${el} / ${back})`);
+    check(en === 'Popular' && el === 'Δημοφιλή' && back === 'Popular', `locale change en -> el -> en (${en} / ${el} / ${back})`);
     check(!failed.length && !errors.length, `locale change: no failed requests or page errors ${failed.concat(errors).join(' | ')}`);
     await ctx.close();
   }

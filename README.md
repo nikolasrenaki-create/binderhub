@@ -265,8 +265,8 @@ Every card shows two prices: on every tile (full card list and all browse tabs),
 The Cards page has tabs (`#cards/popular`, `/rising`, `/new`, `/upcoming`, `/deals`, `/listed`, and last the full card list at `#cards`), per game:
 
 - **Most popular**: printings ranked by distinct buyers (×3), people who wishlisted them (×2) and sellers listing them (×1) on Binderhub in the last 30 days (`popular_cards` in `schema.sql`: counts only, never names). While there is little activity it is topped up with Commander staples by EDHREC rank (Magic), tournament staples (Yu-Gi-Oh!), or the highest-priced / rarest cards of the newest set (Pokémon, One Piece). Each part has its own heading.
-Four tabs: Most popular (with Rising this week), New releases (with Upcoming), For sale (Just listed, Best deals, Lots) and
-Full Cardlist; the pages in brackets are links under the tab (`CATS`). In the card list, everything but “For sale” opens with Filter.
+Four tabs: Popular, New, For sale and All cards. Popular ends with the first few of Rising this week; New starts with Upcoming; For sale
+starts with Best deals, Lots and Boxes and packs, then Just listed. Each of these has “See all” to its own page (`CATS`, `fill` in `renderCat`). In the card list, everything but “For sale” opens with Filter.
 
 - **Rising this week**: printings worth at least 1 (EUR or USD) whose reference price changed by 10% or more against the snapshot a week earlier; top 30 risers and fallers (`movers.json`). Shows a "collecting" message until a week of prices exists. Not for Pokémon.
 - **New releases** and **Upcoming**: sets released in the last four months, and sets dated after today. Release dates come from the card data, for One Piece from the official product list, which also adds announced products not in the card data yet (they link to the official page). Pokémon's source lists sets only once released.
@@ -276,9 +276,9 @@ Full Cardlist; the pages in brackets are links under the tab (`CATS`). In the ca
 
 ## Site background
 
-Behind every page is a slow slideshow of the chosen game only: the top cards of its newest set, then the next set to come
+Behind the top of the home page (every other page is plain) is a slow slideshow of the chosen game only: the top cards of its newest set, then the next set to come
 (when at least 8 of its cards are known) and the three sets before it. It all comes from the catalogue files, so the
-nightly check keeps it current. A veil of the page colour keeps text readable; it is thin only at the top of the home page,
+nightly check keeps it current. A veil of the page colour keeps text readable; it is thin only at the top,
 where the set's name and a label from its release date show: “New this week”, “Out now” (up to 60 days), “Coming soon”, or
 the month it came out. Tapping the set name opens the set. It does not turn by itself with Reduce motion or Data saver on.
 It stands still while the page scrolls, as one layer of plain pictures: canvases, movement or extra see-through layers
