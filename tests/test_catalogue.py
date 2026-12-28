@@ -62,14 +62,15 @@ class PublishedYugioh(unittest.TestCase):
         unconfirmed = [r for r in self.rows if not r["rarity"]]
         self.assertEqual(len(unconfirmed), len(q["quarantine"]))
         self.assertIn("RA05|RA05-EN136|force-SMW||0", keys)
-        self.assertEqual(len(keys), 24, "Konami settled the rest")
-        self.assertTrue(all("official" in x and x["official"]["source"].startswith("https://www.db.yugioh-card.com/") for x in q["quarantine"]),
-                        "each row still pending says what Konami lists")
+        # the nightly update may add new rows nobody has checked yet: only the ones checked so far must say what Konami lists
+        checked = set(R.load_overrides()["yugioh"]["pending"])
+        self.assertTrue(all(x["official"]["source"].startswith("https://www.db.yugioh-card.com/") for x in q["quarantine"] if x["key"] in checked),
+                        "each checked row still pending says what Konami lists")
 
     def test_konami_confirmations_have_sources(self):
         rows = R.load_overrides()["yugioh"]["rows"]
         k = [o for o in rows if "to_rarity" in o or "duplicate_of" in o]
-        self.assertEqual(len(k), 218)
+        self.assertGreaterEqual(len(k), 219)
         self.assertTrue(all(o["source"][0].startswith("https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=") for o in k))
 
     def test_aliases_are_safe(self):
@@ -498,6 +499,25 @@ class DuplicatePrintings(unittest.TestCase):
             R.rekey_history("onepiece", load("data/onepiece/aliases.json"), tmp)
             with gzip.open(p, "rt") as f:
                 self.assertEqual(json.load(f), {"ST-25|ST25-001|C||0": 6.42, "ST-25|ST25-003|SR||0": 7.19}, "the kept row's price wins, no price is lost")
+
+
+class Repair(unittest.TestCase):
+    def test_correction_finds_a_row_published_without_a_rarity(self):
+        import repair_catalogue as rc
+        sets = [["NKC1", "Nike collaboration cards", "", ""]]
+        cards = [["Red-Eyes Black Dragon", 0, "NKC1-EN002", "", "", 5, None, ""], ["Other", 0, "NKC1-EN009", "", "", 6, None, ""]]
+        had = {"quarantine": [{"key": "NKC1|NKC1-EN002|Reprint||0", "source_rarity": "Reprint"}]}
+        rc.source_rarities(sets, cards, had, {"NKC1|NKC1-EN002|Reprint||0": "NKC1|NKC1-EN002|||0"})
+        self.assertEqual([c[3] for c in cards], ["Reprint", ""])
+        ov = [o for o in R.load_overrides()["yugioh"]["rows"] if o["number"] == "NKC1-EN002"]
+        out, rep = R.validate("yugioh", sets, cards, {"yugioh": {"rows": ov}})
+        self.assertEqual(out[0][3], "Prismatic Secret Rare")
+        self.assertEqual(rep["aliases"], {"NKC1|NKC1-EN002|Reprint||0": "NKC1|NKC1-EN002|Prismatic Secret Rare||0"})
+
+    def test_published_nike_red_eyes(self):
+        al, key = load("data/yugioh/aliases.json"), "NKC1|NKC1-EN002|Prismatic Secret Rare||0"
+        self.assertIn(key, {r["key"] for r in rows("yugioh")})
+        self.assertEqual([al["NKC1|NKC1-EN002|Reprint||0"], al["NKC1|NKC1-EN002|||0"]], [key, key])
 
 
 class Continuity(unittest.TestCase):

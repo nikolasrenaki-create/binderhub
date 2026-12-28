@@ -39,15 +39,24 @@ def decode(game):
     return d, meta, sets, cards
 
 
+def source_rarities(sets, cards, had, aliases):
+    """A quarantined row is published with an empty rarity. Puts back what the source wrote, so a correction added since
+    then finds its row and the rows still waiting are listed again."""
+    wrote = {aliases.get(x["key"], x["key"]): x["source_rarity"] for x in had.get("quarantine", [])}
+    for c, k in zip(cards, catalogue_rules.keys_of(sets, cards)):
+        if not c[3] and k in wrote:
+            c[3] = wrote[k]
+
+
 def keep_findings(path, had):
-    """The published rows no longer show what the source wrote (a quarantined row has an empty rarity), so what earlier
-    builds found stays listed in quarantine.json; this run's findings are added."""
+    """What earlier builds dropped, fixed or listed for review no longer shows in the published rows, so it stays listed
+    in quarantine.json; this run's findings are added. (Rows waiting for a rarity are found again: source_rarities.)"""
     now = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     out = {}
     for part in ("quarantine", "dropped", "fixed", "review"):
         new = now.get(part, [])
         keys = {x.get("key") for x in new if x.get("key")}
-        rows = [x for x in had.get(part, []) if x.get("key") not in keys and x not in new] + new
+        rows = [x for x in (had.get(part, []) if part != "quarantine" else []) if x.get("key") not in keys and x not in new] + new
         if rows:
             out[part] = rows
     if out:
@@ -60,6 +69,8 @@ def repair(game):
     built, before = tiles(game)
     qpath = os.path.join(bc.OUT, game, "quarantine.json")
     had = json.load(open(qpath, encoding="utf-8")) if os.path.exists(qpath) else {}
+    apath = os.path.join(bc.OUT, game, "aliases.json")
+    source_rarities(sets, cards, had, {k: v for k, v in json.load(open(apath, encoding="utf-8")).items() if isinstance(v, str)} if os.path.exists(apath) else {})
     info = bc.write(game, d["game"], meta, sets, cards, prices=False, built=d["built"])
     keep_findings(qpath, had)
     # picture sheets cut from the uncorrected catalogue (same build date, so the site still uses them)
