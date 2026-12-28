@@ -510,7 +510,7 @@ class KeptPrintings(unittest.TestCase):
     def build(self, tmp, rows, sets=None, ov=None, meta=None, restore=None):
         import contextlib, io, unittest.mock as m
         with m.patch.object(bc, "OUT", os.path.join(tmp, "data")), m.patch.object(bc, "ROOT", tmp), \
-                m.patch.object(R, "load_overrides", lambda *a: {"yugioh": ov or {"rows": []}}), contextlib.redirect_stdout(io.StringIO()):
+                m.patch.object(R, "load_overrides", lambda *a: {"yugioh": ov or {"rows": []}}), m.patch.object(R, "load_art", lambda g: {}), contextlib.redirect_stdout(io.StringIO()):
             bc.write("yugioh", "Yu-Gi-Oh!", {"source": "x", **(meta or {})}, [list(x[:4]) for x in sets or self.SETS], [list(r) for r in rows], prices=False, restore=restore)
         q = os.path.join(tmp, "data", "yugioh", "quarantine.json")
         return L.read("yugioh", tmp)[1], (json.load(open(q)) if os.path.exists(q) else {}), json.load(open(os.path.join(tmp, "data", "yugioh", "aliases.json")))
@@ -622,6 +622,60 @@ class KeptPrintings(unittest.TestCase):
             self.assertIn(k, keys)
         q = load("data/yugioh/quarantine.json")
         self.assertLessEqual({x["key"] for x in q.get("kept", [])}, keys)
+
+
+class Artworks(unittest.TestCase):
+    """Every Yu-Gi-Oh! printing shows its own artwork (tools/build_ygo_art.py; reported with Ash Blossom, December 2026)."""
+    SITTING = "14558128"
+
+    def test_ash_blossom(self):
+        d, all_ = L.read("yugioh")
+        ash = {r["key"]: r for r in all_ if r["name"] == "Ash Blossom & Joyous Spring"}
+        sitting = {k for k, r in ash.items() if str(r["img"]) == self.SITTING}
+        self.assertEqual({k.split("|")[1] for k in sitting}, {"DUDE-EN003", "MAGO-EN011", "RA04-EN025"})
+        self.assertEqual(len([k for k in sitting if "RA04-EN025" in k]), 7)
+        self.assertIsNone(ash["MAGO|MAGO-EN011|Premium Gold Rare|Alternate art|0"]["price"])
+        self.assertEqual(str(ash["MAGO|MAGO-EN011|Premium Gold Rare||0"]["img"]), "14558127")
+        self.assertTrue(str(ash["RA05|RA05-EN091|Ultra Rare||0"]["img"]).startswith("https://tcgplayer-cdn.tcgplayer.com/product/687213"))
+        alt = set(d["artAlt"])
+        self.assertTrue(all(ash[k]["i"] in alt for k in sitting if "MAGO" not in k))
+        self.assertNotIn(ash["MACR|MACR-EN036|Secret Rare||0"]["i"], alt)
+
+    def test_published_files_follow_the_art_file(self):
+        art, d_rows = R.load_art("yugioh"), L.read("yugioh")
+        d, by = d_rows[0], {r["key"]: r for r in d_rows[1]}
+        self.assertEqual([k for k, v in art["pictures"].items() if k in by and str(by[k]["img"]) != str(v)], [])
+        self.assertEqual({r["i"] for r in d_rows[1] if r["key"] in set(art["alternate"])}, set(d["artAlt"]))
+        for x in art["add"]:
+            a, b = by[x["after"]], by[x["after"].rsplit("|", 2)[0] + f"|{x['version']}|0"]
+            self.assertEqual((a["name"], b["price"]), (b["name"], None))
+            self.assertNotEqual(str(a["img"]), str(b["img"]))
+            self.assertTrue(x["source"].startswith("https://www.tcgplayer.com/product/"))
+
+    def test_applying_twice_changes_nothing_and_no_key_changes(self):
+        sets = [["MAGO", "Maximum Gold", "", ""]]
+        cards = [["Ash", 0, "MAGO-EN011", "Premium Gold Rare", "", 1, 5, "Effect Monster"], ["Ogre", 0, "MAGO-EN009", "Rare", "", 3, 1, "Effect Monster"]]
+        art = {"pictures": {"MAGO|MAGO-EN009|Rare||0": 4}, "add": [{"after": "MAGO|MAGO-EN011|Premium Gold Rare||0", "version": "Alternate art", "img": 2}]}
+        once = R.apply_art(sets, cards, art)
+        self.assertEqual(once, R.apply_art(sets, once, art))
+        self.assertEqual([(c[0], c[4], c[5], c[6]) for c in once], [("Ash", "", 1, 5), ("Ash", "Alternate art", 2, None), ("Ogre", "", 4, 1)])
+        self.assertTrue(set(R.keys_of(sets, cards)) <= set(R.keys_of(sets, once)))
+
+    def test_decisions(self):
+        import build_ygo_art as B
+        self.assertEqual(B.verdict([(1, .99, 280), (2, .1, 3)]), 1)
+        self.assertEqual(B.verdict([(1, .16, 2), (2, .78, 88)]), 2)
+        self.assertEqual(B.verdict([(1, .16, 48), (2, .2, 3)]), "other")     # Ash Blossom, RA05: a third artwork
+        self.assertIsNone(B.verdict([(1, .55, 10), (2, .5, 9)]))
+        row = lambda i, no, rar, n="Ash Blossom": {"name": n, "number": no, "rarity": rar, "version": "", "set_name": no[:4], "i": i, "img": 1, "key": f"{no[:4]}|{no}|{rar}||0"}
+        rows_ = [row(0, "MACR-EN036", "Secret Rare"), row(1, "LCKC-EN080", "Ultra Rare"), row(2, "DUDE-EN003", "Ultra Rare"), row(3, "MAGO-EN011", "Gold"), row(4, "XXXX-EN001", "Rare")]
+        prods = [[10, "Ash Blossom", "MACR-EN036", "Secret Rare", ""], [11, "Ash Blossom", "LCKC-EN080", "Ultra Rare", ""], [12, "Ash Blossom", "DUDE-EN003", "Ultra Rare", ""],
+                 [13, "Ash Blossom", "MAGO-EN011", "Gold", ""], [14, "Ash Blossom (Alternate Art)", "MAGO-EN011", "Gold", ""]]
+        out = B.decide(rows_, {"Ash Blossom": [1, 2]}, prods, {10: 1, 11: 1, 12: 2, 13: 1, 14: 2}, {"MACR": "2017"})
+        self.assertEqual(out["pictures"], {"MACR|MACR-EN036|Secret Rare||0": 1, "LCKC|LCKC-EN080|Ultra Rare||0": 1, "DUDE|DUDE-EN003|Ultra Rare||0": 2, "MAGO|MAGO-EN011|Gold||0": 1})
+        self.assertEqual(out["alternate"], ["DUDE|DUDE-EN003|Ultra Rare||0"])
+        self.assertEqual([(x["after"], x["img"], x["version"]) for x in out["add"]], [("MAGO|MAGO-EN011|Gold||0", 2, "Alternate art")])
+        self.assertEqual(out["unknown"], ["XXXX|XXXX-EN001|Rare||0"])
 
 
 class Repair(unittest.TestCase):

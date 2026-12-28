@@ -353,6 +353,34 @@ def continuity(prev, now, known=()):
     return out, gone
 
 
+def load_art(game):
+    """tools/yugioh_art.json (made by tools/build_ygo_art.py): the artwork each printing shows."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), game + "_art.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def apply_art(sets, cards, art):
+    """Each printing's own artwork, and the printings the source merges with their alternate artwork. No key changes."""
+    if not art:
+        return cards
+    keys = keys_of(sets, cards)
+    live, pics, out = set(keys), art.get("pictures", {}), []
+    add = {}
+    for x in art.get("add", []):
+        add.setdefault(x["after"], []).append(x)
+    for k, c in zip(keys, cards):
+        if k in pics:
+            c = [*c[:5], pics[k], *c[6:]]
+        out.append(c)
+        for x in add.get(k, []):
+            if f"{sets[c[1]][0]}|{c[2]}|{c[3]}|{x['version']}|0" not in live:
+                out.append([*c[:4], x["version"], x["img"], None, *c[7:]])      # the source's price is the first artwork's
+    return out
+
+
 def keep_dropped(game, sets, cards, before, before_sets, gone, today, listed=None, overrides=None):
     """Printings the last build published and today's source leaves out stay in the catalogue. (On 27 December 2026
     YGOPRODeck left out 64 real cards for a day; their listings, wishlists and collections lost their card.)

@@ -79,6 +79,10 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
   `data/<game>/quarantine.json` and as a warning on the nightly run, until the source has them again. One that never
   existed goes under `removed` in `tools/catalogue_overrides.json` (key, official source, why).
   `python3 tools/repair_catalogue.py yugioh --from <commit>` brings back printings an earlier commit had.
+- **Artworks** (Yu-Gi-Oh!): YGOPRODeck does not say which printing has which artwork. `tools/build_ygo_art.py` compares
+  TCGplayer's picture of each printing with the card's artworks and writes `tools/yugioh_art.json`, which every build
+  applies: the picture, the “Alternate art” label (display only, not part of the key) and printings sold with two artworks.
+  Run it by hand after new sets with alternate artworks, then `python3 tools/repair_catalogue.py yugioh`.
 - **Dragon Ball names**: words in brackets that are part of Bandai's card name (“(Great Ape)”, “(Mini)”, `NAME_PARTS`)
   stay in the name; other brackets (“(Alternate Art)”) are the version. Card numbers are upper case.
 - **Dragon Ball numbers**: a number is trusted for the official picture only if the number in the product name agrees and
