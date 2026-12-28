@@ -156,7 +156,7 @@ def yugioh(cache, offline):
         prs.sort(key=lambda cp: cp[1]["set_code"])
         for c, p in prs:
             # YGOPRODeck writes a second artwork's print status ("New") or a deck's copy count ("2") in the rarity field
-            # and gives every row the first artwork's picture: catalogue_rules.validate() sorts these out
+            # and gives every row the first artwork's picture: catalogue_rules.validate() and apply_art() sort these out
             r = p.get("set_rarity") or ""
             cards.append([c["name"], i, p["set_code"], r, "", c["card_images"][0]["id"], num(p.get("set_price")), c.get("humanReadableCardType", c.get("type", ""))])
     meta = {"source": "YGOPRODeck", "sourceUrl": "https://ygoprodeck.com", "currency": "USD", "priceNote": "TCGplayer price for this printing, via YGOPRODeck",
@@ -482,6 +482,8 @@ def write(key, title, meta, sets, cards, prices=True, built=None, restore=None):
     # validation (tools/catalogue_rules.py): canonical rarities, no non-rarity values, confirmed corrections,
     # old keys of corrected printings kept as aliases so listings, wishlists and price history still find them
     cards, report = catalogue_rules.validate(key, sets, cards)
+    art = catalogue_rules.load_art(key)
+    cards = catalogue_rules.apply_art(sets, cards, art)
     # nothing is written when two printings would look exactly the same: the published files stay, and the row needs a
     # confirmed correction (second_of: another artwork; duplicate_of: the same card) in tools/catalogue_overrides.json
     twins = catalogue_rules.same_looking(sets, cards)
@@ -555,6 +557,9 @@ def write(key, title, meta, sets, cards, prices=True, built=None, restore=None):
         import shutil; shutil.rmtree(os.path.join(out, "hist"))
     doc = {"game": title, "built": built or TODAY, **meta, "sets": sets, **{t: list(d) for t, d in tabs.items()}, "nameType": name_type,
            "blocks": blocks, "stride": 6, "c": flat}
+    other = set(art.get("alternate", []))
+    if other:             # rows showing another artwork than usual: labelled on the site, the key stays
+        doc["artAlt"] = [i for i, k in enumerate(keys) if k in other]
     if report["names"]:   # former names of corrected cards, so searches and imports with the old name still find them
         doc["formerNames"] = report["names"]
     if alts:
