@@ -645,12 +645,31 @@ class Artworks(unittest.TestCase):
         art, d_rows = R.load_art("yugioh"), L.read("yugioh")
         d, by = d_rows[0], {r["key"]: r for r in d_rows[1]}
         self.assertEqual([k for k, v in art["pictures"].items() if k in by and str(by[k]["img"]) != str(v)], [])
-        self.assertEqual({r["i"] for r in d_rows[1] if r["key"] in set(art["alternate"])}, set(d["artAlt"]))
+        for part, field in (("alternate", "artAlt"), ("extended", "artExt")):
+            self.assertEqual({r["i"] for r in d_rows[1] if r["key"] in set(art[part])}, set(d[field]))
         for x in art["add"]:
             a, b = by[x["after"]], by[x["after"].rsplit("|", 2)[0] + f"|{x['version']}|0"]
             self.assertEqual((a["name"], b["price"]), (b["name"], None))
             self.assertNotEqual(str(a["img"]), str(b["img"]))
             self.assertTrue(x["source"].startswith("https://www.tcgplayer.com/product/"))
+
+    def test_one_artwork_is_labelled_everywhere_or_nowhere(self):
+        art = R.load_art("yugioh")
+        lab, by = set(art["alternate"]) | set(art["extended"]), {}
+        self.assertFalse(set(art["alternate"]) & set(art["extended"]))
+        for r in rows("yugioh"):
+            if r["key"] in art["pictures"] and not str(r["img"]).startswith("http"):
+                by.setdefault((r["name"], str(r["img"])), set()).add(r["key"] in lab or r["version"] != "")
+        self.assertEqual([k for k, v in by.items() if len(v) > 1], [])
+        for no, want in (("RA05-EN083", True), ("RA02-EN015", True), ("RA02-EN042", True), ("RA05-EN138", True), ("TDGS-EN040", False), ("NKRT-EN028", False)):
+            self.assertEqual({r["key"] in lab for r in rows("yugioh") if r["number"] == no}, {want}, no)
+        words = [r for r in rows("yugioh") if "RA05-EN083" <= r["number"] <= "RA05-EN140"]      # Rarity Collection 5: Japanese words drawn in
+        self.assertEqual(len({r["number"] for r in words}), 58)
+        self.assertEqual([r["key"] for r in words if r["key"] not in lab or not str(r["img"]).startswith("http")], [])
+        for r in rows("yugioh"):       # the Starlight and Grand Master Rares of MAMO and MAMS have the frameless artwork
+            if r["set"] in ("MAMO", "MAMS") and r["number"][7:] <= "018" and r["rarity"] in ("Starlight Rare", "Grand Master Rare"):
+                self.assertIn(r["key"], art["extended"])
+                self.assertTrue(str(r["img"]).startswith("http"), r["key"])
 
     def test_applying_twice_changes_nothing_and_no_key_changes(self):
         sets = [["MAGO", "Maximum Gold", "", ""]]
@@ -676,6 +695,12 @@ class Artworks(unittest.TestCase):
         self.assertEqual(out["alternate"], ["DUDE|DUDE-EN003|Ultra Rare||0"])
         self.assertEqual([(x["after"], x["img"], x["version"]) for x in out["add"]], [("MAGO|MAGO-EN011|Gold||0", 2, "Alternate art")])
         self.assertEqual(out["unknown"], ["XXXX|XXXX-EN001|Rare||0"])
+        # a collection's seven rarities are one use of an artwork, and a foil nobody can read follows its number
+        many = [row(0, "AAAA-EN001", "Rare"), row(1, "BBBB-EN001", "Rare"), *[row(2 + i, "RA09-EN001", f"R{i}") for i in range(7)]]
+        prods = [[20 + i, "Ash Blossom", r["number"], r["rarity"], ""] for i, r in enumerate(many)]
+        out = B.decide(many, {"Ash Blossom": [1, 2]}, prods, {20: 1, 21: 1, **{22 + i: 2 for i in range(6)}, 28: "other"}, {"AAAA": "2017"})
+        self.assertEqual(len(out["alternate"]), 7)
+        self.assertTrue(all("RA09" in k for k in out["alternate"]))
 
 
 class Repair(unittest.TestCase):

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_catalogue as bc, catalogue_rules
 from catalogue_lib import read, refresh_manifest, sync_sprites, tiles, GAMES
 
-STRUCT = {"game", "built", "sets", "names", "types", "rars", "vars", "nameType", "blocks", "stride", "c", "alts", "tags", "nameTags", "staples", "formerNames", "artAlt"}
+STRUCT = {"game", "built", "sets", "names", "types", "rars", "vars", "nameType", "blocks", "stride", "c", "alts", "tags", "nameTags", "staples", "formerNames", "artAlt", "artExt"}
 
 
 def decode(game):

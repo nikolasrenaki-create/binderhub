@@ -23,6 +23,13 @@ OUT = os.path.join(ROOT, "tools", "yugioh_art.json")
 UA = {"User-Agent": "BinderhubCatalogue/0.1"}
 TP = "https://tcgplayer-cdn.tcgplayer.com/product/{}_400w.jpg"
 MARK = re.compile(r"\((?:[^)]*\b(?:alternate|extended|new|\d+th)\s+art(?:work)?\b[^)]*|alternate|version \d|[B-H])\)", re.I)
+SAYS = re.compile(r"\((?:[^)]*\b(?:alternate|extended|new|\d+th)\s+art(?:work)?\b[^)]*|alternate)\)", re.I)
+EXTENDED = re.compile(r"\([^)]*\bextended\s+art", re.I)
+# foils and drawings the comparison cannot read, checked by eye on 28 December 2026: number -> another artwork than usual?
+CHECKED = {"OP09-EN001": False, "NKRT-EN028": False, "PGL2-EN051": False, "PGL2-EN063": False, "TDGS-EN040": False, "PGLD-EN033": False,
+           "PGLD-EN051": False,
+           "MVP1-ENG55": True, "MVP1-ENG56": True,
+           **{f"RA05-EN{n:03d}": True for n in range(83, 141)}}    # Rarity Collection 5: each with Japanese words drawn in
 RARITY = {"Prismatic Ultimate Rare": "Ultimate Rare", "Prismatic Collector's Rare": "Collector's Rare", "Common / Short Print": "Common",
           "Short Print": "Common", "Super Short Print": "Common"}
 _lock, _last = threading.Lock(), [0.0]
@@ -118,21 +125,28 @@ def compare(job):
     return out
 
 
+def bare(name):             # "Maliss <P> White Rabbit" is "Maliss P White Rabbit" at TCGplayer
+    return re.sub(r"[\W_]+", "", name.lower())
+
+
 def decide(rows, cards, prods, seen, dates):
     """The contents of yugioh_art.json. rows: catalogue rows; cards: {name: [picture ids]}; prods: products();
     seen: {product id: verdict, or "none" without a picture}; dates: {set name: release date}."""
     by_no, count = {}, collections.Counter((r["number"], r["rarity"]) for r in rows if not r["version"])
+    extended_no = {p[2] for p in prods if EXTENDED.search(p[1])}
+    def borderless(q):             # the Starlight and Grand Master Rares of a number sold with extended art have that art (Konami)
+        return bool(EXTENDED.search(q[1])) or q[2] in extended_no and q[3] in ("Starlight Rare", "Grand Master Rare")
     second = {o["second_of"] for o in load_overrides()["yugioh"]["rows"] if "second_of" in o}      # already told apart there
     for p in prods:
         by_no.setdefault(p[2], []).append(p)
-    pics, labels, add, unknown, art = {}, [], [], [], {}
+    pics, labels, extended, named, add, unknown, art = {}, [], [], {}, [], [], {}
     for r in rows:
         ids = cards.get(r["name"], [])
-        ps = [p for p in by_no.get(r["number"], []) if p[1].lower().startswith(r["name"].lower()[:12])]
+        ps = [p for p in by_no.get(r["number"], []) if bare(p[1]).startswith(bare(r["name"])[:10])]
         if not ids or r["version"]:
             continue
         several = len(ids) > 1
-        if not several and not any(MARK.search(p[1]) for p in ps):
+        if not several and not CHECKED.get(r["number"]) and not any(MARK.search(p[1]) for p in ps):
             continue
         mine = [p for p in ps if p[3] == r["rarity"]] if r["rarity"] else []
         plain, marked = [p for p in mine if not MARK.search(p[1])], [p for p in mine if MARK.search(p[1])]
@@ -140,15 +154,18 @@ def decide(rows, cards, prods, seen, dates):
             v = seen.get(q[0], "none")
             if v == "none":
                 return None
+            if borderless(q) or CHECKED.get(q[2]):                 # the same drawing without its frame, or with something added
+                return TP.format(q[0]), "other"
             return (v, v) if v not in ("other", None) else (TP.format(q[0]), v)
         two = plain and marked and count[(r["number"], r["rarity"])] == 1 and r["key"] not in second
         found = [x for x in map(look, sorted(plain or marked)) if x]
-        if not found and several and not mine:                     # rarity named differently: all printings of the number agree
+        if not found and not mine and (several or CHECKED.get(r["number"])):     # rarity named differently: all printings of the number agree
             all_ = [x for x in map(look, sorted(ps)) if x]
             if all_ and len({a for _, a in all_}) == 1 and all_[0][1] is not None:
                 found = all_
         if found:
             pics[r["key"]], art[r["key"]] = found[0]
+            named[r["key"]] = next(("(Extended Art)" if borderless(p) else p[1] for p in sorted(plain or marked) if look(p)), "")
         elif several:
             unknown.append(r["key"])
         if two:
@@ -157,20 +174,40 @@ def decide(rows, cards, prods, seen, dates):
             if other and (other[0][1] != base or other[0][1] == "other") and base is not None:
                 add.append({"after": r["key"], "version": "Extended art" if re.search("extended", marked[0][1], re.I) else "Alternate art",
                             "img": other[0][0], "source": f"https://www.tcgplayer.com/product/{sorted(marked)[0][0]}"})
-    # "Alternate art": neither the artwork of the card's first printing nor the one most of its printings have
+    # "Alternate art": neither the artwork of the card's first printing nor its usual one (by card number: a rarity
+    # collection has one number in seven rarities). TCGplayer's own wording and pictures checked by eye go first.
     first, uses = {}, {}
-    for r in sorted(rows, key=lambda r: (dates.get(r["set_name"]) or "9999", r["i"])):
-        if r["key"] in art and r["name"] not in first:
-            first[r["name"]] = art[r["key"]]
-    one = {r["key"]: r["name"] for r in rows}
-    for k, a in art.items():
-        uses.setdefault(one[k], collections.Counter())[a] += 1
-    for k, a in art.items():
-        f = first[one[k]] if len(cards[one[k]]) > 1 else cards[one[k]][0]
-        usual = uses[one[k]].most_common(1)[0][0]
-        if a is not None and f not in (None, "other") and a not in (f, usual):
-            labels.append(k)
-    return {"pictures": dict(sorted(pics.items())), "alternate": sorted(labels), "add": sorted(add, key=lambda x: x["after"]), "unknown": sorted(unknown)}
+    for r in sorted(rows, key=lambda r: (dates.get(r["set_name"]) or "9999", art.get(r["key"]) in (None, "other"), r["i"])):
+        a = art.get(r["key"])
+        if a is not None and r["number"] not in CHECKED:
+            first.setdefault(r["name"], a)
+            uses.setdefault(r["name"], {}).setdefault(a, set()).add(r["number"])
+    said, matched = set(), {}
+    for r in rows:
+        a = art.get(r["key"])
+        if a not in (None, "other"):
+            matched.setdefault(r["number"], set()).add(a)
+            if SAYS.search(named[r["key"]]) and a != first.get(r["name"]):
+                said.add((r["name"], a))
+    usual = {n: max(sorted((a for a in u if (n, a) not in said), key=str), key=lambda a: len(u[a]), default=None) for n, u in uses.items()}
+    for r in rows:
+        k = r["key"]
+        if k not in art:
+            continue
+        near = matched.get(r["number"], set())
+        a = next(iter(near)) if art[k] in (None, "other") and len(near) == 1 else art[k]      # a foil: as the number's other rarities
+        base, name = {first.get(r["name"]), usual.get(r["name"])}, named.get(k, "")
+        if r["number"] in CHECKED:
+            alt = CHECKED[r["number"]]
+        elif SAYS.search(name):
+            alt = True
+        elif a == "other" and len(cards[r["name"]]) == 1:
+            alt = False                                            # one known artwork and no such wording: a foil it cannot read
+        else:
+            alt = a is not None and base != {None} and a not in base
+        if alt:
+            (extended if re.search("extended", name, re.I) else labels).append(k)
+    return {"pictures": dict(sorted(pics.items())), "alternate": sorted(labels), "extended": sorted(extended), "add": sorted(add, key=lambda x: x["after"]), "unknown": sorted(unknown)}
 
 
 def main():
@@ -183,7 +220,7 @@ def main():
     cards = {c["name"]: [i["id"] for i in c["card_images"]] for c in json.load(open(src))["data"]}
     prods, names = products(), {r["number"]: r["name"] for r in rows}
     marked = {p[2] for p in prods if MARK.search(p[1])}
-    want = [p for p in prods if p[2] in names and names[p[2]] in cards and (len(cards[names[p[2]]]) > 1 or p[2] in marked)]
+    want = [p for p in prods if p[2] in names and names[p[2]] in cards and (len(cards[names[p[2]]]) > 1 or p[2] in marked or CHECKED.get(p[2]))]
     groups = {}
     for p in want:
         groups.setdefault(names[p[2]], []).append(p[0])
