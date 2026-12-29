@@ -503,6 +503,33 @@
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
+   "key": "DLCS|DLCS-EN112|Common||0",
+   "set": "DLCS",
+   "number": "DLCS-EN112",
+   "name": "Ritual Sanctuary",
+   "rarity": "Common",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "DPDG|DPDG-EN019|Ultra Rare||0",
+   "set": "DPDG",
+   "number": "DPDG-EN019",
+   "name": "Ritual Sanctuary",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "DRL3|DRL3-EN016|Secret Rare||0",
+   "set": "DRL3",
+   "number": "DRL3-EN016",
+   "name": "Ritual Sanctuary",
+   "rarity": "Secret Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
    "key": "GFP2|GFP2-EN176|Ghost Rare||0",
    "set": "GFP2",
    "number": "GFP2-EN176",
@@ -590,6 +617,15 @@
    "name": "Dark Magician Girl",
    "rarity": "Ultra Rare",
    "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "LED4|LED4-EN022|Common||0",
+   "set": "LED4",
+   "number": "LED4-EN022",
+   "name": "Ritual Sanctuary",
+   "rarity": "Common",
+   "since": "2026-12-29",
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
@@ -728,12 +764,30 @@
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
+   "key": "RA01|RA01-EN019|Collector's Rare|Alternate art|0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Collector's Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
    "key": "RA01|RA01-EN019|Collector's Rare||0",
    "set": "RA01",
    "number": "RA01-EN019",
    "name": "Eldlich the Golden Lord",
    "rarity": "Collector's Rare",
    "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Platinum Secret Rare|Alternate art|0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-29",
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
@@ -746,12 +800,30 @@
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
+   "key": "RA01|RA01-EN019|Quarter Century Secret Rare|Alternate art|0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
    "key": "RA01|RA01-EN019|Quarter Century Secret Rare||0",
    "set": "RA01",
    "number": "RA01-EN019",
    "name": "Eldlich the Golden Lord",
    "rarity": "Quarter Century Secret Rare",
    "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Secret Rare|Alternate art|0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Secret Rare",
+   "since": "2026-12-29",
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
@@ -764,12 +836,30 @@
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
+   "key": "RA01|RA01-EN019|Super Rare|Alternate art|0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Super Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
    "key": "RA01|RA01-EN019|Super Rare||0",
    "set": "RA01",
    "number": "RA01-EN019",
    "name": "Eldlich the Golden Lord",
    "rarity": "Super Rare",
    "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA01|RA01-EN019|Ultimate Rare|Alternate art|0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Ultimate Rare",
+   "since": "2026-12-29",
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
@@ -782,12 +872,30 @@
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
+   "key": "RA01|RA01-EN019|Ultra Rare|Alternate art|0",
+   "set": "RA01",
+   "number": "RA01-EN019",
+   "name": "Eldlich the Golden Lord",
+   "rarity": "Ultra Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
    "key": "RA01|RA01-EN019|Ultra Rare||0",
    "set": "RA01",
    "number": "RA01-EN019",
    "name": "Eldlich the Golden Lord",
    "rarity": "Ultra Rare",
    "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA03|RA03-EN123|Platinum Secret Rare|Alternate art|0",
+   "set": "RA03",
+   "number": "RA03-EN123",
+   "name": "Dark Magician Girl",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-29",
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
@@ -800,6 +908,15 @@
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
+   "key": "RA03|RA03-EN123|Quarter Century Secret Rare|Alternate art|0",
+   "set": "RA03",
+   "number": "RA03-EN123",
+   "name": "Dark Magician Girl",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
    "key": "RA03|RA03-EN123|Quarter Century Secret Rare||0",
    "set": "RA03",
    "number": "RA03-EN123",
@@ -809,12 +926,30 @@
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
+   "key": "RA04|RA04-EN107|Platinum Secret Rare|Alternate art|0",
+   "set": "RA04",
+   "number": "RA04-EN107",
+   "name": "Dark Magician Girl",
+   "rarity": "Platinum Secret Rare",
+   "since": "2026-12-29",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
    "key": "RA04|RA04-EN107|Platinum Secret Rare||0",
    "set": "RA04",
    "number": "RA04-EN107",
    "name": "Dark Magician Girl",
    "rarity": "Platinum Secret Rare",
    "since": "2026-12-28",
+   "why": "the source leaves this printing out; it stays as it was"
+  },
+  {
+   "key": "RA04|RA04-EN107|Quarter Century Secret Rare|Alternate art|0",
+   "set": "RA04",
+   "number": "RA04-EN107",
+   "name": "Dark Magician Girl",
+   "rarity": "Quarter Century Secret Rare",
+   "since": "2026-12-29",
    "why": "the source leaves this printing out; it stays as it was"
   },
   {
@@ -975,15 +1110,6 @@
    "set": "TN23",
    "number": "TN23-EN003",
    "name": "Red-Eyes Black Dragon",
-   "rarity": "Quarter Century Secret Rare",
-   "since": "2026-12-28",
-   "why": "the source leaves this printing out; it stays as it was"
-  },
-  {
-   "key": "TN23|TN23-EN011|Quarter Century Secret Rare||0",
-   "set": "TN23",
-   "number": "TN23-EN011",
-   "name": "Odd-Eyes Pendulum Dragon",
    "rarity": "Quarter Century Secret Rare",
    "since": "2026-12-28",
    "why": "the source leaves this printing out; it stays as it was"
@@ -4007,264 +4133,6 @@
     "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4088&request_locale=en"
    ],
    "why": "Checked 2026-12-28: Konami lists NKC1-EN002 only as Prismatic Secret Rare"
-  }
- ],
- "review": [
-  {
-   "key": "YGLD|YGLD-ENB03|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "YGLD|YGLD-ENA04|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "YGLD|YGLD-ENC10|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "SESL|SESL-EN027|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MAGO|MAGO-EN024|Premium Gold Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MGED|MGED-EN024|Premium Gold Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "HAC1|HAC1-EN003|Duel Terminal Ultra Parallel Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "GFP2|GFP2-EN176|Ghost Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "GFP2|GFP2-EN177|Ghost Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "GFP2|GTP2-EN176|Ghost Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "GFP2|GTP2-EN177|Ghost Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "LDS3|LDS3-EN082|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MP22|MP22-EN267|Prismatic Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MP22|MP22-EN268|Prismatic Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MAMA|MAMA-EN105|Ultra Rare (Pharaoh's Rare)||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MAMA|MAMA-EN107|Ultra Rare (Pharaoh's Rare)||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "SGX3|SGX3-ENB02|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "LC01|LC01-EN006|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "SBC1|SBC1-ENA05|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "SBC1|SBC1-ENA05|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "SBC1|SBC1-ENF01|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "SBC1|SBC1-ENF01|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "TN23|TN23-EN003|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "TN23|TN23-EN011|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN005|Collector's Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN005|Platinum Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN005|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN005|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN005|Super Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN005|Ultimate Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN005|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN019|Collector's Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN019|Platinum Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN019|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN019|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN019|Super Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN019|Ultimate Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA01|RA01-EN019|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "STAS|STAX-EN016|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "STAS|STAX-EN020|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "LART|LART-EN066|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MP24|MP24-EN009|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "MP24|MP24-EN053|Prismatic Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA03|RA03-EN123|Platinum Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA03|RA03-EN123|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "CRBR|CRBR-EN041|Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "CRBR|CRBR-EN041|Super Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA04|RA04-EN107|Platinum Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA04|RA04-EN107|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA04|RA04-EN157|Platinum Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA04|RA04-EN157|Quarter Century Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "L5DD|L5DD-ENS01|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "L5DD|L5DD-ENY36|Common||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "CH02|CH02-EN008|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA05|RA05-EN084|Starlight Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA05|RA05-EN084|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA05|RA05-EN090|Starlight Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA05|RA05-EN090|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA05|RA05-EN097|Starlight Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "RA05|RA05-EN097|Ultra Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "BLGG|BLGG-EN003|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "BLGG|BLGG-EN003|Starlight Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "BLGG|BLGG-EN005|Secret Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
-  },
-  {
-   "key": "BLGG|BLGG-EN005|Starlight Rare||0",
-   "problem": "printing no longer in the source; listings with this key keep their text"
   }
  ]
 }
