@@ -42,6 +42,43 @@
     "https://www.tcgplayer.com/product/666573"
    ],
    "why": "Duplicate check 2026-12-27: optcgapi lists the normal leader twice and leaves out the alternate art Bandai lists as OP14-080_p1; like the other leaders of the set, the second row is that printing. Its price is the normal card's, so none is shown"
+  },
+  {
+   "key": "OP-09|OP05-067|R|Manga|0",
+   "name": "Buggy",
+   "change": {
+    "to_number": "OP09-051"
+   },
+   "source": [
+    "https://en.onepiece-cardgame.com/cardlist/?freewords=OP09-051",
+    "https://www.tcgplayer.com/product/596984"
+   ],
+   "why": "Picture check 2026-12-29: optcgapi gives the manga Buggy the number of Zoro-Juurou; its own picture id is OP09-051_p2 and the card is OP09-051"
+  },
+  {
+   "key": "OP-13|OP13-120|SEC|SP|0",
+   "name": "Sabo",
+   "change": {
+    "to_version": ""
+   },
+   "source": [
+    "https://en.onepiece-cardgame.com/cardlist/?freewords=OP13-120",
+    "https://www.tcgplayer.com/product/657410"
+   ],
+   "why": "Picture check 2026-12-29: optcgapi calls the ordinary Sabo SP; its picture is the ordinary card and the set has no other plain one"
+  },
+  {
+   "key": "OP-08|OP08-084|SR||1",
+   "name": "Jack (Parallel) - Two Legends (OP08)",
+   "change": {
+    "to_name": "Jack",
+    "to_version": "Parallel"
+   },
+   "source": [
+    "https://en.onepiece-cardgame.com/cardlist/?freewords=OP08-084",
+    "https://www.tcgplayer.com/product/558121"
+   ],
+   "why": "Picture check 2026-12-29: the version and the set were part of the name"
   }
  ]
 }

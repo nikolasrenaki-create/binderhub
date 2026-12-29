@@ -17,7 +17,7 @@ Sources
 
 Usage: python3 tools/build_catalogue.py [--cache DIR] [--offline] [game ...]
 """
-import argparse, datetime, gzip, json, os, re, sys, time, urllib.request
+import argparse, collections, datetime, gzip, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalogue_lib, catalogue_rules
@@ -305,7 +305,7 @@ def dragonball(cache, offline, category, kind):
     """kind "fw": Fusion World; "masters": the older Dragon Ball Super Card Game. One row per TCGplayer product: the
     foil of a card is a listing option (Foil), not a printing of its own, so its price is used only when there is no
     plain one. Special versions ("(Alternate Art)", "(Gold Stamped)") become the row's version."""
-    rows, sets, seen = [], [], set()
+    rows, sets, seen, pictured = [], [], set(), set()
     # TCGplayer moves the date of ongoing promo sets (judge, tournament cards) forward whenever it touches them:
     # promo sets already in the catalogue keep the date they have, so they do not look newly released every day
     key = "dbsfw" if kind == "fw" else "dbsm"
@@ -328,6 +328,8 @@ def dragonball(cache, offline, category, kind):
             # trailing "(...)" is a special version, unless it is part of the publisher's name ("(Mini)", "(Great Ape)")
             while (m := DBS_VARIANT.search(name)) and m.group(1) not in catalogue_rules.NAME_PARTS["dbsfw"]:
                 var.insert(0, m.group(1)); name = name[:m.start()].strip()
+            if p.get("imageCount"):
+                pictured.add(p["productId"])
             sub = pr.get(p["productId"], {})
             price = sub.get("Normal") or sub.get("Foil") or next(iter(sub.values()), None)
             rar = ext(p, "Rarity")
@@ -371,6 +373,20 @@ def dragonball(cache, offline, category, kind):
             if len(by[c[2].upper()]) > 1:
                 out.add(c[0])
         return out
+    # The official picture belongs to the number, not to the printing. A card that comes back in another set (the manga
+    # cards of SB01), as a promo or as a special version often has another drawing or a stamp: it shows its own product
+    # picture. Leaders keep the official front, because TCGplayer photographs their other side.
+    homes = {}
+    for (prefix, si), n in sorted(collections.Counter((c[2].split("-")[0].upper(), si) for si, cards in enumerate(rows) if sets[si][3] != "Promo"
+                                                      for c in cards if not c[4]).items(), key=lambda t: (-t[1], t[0])):
+        if re.search(r"\d", prefix):      # "P-201" is a promo number: no set is its home
+            homes.setdefault(prefix, si)
+    def own_picture(c, si):
+        if c[0] not in pictured:
+            return False
+        if "leader" in c[6].lower():
+            return kind == "masters" and bool(re.search(r"\balt", c[4], re.I))
+        return bool(c[4]) and kind == "masters" or sets[si][3] == "Promo" or homes.get(c[2].split("-")[0].upper()) != si
     out = []
     for si, cards in enumerate(rows):
         bad = doubtful(cards)
@@ -385,7 +401,7 @@ def dragonball(cache, offline, category, kind):
             pic = {}
             for no, vs in by_no.items():
                 pars = sorted((k for k in imgs if k.startswith(no + "_p")), key=lambda k: int(k.rsplit("_p", 1)[1]))
-                special = sorted((c for c in vs if c[4]), key=lambda c: c[0])
+                special = sorted((c for c in vs if c[4]), key=lambda c: ("Super" in c[4], c[0]))      # the Super Alternate Art is the later one
                 for c in vs:
                     if not c[4] and no in imgs:
                         pic[c[0]] = imgs[no]
@@ -401,7 +417,7 @@ def dragonball(cache, offline, category, kind):
             pic = {c[0]: imgs[c[2].upper()] for c in cards
                    if c[2].upper() in imgs and (count[c[2].upper()] == 1 or not c[4])}
         for c in cards:
-            out.append([c[1], si, c[2], c[3], c[4], (None if c[0] in bad else pic.get(c[0])) or str(c[0]), c[5], c[6]])
+            out.append([c[1], si, c[2], c[3], c[4], (None if c[0] in bad or own_picture(c, si) else pic.get(c[0])) or str(c[0]), c[5], c[6]])
     name = "Dragon Ball Super Fusion World" if kind == "fw" else "Dragon Ball Super Card Game (Masters)"
     meta = {"source": "TCGCSV (TCGplayer)", "sourceUrl": "https://tcgcsv.com", "currency": "USD",
             "priceNote": "TCGplayer market price, via TCGCSV", "fullName": name}

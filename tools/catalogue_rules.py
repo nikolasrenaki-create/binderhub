@@ -354,7 +354,7 @@ def continuity(prev, now, known=()):
 
 
 def load_art(game):
-    """tools/yugioh_art.json (made by tools/build_ygo_art.py): the artwork each printing shows."""
+    """tools/<game>_art.json (made by build_ygo_art.py and build_card_art.py): the artwork each printing shows."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), game + "_art.json")
     if not os.path.exists(path):
         return {}
@@ -367,12 +367,12 @@ def apply_art(sets, cards, art):
     if not art:
         return cards
     keys = keys_of(sets, cards)
-    live, pics, out = set(keys), art.get("pictures", {}), []
+    live, pics, names, out = set(keys), art.get("pictures", {}), art.get("names", {}), []
     add = {}
     for x in art.get("add", []):
         add.setdefault(x["after"], []).append(x)
     for k, c in zip(keys, cards):
-        if k in pics:
+        if k in pics and names.get(k, c[0]) == c[0]:      # the same card still, when several share all but the running number
             c = [*c[:5], pics[k], *c[6:]]
         out.append(c)
         for x in add.get(k, []):

@@ -703,6 +703,77 @@ class Artworks(unittest.TestCase):
         self.assertTrue(all("RA09" in k for k in out["alternate"]))
 
 
+class OtherGamesArtworks(unittest.TestCase):
+    """Special versions of the other games show their own picture too (all pictures compared, 29 December 2026)."""
+
+    def test_onepiece_and_pokemon_follow_their_art_files(self):
+        art, by = R.load_art("onepiece"), {r["key"]: r for r in rows("onepiece")}
+        self.assertGreaterEqual(len(art["pictures"]), 57)
+        for k, url in art["pictures"].items():
+            self.assertEqual((by[k]["img"], by[k]["name"]), (url, art["names"][k]), k)
+        d, all_ = L.read("pokemon")
+        alt = {all_[i]["key"] for i in d["artAlt"]}
+        self.assertEqual(alt, set(R.load_art("pokemon")["alternate"]))
+        self.assertTrue({r["key"] for r in all_ if (r["set"], r["number"]) in {("EVS", "215"), ("EVS", "218"), ("UNB", "197")}} <= alt)
+        self.assertFalse({r["key"] for r in all_ if (r["set"], r["number"]) in {("EVS", "214"), ("EVS", "188"), ("UNB", "196")}} & alt)
+
+    def test_onepiece_special_versions_do_not_share_the_plain_picture(self):
+        by = {}
+        for r in rows("onepiece"):
+            by.setdefault(r["img"], []).append(r)
+        same = [r["key"] for v in by.values() for r in v if r["version"] in ("SP", "Manga", "Alternate Art", "Super Alternate Art", "Super Rare Alternate Art")
+                and any(x["version"] == "" and x["number"] == r["number"] for x in v)]
+        self.assertEqual([k for k in same if k in R.load_art("onepiece")["pictures"]], [])
+
+    def test_onepiece_corrected_rows(self):
+        by, al = {r["key"]: r for r in rows("onepiece")}, load("data/onepiece/aliases.json")
+        for old, new, name in (("OP-09|OP05-067|R|Manga|0", "OP-09|OP09-051|R|Manga|0", "Buggy"), ("OP-13|OP13-120|SEC|SP|0", "OP-13|OP13-120|SEC||0", "Sabo"),
+                               ("OP-08|OP08-084|SR||1", "OP-08|OP08-084|SR|Parallel|0", "Jack")):
+            self.assertEqual((al[old], by[new]["name"], old in by), (new, name, False))
+
+    def test_a_picture_is_not_put_on_another_card(self):
+        sets, art = [["OP-18", "x", "", "Booster"]], {"pictures": {"OP-18|OP18-093|R||1": "new"}, "names": {"OP-18|OP18-093|R||1": "B"}}
+        card = lambda n: [n, 0, "OP18-093", "R", "", "old", None, "Event"]
+        self.assertEqual([c[5] for c in R.apply_art(sets, [card("A"), card("B")], art)], ["old", "new"])
+        self.assertEqual([c[5] for c in R.apply_art(sets, [card("B"), card("A")], art)], ["old", "old"])
+
+    def test_dragon_ball_published(self):
+        fw, m = rows("dbsfw"), rows("dbsm")
+        for r in fw:       # the manga cards of SB01 and SB02 are not the colour cards they share a number with
+            if r["set"] in ("SB01", "SB02") and not r["number"].startswith(r["set"]) and "leader" not in r["type"].lower():
+                self.assertTrue(r["img"].isdigit(), r["key"])
+        img = {r["key"]: r["img"] for r in fw}
+        self.assertEqual((img["FB05|FB05-120|SCR|Alternate Art|0"], img["FB05|FB05-120|SCR|Super Alternate Art|0"]), ("FB05-120_p1.webp", "FB05-120_p2.webp"))
+        self.assertTrue({r["key"]: r["img"] for r in m}["DBS-BE23|BT16-147|Secret Rare|Alternate Art|0"].isdigit())
+
+    def build(self, groups, imgs, kind):
+        old = (bc.tcgcsv, bc.official)
+        bc.tcgcsv, bc.official = (lambda *a: iter(groups)), (lambda finder, what: imgs)
+        try:
+            return {(c[1], c[2], c[4]): c[5] for c in bc.dragonball(None, True, 80 if kind == "fw" else 27, kind)[2]}
+        finally:
+            bc.tcgcsv, bc.official = old
+
+    def test_dragon_ball_rule(self):
+        def p(i, name, no, typ="Battle", pictures=1):
+            return {"productId": i, "name": name, "imageCount": pictures, "extendedData": [{"name": "Number", "value": no}, {"name": "CardType", "value": typ}]}
+        def g(i, code, name):
+            return {"groupId": i, "abbreviation": code, "name": name, "publishedOn": "2026-01-01"}
+        groups = [(g(1, "FB05", "New Adventure"), [p(10, "Goku", "FB05-001"), p(11, "Vegeta", "FB05-002"), p(12, "Cell", "FB05-120"),
+                                                   p(13, "Cell (Super Alternate Art)", "FB05-120"), p(14, "Cell (Alternate Art)", "FB05-120"), p(15, "Beerus", "FB05-003", "Leader")], []),
+                  (g(2, "SB01", "Manga Booster"), [p(20, "Goku", "FB05-001"), p(21, "Vegeta", "FB05-002", pictures=0), p(22, "Beerus", "FB05-003", "Leader")], []),
+                  (g(3, "FB05_PR", "New Adventure Release Event Cards"), [p(30, "Goku", "FB05-001")], [])]
+        imgs = {n: n for n in ("FB05-001", "FB05-002", "FB05-003", "FB05-120", "FB05-120_p1", "FB05-120_p2")}
+        got = self.build(groups, imgs, "fw")
+        self.assertEqual(got[0, "FB05-001", ""], "FB05-001")                       # its own set: the official picture
+        self.assertEqual((got[1, "FB05-001", ""], got[2, "FB05-001", ""]), ("20", "30"))      # another set or a promo: its own
+        self.assertEqual((got[1, "FB05-002", ""], got[1, "FB05-003", ""]), ("FB05-002", "FB05-003"))      # no picture yet, or a leader
+        self.assertEqual((got[0, "FB05-120", "Alternate Art"], got[0, "FB05-120", "Super Alternate Art"]), ("FB05-120_p1", "FB05-120_p2"))
+        got = self.build([(g(1, "BT1", "Galactic Battle"), [p(1, "Goku", "BT1-001"), p(2, "Vegeta", "BT1-002")], []),
+                          (g(2, "BE1", "Expansion"), [p(3, "Goku (Alternate Art)", "BT1-001")], [])], {"BT1-001": "a.png", "BT1-002": "b.png"}, "masters")
+        self.assertEqual((got[0, "BT1-001", ""], got[1, "BT1-001", "Alternate Art"]), ("a.png", "3"))
+
+
 class Repair(unittest.TestCase):
     def test_correction_finds_a_row_published_without_a_rarity(self):
         import repair_catalogue as rc
