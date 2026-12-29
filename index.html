@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Binderhub">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('bh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/i18n.js" data-v="20261228a"></script>
+<script src="js/i18n.js" data-v="20261229a"></script>
 <title>Binderhub · trading cards from sellers across Europe</title>
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
@@ -87,7 +87,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 td input.ed{width:84px;min-height:36px;text-align:right;padding:4px 8px}
 td input.q{width:60px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--soft);white-space:nowrap}
-.tag.v{background:color-mix(in srgb,var(--gc) 14%,transparent);color:var(--gc)}
+.tag.v{background:color-mix(in srgb,var(--gc) 14%,transparent);color:light-dark(color-mix(in srgb,var(--gc) 66%,#000),color-mix(in srgb,var(--gc) 45%,#fff))}
 .dn{color:var(--red);font-weight:600}.up{color:var(--ok);font-weight:600}
 .st{color:var(--mut);font-size:13px}
 .lk{all:unset;cursor:pointer;font-weight:600}.lk:hover{text-decoration:underline}.lk:focus-visible{outline:2px solid var(--ink)}
@@ -288,6 +288,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--ln);border-radius:4p
 .prow .rb.lo{background:light-dark(#dcdce0,#3a3b3f);color:var(--ink)}.prow .rb.hi{background:linear-gradient(100deg,#b07d10,#f0cf63 60%,#c89520);color:#2b1d00}
 .prow .rbw:has(.rb)+.art{border-top-right-radius:0}
 .prow .pn{display:flex;justify-content:space-between;gap:4px;white-space:nowrap}.prow .pn b{color:var(--ink);font-weight:600}
+.prow .tag{align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:0 6px}
 .prow .ps{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .artz{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;border-radius:12px;position:relative;max-width:240px;width:100%}
 .artz:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -1375,6 +1376,8 @@ function rarBadge(g,r){if(!r)return '';const a=g==='onepiece'?(r.length<=3?r:'')
 /* a card tile: market trend (reference price in euros) and, once loaded, the cheapest offer on Binderhub */
 /* the version shown: the printing's own, or that it has another artwork than usual (tools/yugioh_art.json; not part of its key) */
 const verOf=(d,i)=>d.cards[i][4]||(d.artAlt&&d.artAlt.has(i)?'Alternate art':d.artExt&&d.artExt.has(i)?'Extended art':'');
+/* the same in short, for the small row of printings on the card page; other versions are not shown there */
+const artTag=v=>/\balternate art\b/i.test(v)?'Alt art':/\bextended art\b/i.test(v)?'Ext. art':'';
 function tileHTML(d,i,line){const c=d.cards[i],ref=refEUR(d,c[6]),k=d.lk?d.lk[i]:ck(d,i);
   return `<button class="tile" data-i="${i}" data-ck="${esc(k)}"><span class="rbw">${rarBadge(d.key,c[3])}</span>${artHTML(d,i)}<span class="nm">${esc(c[0])}</span><span class="sub"><span>${esc(c[2])}</span>${d.currency&&ref!=null?`<span title="Market trend: ${esc(d.priceNote||'')}${d.currency==='USD'?', converted to euros':''}">Trend <b>${fmt(ref,'EUR')}</b></span>`:''}</span>${verOf(d,i)?`<span><span class="tag v">${esc(verOf(d,i))}</span></span>`:''}${line?`<span class="sub"><span class="ln">${line}</span></span>`:''}<span class="sub of">${offTxt(offerOf(d.key,k))}</span></button>`}
 /* offers per printing, fetched for the tiles on screen and kept for a minute: OFF[game] = Map(key -> {v, t}) */
@@ -1611,7 +1614,7 @@ ${d.currency==='USD'&&c[6]!=null?`<p class="note">Price filled from the USD refe
 <h3 class="sec" id="offH">For sale</h3><div id="offers"><p class="st">Loading offers…</p></div><p class="note hide" id="dCare"><a href="#info/orders" data-cg>Something wrong with an order? We help.</a></p><div id="inLots"></div>
 </div></div>
 <h3 style="margin-top:26px">${prints.length>1?`${prints.length} printings`:'1 printing'}</h3>
-${prints.length>1?`<div class="prow" role="list" aria-label="Printings">${strip.map(j=>{const p=d.cards[j],ps=d.sets[p[1]];return `<button role="listitem" data-j="${j}" class="${j===i?'cur':''}" ${j===i?'aria-current="true"':''} title="${esc(ps[1])} · ${esc(p[2])}${p[3]?' · '+esc(p[3]):''}${verOf(d,j)?' · '+esc(verOf(d,j)):''}"><span class="rbw">${rarBadge(g,p[3])}</span>${artHTML(d,j)}<span class="ps" translate="no">${ps[0]&&!String(p[2]).startsWith(ps[0])?esc(ps[0])+' ':''}${esc(p[2])}</span>${d.currency?`<span class="pn"><b>${p[6]!=null?fmt(refEUR(d,p[6]),'EUR'):'—'}</b></span>`:''}</button>`}).join('')}</div>`:''}
+${prints.length>1?`<div class="prow" role="list" aria-label="Printings">${strip.map(j=>{const p=d.cards[j],ps=d.sets[p[1]];return `<button role="listitem" data-j="${j}" class="${j===i?'cur':''}" ${j===i?'aria-current="true"':''} title="${esc(ps[1])} · ${esc(p[2])}${p[3]?' · '+esc(p[3]):''}${verOf(d,j)?' · '+esc(verOf(d,j)):''}"><span class="rbw">${rarBadge(g,p[3])}</span>${artHTML(d,j)}<span class="ps" translate="no">${ps[0]&&!String(p[2]).startsWith(ps[0])?esc(ps[0])+' ':''}${esc(p[2])}</span>${artTag(verOf(d,j))?`<span class="tag v">${artTag(verOf(d,j))}</span>`:''}${d.currency?`<span class="pn"><b>${p[6]!=null?fmt(refEUR(d,p[6]),'EUR'):'—'}</b></span>`:''}</button>`}).join('')}</div>`:''}
 ${prints.length>1?`<details class="smore"><summary>All printings</summary>`:``}<div class="scroll" style="max-height:340px;overflow-y:auto"><table class="stack prints"><thead><tr><th>Set</th><th>Number</th><th>Rarity</th><th>Version</th><th class="num">Trend</th><th class="num">From</th></tr></thead><tbody>${prints.map(j=>{const p=d.cards[j],ps=d.sets[p[1]];return `<tr data-j="${j}" class="${j===i?'cur':''}" tabindex="0"><td>${esc(ps[1])} <span class="st">${esc(ps[2]||'')}</span></td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${verOf(d,j)?`<span class="tag v">${esc(verOf(d,j))}</span>`:'Regular'}</td><td class="num">${d.currency&&p[6]!=null?fmt(refEUR(d,p[6]),'EUR'):'—'}</td><td class="num" data-pk="${esc(ck(d,j))}"></td></tr>`}).join('')}</tbody></table></div>${prints.length>1?'</details>':''}<div class="dbar" id="dBar"><button type="button" class="dbx" id="dBarX" aria-label="Close">✕</button><div id="dBarP"></div><button type="button" class="pri" id="dBarGo">Sell this card</button></div></div>${sellP}`;
   $('#dlg').classList.remove('hide');($('#dClose').offsetParent?$('#dClose'):$('#dBarX')).focus({preventScroll:true});$('#dBarX').onclick=closeCard;$('#dBarGo').onclick=()=>{const b=BARL&&$('#offers [data-cart="'+BARL+'"]');if(b)b.click();else sellOpen()};paintBar();
   $('#dClose').onclick=closeCard;$('#dSClose').onclick=closeCard;$('#dSBack').onclick=sellClose;$('#dSellB').onclick=sellOpen;
