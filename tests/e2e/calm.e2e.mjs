@@ -35,7 +35,7 @@ async function run(browser, view, opts, lang, theme, game) {
   check(await page.locator('#cats a').count() === 4 && await page.locator('#catSub').count() === 0, say('one menu of four'));
   const col = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('#games .on')), n = c => { const [r, g, b] = c.match(/\d+/g).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b }, a = n(s.backgroundColor), b = n(s.color); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) });
   check(col >= 4.5, say(`the game's colour is readable (${col.toFixed(1)})`));
-  await page.evaluate(() => scrollTo(0, 700)); await page.waitForTimeout(300); check(await plain(), say('the cards further down stand on a plain page')); await shot('home-down');
+  await page.evaluate(() => scrollTo(0, 700)); await page.waitForFunction(() => document.querySelector('#bgs .v1').style.opacity === '1', null, { timeout: 5000 }).catch(() => { }); check(await plain(), say('the cards further down stand on a plain page')); await shot('home-down');
   await page.evaluate(() => scrollTo(0, 0));
   await go('cards/all', '#grid .tile'); await page.waitForTimeout(500);
   const key = await page.locator('#grid .tile').first().getAttribute('data-ck');
