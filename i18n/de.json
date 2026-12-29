@@ -1815,5 +1815,9 @@
 "✓ We’ll tell you when it’s for sale": "✓ Wir sagen dir, wenn es sie gibt",
 "The price of {A} is now {0}. Look at it again before you buy": "Der Preis von {A} ist jetzt {0}. Sieh ihn dir vor dem Kauf noch einmal an",
 "Until your first parcel arrives you can have up to {0} cards or {1} on order": "Bis dein erstes Paket ankommt, kannst du bis zu {0} Karten oder {1} in offenen Bestellungen haben",
-"You can have up to {0} cards on order. Wait until some are sent": "Du kannst bis zu {0} Karten in offenen Bestellungen haben. Warte, bis einige verschickt sind"
+"You can have up to {0} cards on order. Wait until some are sent": "Du kannst bis zu {0} Karten in offenen Bestellungen haben. Warte, bis einige verschickt sind",
+"The security check could not load. Switch off your ad blocker for this page, or try again": "Die Sicherheitsprüfung konnte nicht geladen werden. Schalte deinen Werbeblocker für diese Seite aus oder versuche es noch einmal",
+"Finish the security check above the button, then try again": "Schließe die Sicherheitsprüfung über dem Button ab und versuche es dann noch einmal",
+"The security check did not pass. Try again": "Die Sicherheitsprüfung wurde nicht bestanden. Versuche es noch einmal",
+"Cloudflare Turnstile checks that sign-ups and sign-ins come from people, not programs. It sees your IP address and details about your browser.": "Cloudflare Turnstile prüft, dass Registrierungen und Anmeldungen von Menschen und nicht von Programmen kommen. Es sieht deine IP-Adresse und Angaben zu deinem Browser."
 }

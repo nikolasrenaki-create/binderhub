@@ -38,6 +38,11 @@
       4β. Για το εβδομαδιαίο email: ξανά deploy της `mail` και το `cron.schedule('bh-digest', …)` από το README («Addresses, labels, invoices…»).
       5. Πες στο Claude να βάλει `emails: true` στο `config.js`.
       README: «Price alerts and emails».
+- [ ] **Έλεγχος ασφαλείας στην εγγραφή (CAPTCHA)**, με αυτή τη σειρά (README: «Security check»):
+      1. Cloudflare → Turnstile → Add widget, hostnames `binderhub.eu` και `www.binderhub.eu`, Managed.
+      2. Δώσε στο Claude το **site key** (είναι δημόσιο). Μπαίνει στο `turnstileSiteKey`.
+      3. **Μόνο αφού δημοσιευτεί:** Supabase → Authentication → Attack Protection → CAPTCHA → Turnstile → **secret key** (ποτέ στο chat).
+      Αν γίνει πρώτα το 3, δεν μπορεί να συνδεθεί κανείς.
 - [ ] **Μετρήσεις επισκεψιμότητας**: Cloudflare → Web Analytics → Add a site → δώσε στο Claude το token
       (είναι δημόσιο, επιτρέπεται στο chat). Μπαίνει στο `cfAnalyticsToken`.
 - [ ] **Στοιχεία επικοινωνίας / Imprint**: δώσε στο Claude όνομα επιχείρησης, διεύθυνση, email επικοινωνίας, ΑΦΜ/VAT

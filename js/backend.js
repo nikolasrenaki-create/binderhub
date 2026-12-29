@@ -198,6 +198,7 @@
     const here = () => location.origin + location.pathname;
     const nice = e => {
       const m = (e && e.message) || String(e);
+      if (/captcha/i.test(m)) return new Error('The security check did not pass. Try again');
       if (/Invalid login credentials/i.test(m)) return new Error('Wrong email or password');
       if (/already registered|already exists/i.test(m)) return new Error('An account with this email already exists');
       if (/Email not confirmed/i.test(m)) return new Error('Confirm your email first: check your inbox for the link');
@@ -273,17 +274,17 @@
       async signUp(f) {
         checkSignup(f); await load();
         if (!(await api.usernameFree(f.username))) fail('That username is taken');
-        const data = await q(sb.auth.signUp({ email: f.email, password: f.password, options: { data: { username: f.username }, emailRedirectTo: here() } }));
+        const data = await q(sb.auth.signUp({ email: f.email, password: f.password, options: { data: { username: f.username }, emailRedirectTo: here(), captchaToken: f.captcha } }));
         return { needsConfirm: !data.session };
       },
-      async signIn({ email, password }) { await load(); await q(sb.auth.signInWithPassword({ email, password })) },
+      async signIn({ email, password, captcha }) { await load(); await q(sb.auth.signInWithPassword({ email, password, options: { captchaToken: captcha } })) },
       async signOut() { await q(sb.auth.signOut()) },
       /* Google or Facebook: leaves the page, and comes back signed in */
       async signInWith(provider) {
         if (!api.providers.includes(provider)) fail('This sign-in option is not switched on');
         await load(); await q(sb.auth.signInWithOAuth({ provider, options: { redirectTo: here() } }));
       },
-      async resetPassword(email) { await load(); await q(sb.auth.resetPasswordForEmail(email, { redirectTo: here() })) },
+      async resetPassword(email, captcha) { await load(); await q(sb.auth.resetPasswordForEmail(email, { redirectTo: here(), captchaToken: captcha })) },
       async setPassword(password) { if ((password || '').length < 8) fail('Password: at least 8 characters'); await q(sb.auth.updateUser({ password })) },
       async profile() { return q(sb.from('profiles').select('*').eq('id', uid()).single()) },
       async saveProfile(p) {

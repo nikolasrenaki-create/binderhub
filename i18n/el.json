@@ -1815,5 +1815,9 @@
 "✓ We’ll tell you when it’s for sale": "✓ Θα σας ειδοποιήσουμε όταν πωλείται",
 "The price of {A} is now {0}. Look at it again before you buy": "Η τιμή του {A} είναι τώρα {0}. Δείτε την ξανά πριν αγοράσετε",
 "Until your first parcel arrives you can have up to {0} cards or {1} on order": "Μέχρι να φτάσει το πρώτο σας δέμα μπορείτε να έχετε έως {0} κάρτες ή {1} σε παραγγελίες",
-"You can have up to {0} cards on order. Wait until some are sent": "Μπορείτε να έχετε έως {0} κάρτες σε παραγγελίες. Περιμένετε να σταλούν μερικές"
+"You can have up to {0} cards on order. Wait until some are sent": "Μπορείτε να έχετε έως {0} κάρτες σε παραγγελίες. Περιμένετε να σταλούν μερικές",
+"The security check could not load. Switch off your ad blocker for this page, or try again": "Δεν ήταν δυνατή η φόρτωση του ελέγχου ασφαλείας. Απενεργοποιήστε το πρόγραμμα αποκλεισμού διαφημίσεων για αυτή τη σελίδα ή δοκιμάστε ξανά",
+"Finish the security check above the button, then try again": "Ολοκληρώστε τον έλεγχο ασφαλείας πάνω από το κουμπί και δοκιμάστε ξανά",
+"The security check did not pass. Try again": "Ο έλεγχος ασφαλείας δεν πέτυχε. Δοκιμάστε ξανά",
+"Cloudflare Turnstile checks that sign-ups and sign-ins come from people, not programs. It sees your IP address and details about your browser.": "Το Cloudflare Turnstile ελέγχει ότι οι εγγραφές και οι συνδέσεις γίνονται από ανθρώπους και όχι από προγράμματα. Βλέπει τη διεύθυνση IP σας και στοιχεία του browser σας."
 }

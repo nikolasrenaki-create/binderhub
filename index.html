@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Binderhub">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('bh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/i18n.js" data-v="20261229b"></script>
+<script src="js/i18n.js" data-v="20261229c"></script>
 <title>Binderhub · trading cards from sellers across Europe</title>
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
@@ -264,6 +264,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--ln);border-radius:4p
 .dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:40}
 .dbox{background:var(--bg);border-radius:18px;padding:22px;width:min(940px,100%);max-height:100%;overflow:auto}
 .sheet{width:min(520px,100%)}
+#aCap{margin-top:14px;min-height:65px;text-align:center}@media (max-width:400px){#aCap{margin-inline:-14px}}  /* the check needs 300px */
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 @media(min-width:760px){.dgrid{grid-template-columns:240px minmax(0,1fr)}}
 .dgrid .art{max-width:240px;width:100%}
@@ -886,6 +887,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <li>An email service sends sign-up and notification emails.</li>
 <li>If you sign in with Google or Facebook, they share your email address and name with us.</li>
 <li id="pvPay" class="hide">Stripe handles card payments and seller payouts. We never see full card numbers.</li>
+<li id="pvCap" class="hide">Cloudflare Turnstile checks that sign-ups and sign-ins come from people, not programs. It sees your IP address and details about your browser.</li>
 <li id="pvCf" class="hide">Cloudflare Web Analytics counts visits without cookies and without following you across sites.</li>
 <li>Card pictures load from the card data sites (Scryfall, YGOPRODeck, the Pokémon TCG API, the One Piece Card Game site, the Dragon Ball Super Card Game site and TCGplayer), which see your IP address like any website.</li></ul>
 <h2>Your rights</h2>
@@ -1052,6 +1054,7 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <div id="aUserW"><label for="aUser">Username</label><input id="aUser" autocomplete="nickname" maxlength="20" style="width:100%" placeholder="3 to 20 letters, numbers or _"></div>
 <div id="aEmailW"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" style="width:100%"></div>
 <div id="aPassW"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" style="width:100%"></div>
+<div id="aCap" class="hide"></div>
 <p class="msg" id="aErr" role="alert"></p>
 <button class="pri" type="submit" id="aGo" style="width:100%;margin-top:16px">Sign in</button>
 </form>
@@ -2018,7 +2021,26 @@ $('#rateF').onsubmit=async e=>{e.preventDefault();const m=$('#rateMsg');m.classN
 
 /* sign in, sign up, reset */
 let aMode='signin';
-function openAuth(mode,why){aMode=mode;$('#aWhy').textContent=why||'';$('#aPass').value='';setAuthMode();$('#authDlg').classList.remove('hide');setTimeout(()=>$(mode==='signup'?'#aUser':mode==='newpass'?'#aPass':'#aEmail').focus(),0)}
+/* security check (Cloudflare Turnstile), only with a turnstileSiteKey in config.js. Supabase asks for it on sign-up, sign-in and
+   password reset alike. A token works once, so every attempt gets a new one */
+const capKey=BH.mode==='demo'?'':((window.BH_CONFIG||{}).turnstileSiteKey||'').trim(),CAPERR='The security check could not load. Switch off your ad blocker for this page, or try again';
+let capId=null,capTok='',capBad=false,capP=null;
+const capLoad=()=>capP||(capP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.onload=()=>window.turnstile?ok():s.onerror();s.onerror=()=>{capP=null;s.remove();no(new Error(CAPERR))};document.head.append(s)}));
+const capOn=()=>!!capKey&&aMode!=='newpass';
+async function capShow(){
+  $('#aCap').classList.toggle('hide',!capOn());if(!capOn())return;
+  try{await capLoad();capBad=false}catch(e){capBad=true;return}
+  if(capId!==null||$('#authDlg').classList.contains('hide'))return;
+  capId=turnstile.render('#aCap',{sitekey:capKey,size:$('#aCap').clientWidth<300?'compact':'flexible',theme:document.documentElement.dataset.theme||'auto',language:document.documentElement.lang||'auto',
+    callback:t=>{capTok=t;capBad=false},'expired-callback':()=>{capTok=''},'error-callback':()=>{capTok='';capBad=true;return true}})}
+// most visitors pass without doing anything, a moment after the form opens: wait for that before asking them to look at it
+async function capToken(){
+  if(!capOn())return undefined;if(capId===null)await capShow();
+  for(let i=0;i<40&&!capTok&&!capBad;i++)await new Promise(r=>setTimeout(r,200));
+  if(capTok)return capTok;throw new Error(capBad?CAPERR:'Finish the security check above the button, then try again')}
+const capReset=()=>{capTok='';capBad=false;if(capId!==null)try{turnstile.reset(capId)}catch(e){}};
+function openAuth(mode,why){aMode=mode;$('#aWhy').textContent=why||'';$('#aPass').value='';setAuthMode();$('#authDlg').classList.remove('hide');capShow();setTimeout(()=>$(mode==='signup'?'#aUser':mode==='newpass'?'#aPass':'#aEmail').focus(),0)}
 function closeAuth(){$('#authDlg').classList.add('hide');afterAuth=null}
 function setAuthMode(){
   const m=aMode;
@@ -2032,7 +2054,7 @@ function setAuthMode(){
   $$('#aSoc [data-prov]').forEach(b=>b.classList.toggle('hide',!pv.includes(b.dataset.prov)));
   $('#aMode').textContent=BH.mode==='demo'?'Demo mode: accounts and listings are kept in this browser only until the site is connected to its database.':'';
 }
-$('#aSwitch').addEventListener('click',e=>{const m=e.target.dataset.am;if(m){aMode=m;setAuthMode();$(m==='signup'?'#aUser':'#aEmail').focus()}});
+$('#aSwitch').addEventListener('click',e=>{const m=e.target.dataset.am;if(m){aMode=m;setAuthMode();capShow();$(m==='signup'?'#aUser':'#aEmail').focus()}});
 $('#authClose').onclick=closeAuth;
 $('#aSoc').addEventListener('click',async e=>{const b=e.target.closest('[data-prov]');if(!b)return;b.disabled=true;$('#aErr').textContent='';$('#aErr').className='msg';
   try{sessionStorage.setItem('bh-oauth-back',location.hash||'')}catch(x){}
@@ -2052,14 +2074,15 @@ $('#authF').addEventListener('submit',async e=>{
   e.preventDefault();const b=$('#aGo');if(b.disabled)return;b.disabled=true;$('#aErr').textContent='';$('#aErr').className='msg';
   const email=$('#aEmail').value.trim(),password=$('#aPass').value,username=$('#aUser').value.trim();
   try{
-    if(aMode==='reset'){await BH.resetPassword(email);okMsg(`If an account exists for ${email}, a reset link is on its way.`);return}
+    const captcha=await capToken();
+    if(aMode==='reset'){await BH.resetPassword(email,captcha);okMsg(`If an account exists for ${email}, a reset link is on its way.`);return}
     if(aMode==='newpass'){await BH.setPassword(password);closeAuth();toast('Password changed',false);return}
-    if(aMode==='signup'){const r=await BH.signUp({email,password,username});if(r.needsConfirm){okMsg(`Almost done: open the link we sent to ${email} to confirm your account.`);return}}
-    else await BH.signIn({email,password});
+    if(aMode==='signup'){const r=await BH.signUp({email,password,username,captcha});if(r.needsConfirm){okMsg(`Almost done: open the link we sent to ${email} to confirm your account.`);return}}
+    else await BH.signIn({email,password,captcha});
     const then=afterAuth;afterAuth=null;$('#authDlg').classList.add('hide');
     await refreshMe();toast(aMode==='signup'?`Welcome to Binderhub, ${PROFILE?.username||''}`:`Signed in as ${PROFILE?.username||email}`,false);
     then&&then();
-  }catch(err){$('#aErr').textContent=err.message}finally{b.disabled=false}
+  }catch(err){$('#aErr').textContent=err.message}finally{b.disabled=false;if(capOn())capReset()}
 });
 document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(a){e.preventDefault();openAuth(a.dataset.auth)}});
 $('#acct').addEventListener('click',e=>{if(!ME){e.preventDefault();openAuth('signin')}});
@@ -3287,7 +3310,7 @@ function renderInfo(sub){const pg=['about','help','orders','contact','imprint','
   $('#imBody').innerHTML=SITE.operator?`<p><b>${esc(SITE.operator)}</b><br>${esc(SITE.address||'').replace(/\n/g,'<br>')}</p>${mail?`<p>Email: ${mail}</p>`:''}${SITE.vat?`<p>VAT number: ${esc(SITE.vat)}</p>`:''}`:'<p>The details of the person or company running Binderhub will be published here.</p>';
   $('#tmFees').textContent=feeTxt()+' Sellers set their own prices and postage. Prices include VAT where the seller must charge it.';
   $$('#v-info [data-pay]').forEach(e=>e.classList.toggle('hide',(e.dataset.pay==='1')!==!!BH.payments));$('#hpFee').textContent=feeTxt();
-  $('#pvPay').classList.toggle('hide',!BH.payments);$('#pvCf').classList.toggle('hide',!(window.BH_CONFIG||{}).cfAnalyticsToken)}
+  $('#pvPay').classList.toggle('hide',!BH.payments);$('#pvCap').classList.toggle('hide',!capKey);$('#pvCf').classList.toggle('hide',!(window.BH_CONFIG||{}).cfAnalyticsToken)}
 /* tabs that scroll fade at the edge that has more */
 function tabFade(t){const more=t.scrollWidth-t.clientWidth>2;t.classList.toggle('fl',more&&t.scrollLeft>2);t.classList.toggle('fr',more&&t.scrollLeft<t.scrollWidth-t.clientWidth-2)}
 $$('.tabs').forEach(t=>t.addEventListener('scroll',()=>tabFade(t),{passive:true}));

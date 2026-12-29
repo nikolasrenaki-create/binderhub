@@ -22,6 +22,9 @@ window.BH_CONFIG = {
   // Cloudflare Web Analytics token (Cloudflare dashboard -> Web Analytics -> Add a site -> the token in the snippet).
   // Public by design. Empty: no visitor counting.
   cfAnalyticsToken: '',
+  // Security check on sign-up, sign-in and password reset: Cloudflare Turnstile's site key (README: "Security check").
+  // Public by design. Fill it in and publish BEFORE switching CAPTCHA on in Supabase, or nobody can sign in. Empty: no check.
+  turnstileSiteKey: '',
   // Shown on the Contact and Imprint pages. All public: only fill in what you want everyone to see.
   site: { operator: '', address: '', email: '', vat: '' }
 };

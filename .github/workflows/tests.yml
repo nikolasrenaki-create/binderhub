@@ -48,3 +48,4 @@ jobs:
           node tests/e2e/old_schema.e2e.mjs
           node tests/e2e/frontend.e2e.mjs
           node tests/e2e/price_seen.e2e.mjs
+          node tests/e2e/captcha.e2e.mjs

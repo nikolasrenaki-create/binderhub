@@ -189,6 +189,17 @@ provider's settings page. Accounts made this way get a username from the person'
 Orders are placed without payment for now: the buyer and seller arrange it. Card payments (for example Stripe Connect)
 are the next step before real trading.
 
+## Security check (CAPTCHA)
+
+Sign-up, sign-in and password reset can ask Cloudflare Turnstile whether the visitor is a person, so programs cannot open accounts in bulk. It is off while `turnstileSiteKey` in `config.js` is empty. Switch it on in this order:
+
+1. Cloudflare dashboard → Turnstile → Add widget. Hostnames: `binderhub.eu` and `www.binderhub.eu`. Mode: Managed. It gives a site key (public) and a secret key (private).
+2. Put the site key in `turnstileSiteKey` in `config.js`, publish, and wait about 15 minutes so that browsers have the new page.
+3. Supabase → Authentication → Attack Protection → Enable CAPTCHA protection → Turnstile → paste the secret key → Save.
+4. In a private window: create an account and sign in.
+
+Supabase then refuses every email sign-in without the check, so step 3 before step 2 locks everybody out. To undo, switch it off in Supabase first. Google and Facebook sign-in do not use it.
+
 ## Seller API
 
 Sellers make keys on the Seller API page (More → Seller API). A key is shown once; the database keeps only its SHA-256
