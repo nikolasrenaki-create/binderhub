@@ -1812,5 +1812,8 @@
 "See all": "Δείτε όλα",
 "Nobody sells this yet": "Δεν την πουλάει κανείς ακόμη",
 "🔔 Tell me when it’s for sale": "🔔 Ειδοποιήστε με όταν πωλείται",
-"✓ We’ll tell you when it’s for sale": "✓ Θα σας ειδοποιήσουμε όταν πωλείται"
+"✓ We’ll tell you when it’s for sale": "✓ Θα σας ειδοποιήσουμε όταν πωλείται",
+"The price of {A} is now {0}. Look at it again before you buy": "Η τιμή του {A} είναι τώρα {0}. Δείτε την ξανά πριν αγοράσετε",
+"Until your first parcel arrives you can have up to {0} cards or {1} on order": "Μέχρι να φτάσει το πρώτο σας δέμα μπορείτε να έχετε έως {0} κάρτες ή {1} σε παραγγελίες",
+"You can have up to {0} cards on order. Wait until some are sent": "Μπορείτε να έχετε έως {0} κάρτες σε παραγγελίες. Περιμένετε να σταλούν μερικές"
 }

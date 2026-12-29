@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Binderhub">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('bh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/i18n.js" data-v="20261229a"></script>
+<script src="js/i18n.js" data-v="20261229b"></script>
 <title>Binderhub · trading cards from sellers across Europe</title>
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
@@ -2220,8 +2220,8 @@ $('#dbox').addEventListener('click',async e=>{
   if(!s.dataset.c){s.dataset.c=1;s.textContent=`Confirm ${N}× for ${eur(+s.dataset.total)}`;setTimeout(()=>{if(s.isConnected){delete s.dataset.c;s.textContent=`Buy a playset · ${N}× for ${eur(+s.dataset.total)}`}},5000);return}
   s.disabled=true;
   if(!await ensureCountry()){s.disabled=false;return}
-  if(BH.payments){try{const r=await BH.checkout(PLAN.map(([id,q])=>({listing_id:id,qty:q})));toast('Opening secure checkout…',false);location.href=r.url}catch(x){toast(x.message,false);loadOffers()}return}
-  try{const r=await BH.buyCart(PLAN.map(([id,q])=>({listing_id:id,qty:q})));toast(`Bought a playset: ${N}× ${CAT[g].cards[i][0]}${r.shipping?`, postage ${eur(r.shipping)}`:''}. See Account → Purchases`,false)}
+  if(BH.payments){try{const r=await BH.checkout(PLAN.map(([id,q])=>({listing_id:id,qty:q,price:OFFERS.get(id)?.price})));toast('Opening secure checkout…',false);location.href=r.url}catch(x){toast(x.message,false);loadOffers()}return}
+  try{const r=await BH.buyCart(PLAN.map(([id,q])=>({listing_id:id,qty:q,price:OFFERS.get(id)?.price})));toast(`Bought a playset: ${N}× ${CAT[g].cards[i][0]}${r.shipping?`, postage ${eur(r.shipping)}`:''}. See Account → Purchases`,false)}
   catch(x){toast(x.message,false)}
   loadOffers();
 });
@@ -2232,8 +2232,8 @@ $('#dbox').addEventListener('click',async e=>{
   if(!b.dataset.c){b.dataset.c=1;b.textContent=`Confirm ${eur(total)}`;setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Buy'}},5000);return}
   b.disabled=true;
   if(!await ensureCountry()){b.disabled=false;return}
-  if(BH.payments){try{const r=await BH.checkout([{listing_id:+b.dataset.buy,qty}]);toast('Opening secure checkout…',false);location.href=r.url}catch(x){toast(x.message,false);loadOffers()}return}
-  try{const o=await BH.buy(+b.dataset.buy,qty);toast(`Bought ${o.quantity}× ${o.card_name}${+o.shipping?`, postage ${eur(o.shipping)}`:''}. See Account → Purchases`,false)}
+  if(BH.payments){try{const r=await BH.checkout([{listing_id:+b.dataset.buy,qty,price:+b.dataset.p}]);toast('Opening secure checkout…',false);location.href=r.url}catch(x){toast(x.message,false);loadOffers()}return}
+  try{const o=await BH.buy(+b.dataset.buy,qty,+b.dataset.p);toast(`Bought ${o.quantity}× ${o.card_name}${+o.shipping?`, postage ${eur(o.shipping)}`:''}. See Account → Purchases`,false)}
   catch(err){toast(err.message,false)}
   loadOffers();
 });
@@ -2301,7 +2301,7 @@ $('#dbox').addEventListener('click',e=>{
   if(b){const l=OFFERS.get(+b.dataset.cart);if(!l)return;const qi=b.parentElement.querySelector('input'),qty=Math.max(1,Math.round(+(qi?qi.value:1)||1));toast(cartMsg(addToCart(l,qty),l,qty),false);return}
   if(e.target.closest('#cartSet')&&PLAN){let r='ok';PLAN.forEach(([id,q])=>{const l=OFFERS.get(id);if(l){const x=addToCart(l,q);if(x!=='ok')r=x}});toast(r==='full'?cartMsg(r):`Added a playset (${PLAY[dc.g]}×) to your cart`,false)}
 });
-let cartTok=0;const cartItem=x=>({listing_id:x.id,qty:x.qty,...(x.offer?{offer_id:x.offer}:{}),...(COPT[x.seller_id]?.tr?{tracked:true}:{}),...(COPT[x.seller_id]?.un?{untracked_ok:true}:{}),...(pkOn(x.seller_id)?{pickup:true}:{})});
+let cartTok=0;const cartItem=x=>({listing_id:x.id,qty:x.qty,price:x.price,...(x.offer?{offer_id:x.offer}:{}),...(COPT[x.seller_id]?.tr?{tracked:true}:{}),...(COPT[x.seller_id]?.un?{untracked_ok:true}:{}),...(pkOn(x.seller_id)?{pickup:true}:{})});
 const pkOn=sid=>!!(COPT[sid]?.pk&&SHIPP[sid]?.pickup);
 // per seller in the cart: send tracked (tr), or untracked at the buyer's own risk (un)
 let COPT={};try{COPT=JSON.parse(sessionStorage.getItem('bh-cart-opt'))||{}}catch(e){}
@@ -3077,9 +3077,9 @@ $('#lotVB').addEventListener('click',async e=>{const l=LOTV;if(!l)return;
   if(!needAuth('Sign in to buy cards.',()=>openLot(l.id)))return;
   if(!b.dataset.c){b.dataset.c=1;b.textContent=`Confirm ${eur(l.price)}`;setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Buy'}},5000);return}
   b.disabled=true;if(!await ensureCountry()){b.disabled=false;return}
-  if(BH.payments){try{const r=await BH.checkout([{listing_id:l.id,qty:1}]);toast('Opening secure checkout…',false);location.href=r.url}catch(x){toast(x.message,false);b.disabled=false}return}
-  try{const o=await BH.buy(l.id,1);$('#lotV').classList.add('hide');toast(`Bought ${o.quantity}× ${o.card_name}${+o.shipping?`, postage ${eur(o.shipping)}`:''}. See Account → Purchases`,false)}
-  catch(err){toast(err.message,false);b.disabled=false}});
+  if(BH.payments){try{const r=await BH.checkout([{listing_id:l.id,qty:1,price:l.price}]);toast('Opening secure checkout…',false);location.href=r.url}catch(x){toast(x.message,false);b.disabled=false}return}
+  try{const o=await BH.buy(l.id,1,l.price);$('#lotV').classList.add('hide');toast(`Bought ${o.quantity}× ${o.card_name}${+o.shipping?`, postage ${eur(o.shipping)}`:''}. See Account → Purchases`,false)}
+  catch(err){toast(err.message,false);openLot(l.id)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lot]');if(b){e.preventDefault();openLot(+b.dataset.lot);return}
   if(e.target.closest('#lotNew,[data-act=lotnew]'))openLotForm()});
 function openLotForm(){if(!needAuth('Sign in to sell a lot.',openLotForm))return;
@@ -3468,7 +3468,7 @@ async function openFind(id){let ss=[];try{ss=await BH.savedSearches()||[]}catch(
 /* two-step sign-in */
 async function mfaGate(){if(!BH.mfaStatus||!ME||MFAU===ME.id)return;MFAU=ME.id;
   try{const st=await BH.mfaStatus();if(st&&st.needCode&&ME){$('#mfaC').value='';$('#mfaMsg').textContent='';$('#mfaDlg').classList.remove('hide');setTimeout(()=>$('#mfaC').focus(),0)}}catch(e){}}
-$('#mfaF').onsubmit=async e=>{e.preventDefault();const m=$('#mfaMsg');m.className='msg';try{await BH.mfaCode($('#mfaC').value);$('#mfaDlg').classList.add('hide');toast('Signed in',false);refreshMe()}catch(err){m.textContent=err.message}};
+$('#mfaF').onsubmit=async e=>{e.preventDefault();const m=$('#mfaMsg');m.className='msg';try{await BH.mfaCode($('#mfaC').value);$('#mfaDlg').classList.add('hide');toast('Signed in',false);ADMIN=null;checkAdmin();refreshMe()}catch(err){m.textContent=err.message}};
 $('#mfaOut').onclick=doSignOut;
 /* buying preferences (Account → Settings): the offers for a card show only what fits */
 let BPF=null;

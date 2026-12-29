@@ -1812,5 +1812,8 @@
 "See all": "Ver todo",
 "Nobody sells this yet": "Nadie la vende todavía",
 "🔔 Tell me when it’s for sale": "🔔 Avísame cuando esté en venta",
-"✓ We’ll tell you when it’s for sale": "✓ Te avisaremos cuando esté en venta"
+"✓ We’ll tell you when it’s for sale": "✓ Te avisaremos cuando esté en venta",
+"The price of {A} is now {0}. Look at it again before you buy": "El precio de {A} ahora es {0}. Revísalo antes de comprar",
+"Until your first parcel arrives you can have up to {0} cards or {1} on order": "Hasta que llegue tu primer paquete puedes tener hasta {0} cartas o {1} en pedidos",
+"You can have up to {0} cards on order. Wait until some are sent": "Puedes tener hasta {0} cartas en pedidos. Espera a que se envíen algunas"
 }

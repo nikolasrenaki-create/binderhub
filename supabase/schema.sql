@@ -209,6 +209,24 @@ create trigger listings_touch before update on public.listings for each row exec
 drop trigger if exists orders_touch on public.orders;
 create trigger orders_touch before update on public.orders for each row execute function public.touch();
 
+-- ---------- two-step sign-in: has this session entered its code? (true for members who have not turned it on) ----------
+create or replace function public.aal_ok() returns boolean
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
+      or not exists (select 1 from auth.mfa_factors f where f.user_id = auth.uid() and f.status = 'verified');
+end $$;
+revoke all on function public.aal_ok() from public, anon;
+grant execute on function public.aal_ok() to authenticated;
+-- the first line of every function that shows or changes a member's private data: functions that run as the
+-- database owner skip the tables' own "two-step sign-in" rules, so they have to ask themselves
+create or replace function public._need_code() returns void
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.aal_ok() then raise exception 'Enter the code from your authenticator app first (sign out and in again)'; end if;
+end $$;
+revoke all on function public._need_code() from public, anon, authenticated;
+
 -- ---------- a profile is made for every new account ----------
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -338,9 +356,11 @@ end $$;
 revoke all on function public._order_status(uuid, bigint, text) from public, anon, authenticated;
 
 create or replace function public.set_order_status(p_order bigint, p_status text)
-returns public.orders language sql security definer set search_path = public as $$
-  select public._order_status(auth.uid(), p_order, p_status);
-$$;
+returns public.orders language plpgsql security definer set search_path = public as $$
+begin
+  perform public._need_code();
+  return public._order_status(auth.uid(), p_order, p_status);
+end $$;
 
 revoke all on function public.buy_listing(bigint, int) from public, anon;
 revoke all on function public.set_order_status(bigint, text) from public, anon;
@@ -585,6 +605,7 @@ declare
   o public.orders;
   r public.reviews;
 begin
+  perform public._need_code();
   if auth.uid() is null then raise exception 'Sign in first'; end if;
   select * into o from public.orders where id = p_order;
   if not found or o.buyer_id <> auth.uid() then raise exception 'Order not found'; end if;
@@ -647,23 +668,28 @@ revoke insert, update, delete on public.notifications from anon, authenticated;
 grant update (read_at) on public.notifications to authenticated;
 grant delete on public.notifications to authenticated;
 
--- a listing goes on sale, gets cheaper, or comes back in stock: tell everyone whose wish it fits (wish_fits), once a day
--- per listing. "distinct": a member with two wishes that fit (this printing, and any printing) gets one alert
+-- a listing goes on sale, gets cheaper, or comes back in stock: tell everyone whose wish it fits (wish_fits).
+-- The seller types the listing's names, so an alert never repeats them: the card and set are named as the member's own
+-- wish names them. At most one alert a day per listing, and five a day for the same card, so nobody can flood a member
+-- ("distinct on": a member with two wishes that fit gets one alert, for exactly this printing if they wished for it)
 create or replace function public.notify_wishlist() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
   if new.status <> 'active' or new.quantity < 1 or public.seller_away(new.seller_id) then return new; end if;
   if tg_op = 'UPDATE' and not (new.price < old.price or old.quantity < 1 or old.status <> 'active') then return new; end if;
   insert into public.notifications (user_id, kind, ref, title, body, link)
-  select distinct w.user_id, 'wish', new.id, new.card_name || ' is for sale',
+  select distinct on (w.user_id) w.user_id, 'wish', new.id, w.card_name || ' is for sale',
          format('%s× %s %s at €%s', new.quantity, new.condition, new.language, to_char(new.price, 'FM999990.00'))
-           || coalesce(' · ' || new.set_name, ''),
+           || case when w.card_key = new.card_key then coalesce(' · ' || w.set_name, '') else '' end,
          'card:' || new.game || '|' || new.card_key
   from public.wishlist w
   where w.game = new.game and (w.card_key = new.card_key or (w.any_print and w.card_name = new.card_name))
     and public.wish_fits(w, new)
     and not exists (select 1 from public.notifications n where n.user_id = w.user_id and n.kind = 'wish'
-                    and n.ref = new.id and n.created_at > now() - interval '1 day');
+                    and n.ref = new.id and n.created_at > now() - interval '1 day')
+    and (select count(*) from public.notifications n where n.user_id = w.user_id and n.kind = 'wish'
+           and n.title = w.card_name || ' is for sale' and n.created_at > now() - interval '1 day') < 5
+  order by w.user_id, (w.card_key = new.card_key) desc, w.card_key;
   return new;
 end $$;
 drop trigger if exists listings_notify on public.listings;
@@ -1128,6 +1154,10 @@ begin
       unit := bid.price;
       update public.offers set status = 'used', decided_at = coalesce(decided_at, now()) where id = bid.id;
     end if;
+    -- the price the buyer saw: a seller who raises it in the meantime does not get the higher price unnoticed
+    if jsonb_typeof(it -> 'price') = 'number' and unit > (it ->> 'price')::numeric then
+      raise exception 'The price of % is now €%. Look at it again before you buy', l.card_name, to_char(unit, 'FM999990.00') using errcode = 'BH409';
+    end if;
     -- the buyer's choices for this seller's parcel: tracked postage, or untracked at their own risk
     if (it ->> 'tracked')::boolean is true then trk := trk || jsonb_build_object(l.seller_id::text, true); end if;
     if (it ->> 'untracked_ok')::boolean is true then unok := unok || jsonb_build_object(l.seller_id::text, true); end if;
@@ -1197,7 +1227,7 @@ begin
     cost := greatest((quote ->> 'cost')::numeric - paid, 0);
     update public.orders set shipping = cost where id = first_new;
     update public.orders set ship_method = quote ->> 'name', ship_tracked = (quote ->> 'tracked')::boolean,
-      ship_untracked_ok = ship_untracked_ok or (quote ->> 'warn' = 'untracked' and (quote ->> 'need')::boolean)
+      ship_untracked_ok = ship_untracked_ok or (coalesce(quote ->> 'warn', '') = 'untracked' and (quote ->> 'need')::boolean)
     where ship_group = g.ship_group and status <> 'cancelled';
     postage := postage + cost;
     if cost > 0 then
@@ -1210,16 +1240,33 @@ begin
     'joined', (select coalesce(jsonb_agg(p.username), '[]') from public.profiles p where joined ? p.id::text));
 end $$;
 
--- buy a whole cart at once (marketplaces without card payments): all or nothing
+-- buy a whole cart at once (marketplaces without card payments): all or nothing.
+-- Nothing is paid here, so what one member can hold is limited: cards in orders the sellers have not sent yet.
+-- Members with no parcel received so far get a lower limit, so a throwaway account cannot empty the shops.
 create or replace function public.buy_cart(p_items jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  r jsonb;
+  cards bigint;
+  worth numeric;
+  known boolean;
 begin
   if auth.uid() is null then raise exception 'Sign in to buy'; end if;
   if not public.aal_ok() then raise exception 'Enter the code from your authenticator app first (sign out and in again)'; end if;
   if exists (select 1 from public.app_settings where payments_required) then
     raise exception 'Pay at checkout: this marketplace takes card payments';
   end if;
-  return public._reserve(auth.uid(), p_items, 'placed', 0, null);
+  perform pg_advisory_xact_lock(hashtextextended('buy_cart:' || auth.uid()::text, 0));  -- one purchase at a time per member
+  r := public._reserve(auth.uid(), p_items, 'placed', 0, null);
+  select coalesce(sum(quantity), 0), coalesce(sum(total), 0) into cards, worth
+    from public.orders where buyer_id = auth.uid() and status = 'placed';
+  known := exists (select 1 from public.orders where buyer_id = auth.uid() and status = 'received');
+  if not known and (cards > 150 or worth > 1000) then
+    raise exception 'Until your first parcel arrives you can have up to 150 cards or €1000 on order' using errcode = 'BH409';
+  elsif cards > 1500 then
+    raise exception 'You can have up to 1500 cards on order. Wait until some are sent' using errcode = 'BH409';
+  end if;
+  return r;
 end $$;
 
 revoke all on function public._ship_quote(jsonb, text, jsonb, text, int, numeric, boolean) from public;
@@ -1332,9 +1379,10 @@ grant select on public.admins to authenticated;
 drop policy if exists "admins see their own row" on public.admins;
 create policy "admins see their own row" on public.admins for select to authenticated using (user_id = auth.uid());
 
+-- an owner with two-step sign-in on is an admin only once the code is entered
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.admins where user_id = auth.uid());
+  select exists (select 1 from public.admins where user_id = auth.uid()) and public.aal_ok();
 $$;
 revoke all on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
@@ -1521,6 +1569,7 @@ declare
   who uuid;
   nm text;
 begin
+  perform public._need_code();
   if me is null then raise exception 'Sign in first'; end if;
   if txt = '' then raise exception 'Write a message first'; end if;
   if length(txt) > 1000 then raise exception 'Keep a message under 1,000 characters'; end if;
@@ -1546,7 +1595,7 @@ language sql security definer set search_path = public as $$
   update public.messages m set read_at = now()
   from public.orders o
   where m.order_id = p_order and o.id = m.order_id and m.read_at is null and m.sender_id <> auth.uid()
-    and auth.uid() in (o.buyer_id, o.seller_id);
+    and auth.uid() in (o.buyer_id, o.seller_id) and public.aal_ok();
 $$;
 revoke all on function public.send_message(bigint, text) from public, anon;
 grant execute on function public.send_message(bigint, text) to authenticated;
@@ -1577,6 +1626,7 @@ declare
   pr numeric := round(p_price, 2);
   nm text;
 begin
+  perform public._need_code();
   if me is null then raise exception 'Sign in first'; end if;
   select * into l from public.listings where id = p_listing;
   if not found or l.status <> 'active' or l.quantity < 1 then raise exception 'This listing is no longer for sale'; end if;
@@ -1611,6 +1661,7 @@ declare
   b public.offers;
   l public.listings;
 begin
+  perform public._need_code();
   select * into b from public.offers where id = p_offer for update;
   if not found or b.seller_id is distinct from me then raise exception 'Offer not found'; end if;
   if b.status <> 'pending' then raise exception 'This offer was already answered or withdrawn'; end if;
@@ -1637,7 +1688,7 @@ end $$;
 create or replace function public.withdraw_offer(p_offer bigint)
 returns void language sql security definer set search_path = public as $$
   update public.offers set status = 'withdrawn', decided_at = now()
-  where id = p_offer and buyer_id = auth.uid() and status in ('pending', 'accepted');
+  where id = p_offer and buyer_id = auth.uid() and status in ('pending', 'accepted') and public.aal_ok();
 $$;
 revoke all on function public.make_offer(bigint, int, numeric) from public, anon;
 grant execute on function public.make_offer(bigint, int, numeric) to authenticated;
@@ -1675,6 +1726,14 @@ $$;
 revoke all on function public.follower_count(uuid) from public;
 grant execute on function public.follower_count(uuid) to anon, authenticated;
 
+-- a name a seller typed, for a follower's alert and email: shortened, and dropped when it holds a web or email address
+-- (known endings only: real cards are called "Bear.King" and "Dr.Myuu")
+create or replace function public._plain_name(p text) returns text
+language sql immutable set search_path = public as $$
+  select case when p ~* '(https?:|www\.|[a-z0-9]@[a-z0-9]|[a-z0-9-]\.(com|net|org|info|biz|eu|gr|io|co|me|shop|store|site|online|top|xyz|link|click|app|dev|club|live|vip|icu|page|web|cards|games|de|fr|it|es|nl|be|at|ch|pl|pt|uk|ie|cy|bg|ro|ru|cn|tk|ly|to|cc|gg|gl|gd|tv|us|ws)\y)' then '…' else left(p, 80) end;
+$$;
+revoke all on function public._plain_name(text) from public, anon, authenticated;
+
 -- new listings: one notification per follower and shop, kept up to date until it is read or emailed
 create or replace function public.notify_followers() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -1687,14 +1746,14 @@ begin
     for n_id, since in select n.id, n.created_at from public.notifications n join public.follows f on f.user_id = n.user_id
                where f.seller_id = r.seller_id and n.kind = 'follow' and n.link = 'seller/' || r.username
                  and n.read_at is null and n.emailed_at is null loop
-      select count(*), string_agg(card_name, ', ' order by id desc) filter (where rn <= 3), bool_or(lot_kind is not null) into cnt, names, box
+      select count(*), string_agg(public._plain_name(card_name), ', ' order by id desc) filter (where rn <= 3), bool_or(lot_kind is not null) into cnt, names, box
         from (select id, card_name, lot_kind, row_number() over (order by id desc) as rn from public.listings
               where seller_id = r.seller_id and status = 'active' and created_at >= since) x;
       update public.notifications set title = r.username || case when cnt = 1 then ' listed a new ' || case when box then 'item' else 'card' end else ' listed ' || cnt || case when box then ' new items' else ' new cards' end end,
         body = names || case when cnt > 3 then ' …' else '' end where id = n_id;
     end loop;
     -- the rest of the followers: a new one
-    select count(*), string_agg(card_name, ', ' order by id desc) filter (where rn <= 3), bool_or(lot_kind is not null) into cnt, names, box
+    select count(*), string_agg(public._plain_name(card_name), ', ' order by id desc) filter (where rn <= 3), bool_or(lot_kind is not null) into cnt, names, box
       from (select id, card_name, lot_kind, row_number() over (order by id desc) as rn from nw where seller_id = r.seller_id and status = 'active' and quantity > 0) x;
     insert into public.notifications (user_id, kind, title, body, link)
     select f.user_id, 'follow', r.username || case when cnt = 1 then ' listed a new ' || case when box then 'item' else 'card' end else ' listed ' || cnt || case when box then ' new items' else ' new cards' end end,
@@ -1797,6 +1856,7 @@ create or replace function public.set_tracking(p_order bigint, p_carrier text, p
 language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); o public.orders; n int; was text;
 begin
+  perform public._need_code();
   if me is null then raise exception 'Sign in first'; end if;
   select * into o from public.orders where id = p_order and seller_id = me;
   if not found then raise exception 'Order not found'; end if;
@@ -1941,6 +2001,7 @@ create or replace function public.report_problem(p_order bigint, p_reason text, 
 returns public.order_problems language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); o public.orders; root bigint; most numeric; p public.order_problems;
 begin
+  perform public._need_code();
   if me is null then raise exception 'Sign in first'; end if;
   select * into o from public.orders where id = p_order and buyer_id = me;
   if not found then raise exception 'Order not found'; end if;
@@ -1973,6 +2034,7 @@ create or replace function public.answer_problem(p_id bigint, p_accept boolean, 
 returns public.order_problems language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); p public.order_problems; m boolean;
 begin
+  perform public._need_code();
   select * into p from public.order_problems where id = p_id and seller_id = me for update;
   if not found then raise exception 'Problem not found'; end if;
   if p.status not in ('open', 'declined') then raise exception 'This problem is already settled'; end if;
@@ -1996,6 +2058,7 @@ create or replace function public.escalate_problem(p_id bigint)
 returns public.order_problems language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); p public.order_problems; who text;
 begin
+  perform public._need_code();
   select * into p from public.order_problems where id = p_id and buyer_id = me for update;
   if not found then raise exception 'Problem not found'; end if;
   if not (p.status = 'declined' or (p.status = 'open' and p.answer_by < now())) then
@@ -2015,6 +2078,7 @@ create or replace function public.close_problem(p_id bigint)
 returns public.order_problems language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); p public.order_problems;
 begin
+  perform public._need_code();
   select * into p from public.order_problems where id = p_id and buyer_id = me for update;
   if not found then raise exception 'Problem not found'; end if;
   if p.status not in ('open', 'declined', 'escalated') then raise exception 'This problem is already settled'; end if;
@@ -2109,6 +2173,7 @@ create or replace function public.issue_invoice(p_order bigint)
 returns public.invoices language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); o public.orders; root bigint; inv public.invoices; a public.addresses; sp public.profiles; n int; lines jsonb; tot numeric; ship numeric; refd numeric;
 begin
+  perform public._need_code();
   if me is null then raise exception 'Sign in first'; end if;
   select * into o from public.orders where id = p_order and me in (buyer_id, seller_id);
   if not found then raise exception 'Order not found'; end if;
@@ -2155,14 +2220,15 @@ language plpgsql stable security definer set search_path = public as $$
 declare wish jsonb; wn int; shops jsonb; sales jsonb; ship int; offs int;
 begin
   with fits as (   -- each listing under one wish: the one for exactly this printing first
-    select distinct on (l.id) w.game, w.card_key as wish_key, w.card_name, l.id, l.card_key, l.price, l.set_name
+    select distinct on (l.id) w.game, w.card_key as wish_key, w.card_name, l.id, l.card_key, l.price,
+           case when l.card_key = w.card_key then w.set_name end as set_name   -- never the seller's own text
     from public.wishlist w cross join lateral (
       select * from public.listings x where x.game = w.game and x.status = 'active' and x.quantity > 0
         and (x.card_key = w.card_key or (w.any_print and x.card_name = w.card_name))
         and x.created_at > now() - interval '7 days') l
     where w.user_id = p_user and public.wish_fits(w, l)
     order by l.id, (l.card_key = w.card_key) desc, w.created_at, w.card_key),
-  hits as (        -- the email names and links the cheapest listing's printing
+  hits as (        -- the email names the card as the wish does, and links the cheapest listing's printing
     select f.game, (array_agg(f.card_key order by f.price, f.id))[1] as card_key, f.card_name, min(f.price) as price, count(*) as n,
            (array_agg(f.set_name order by f.price, f.id))[1] as set_name
     from fits f group by f.game, f.wish_key, f.card_name)
@@ -2186,7 +2252,7 @@ revoke all on function public._digest(uuid) from public, anon, authenticated;
 -- what this week's email would say, for the member's own preview (Account → Settings)
 create or replace function public.digest_preview() returns jsonb
 language sql stable security definer set search_path = public as $$
-  select case when auth.uid() is null then null else public._digest(auth.uid()) end;
+  select case when auth.uid() is null or not public.aal_ok() then null else public._digest(auth.uid()) end;
 $$;
 revoke all on function public.digest_preview() from public, anon;
 grant execute on function public.digest_preview() to authenticated;
@@ -2293,6 +2359,7 @@ create or replace function public.rate_buyer(p_order bigint, p_stars int, p_comm
 returns public.buyer_reviews language plpgsql security definer set search_path = public as $$
 declare o public.orders; r public.buyer_reviews;
 begin
+  perform public._need_code();
   if auth.uid() is null then raise exception 'Sign in first'; end if;
   select * into o from public.orders where id = p_order;
   if not found or o.seller_id <> auth.uid() then raise exception 'Order not found'; end if;
@@ -2451,6 +2518,7 @@ create or replace function public.save_search(p_game text, p_q text, p_names tex
 returns public.saved_searches language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); r public.saved_searches; v_q text := btrim(coalesce(p_q, ''));
 begin
+  perform public._need_code();
   if me is null then raise exception 'Sign in first'; end if;
   if length(v_q) < 2 or length(v_q) > 60 then raise exception 'Search for 2 to 60 letters first'; end if;
   if p_max is not null and (p_max <= 0 or p_max > 100000) then raise exception 'Write a price above €0'; end if;
@@ -2510,9 +2578,9 @@ begin
   if new.status <> 'active' or new.quantity < 1 or public.seller_away(new.seller_id) then return new; end if;
   if tg_op = 'UPDATE' and not (new.price < old.price or old.quantity < 1 or old.status <> 'active') then return new; end if;
   insert into public.notifications (user_id, kind, ref, title, body, link)
-  select s.user_id, 'search', s.id, 'Found for "' || s.q || '": ' || new.card_name,
-         format('%s× %s %s at €%s', new.quantity, new.condition, new.language, to_char(new.price, 'FM999990.00'))
-           || coalesce(' · ' || new.set_name, ''),
+  -- no name from the listing here: the seller typed it (see notify_wishlist). The note opens the search itself
+  select s.user_id, 'search', s.id, 'Found for "' || s.q || '": €' || to_char(new.price, 'FM999990.00'),
+         format('%s× %s %s', new.quantity, new.condition, new.language),
          'find/' || s.id
   from public.saved_searches s
   where s.game = new.game and s.user_id <> new.seller_id
@@ -2535,22 +2603,17 @@ create trigger listings_notify_searches after insert or update of price, quantit
 -- Two-step sign-in (Supabase Auth, authenticator app codes). A member who has turned it on must have entered
 -- a code in this session (aal2) before making Seller API keys.
 -- =====================================================================
-create or replace function public.aal_ok() returns boolean
-language plpgsql stable security definer set search_path = public as $$
-begin
-  return coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
-      or not exists (select 1 from auth.mfa_factors f where f.user_id = auth.uid() and f.status = 'verified');
-end $$;
-revoke all on function public.aal_ok() from public, anon;
-grant execute on function public.aal_ok() to authenticated;
+-- the check itself, aal_ok(), is near the top of this file
 
 -- Members with two-step sign-in on must enter their code before they can read or change their private data
--- (address, orders, messages, email settings, API keys, blocks, saved searches) or change listings.
+-- (address, orders, messages, email settings, API keys, blocks, saved searches, offers, problems, invoices,
+-- notifications) or change listings.
 -- "restrictive": these come on top of the ordinary rules above.
 do $$
 declare t text;
 begin
-  foreach t in array array['addresses', 'orders', 'messages', 'notify_prefs', 'api_keys', 'blocks', 'saved_searches'] loop
+  foreach t in array array['addresses', 'orders', 'messages', 'notify_prefs', 'api_keys', 'blocks', 'saved_searches',
+                          'offers', 'order_problems', 'invoices', 'notifications'] loop
     execute format('drop policy if exists "two-step sign-in" on public.%I', t);
     execute format('create policy "two-step sign-in" on public.%I as restrictive for all to authenticated using ((select public.aal_ok())) with check ((select public.aal_ok()))', t);
   end loop;

@@ -77,7 +77,8 @@
   const shipFromFile = () => shipFile || (shipFile = fetch('data/shipping.json').then(r => { if (!r.ok) throw 0; return r.json() })
     .catch(() => { shipFile = null; fail('Could not load the postage table. Check your connection and try again') }));
   const checkPhotos = p => { if (p !== undefined && !(Array.isArray(p) && p.length <= 4 && p.every(x => typeof x === 'string'))) fail('Up to 4 photos a listing') };
-  const items_ = items => items.map(i => ({ listing_id: +i.listing_id, qty: +i.qty, ...(i.offer_id ? { offer_id: +i.offer_id } : {}), ...(i.tracked ? { tracked: true } : {}), ...(i.untracked_ok ? { untracked_ok: true } : {}), ...(i.pickup ? { pickup: true } : {}) }));
+  // price: what the buyer saw. The database refuses the purchase if the seller has raised it since
+  const items_ = items => items.map(i => ({ listing_id: +i.listing_id, qty: +i.qty, ...(i.price != null ? { price: +i.price } : {}), ...(i.offer_id ? { offer_id: +i.offer_id } : {}), ...(i.tracked ? { tracked: true } : {}), ...(i.untracked_ok ? { untracked_ok: true } : {}), ...(i.pickup ? { pickup: true } : {}) }));
   /* reporting a listing, saved searches and two-step sign-in: the same rules as report_listing, save_search in schema.sql */
   const REPORTS = ['fake', 'wrong_card', 'photo', 'price', 'offensive', 'other'];
   const checkReport = (reason, body) => {
@@ -485,7 +486,10 @@
         }
         return out;
       },
-      async buy(id, qty) { return q(sb.rpc('buy_listing', { p_listing: id, p_qty: qty })) },
+      async buy(id, qty, price) {
+        const r = await api.buyCart([{ listing_id: id, qty, price }]);
+        return q(sb.from('orders').select('*').eq('id', r.order_ids[0]).single());
+      },
       // the whole cart in one step: every card or none, one parcel (and one postage) per seller
       async buyCart(items) { return q(sb.rpc('buy_cart', { p_items: items_(items) })) },
       /* price offers: buyer offers, seller answers; an accepted one is bought at its price within 48 hours */
@@ -656,10 +660,15 @@
     function wishAlerts(l, old) {
       if (l.status !== 'active' || l.quantity < 1 || away(l.seller_id)) return;
       if (old && !(l.price < old.price || old.quantity < 1 || old.status !== 'active')) return;
-      const day = Date.now() - 864e5;
-      [...new Set(db.wishlist.filter(w => wishFits(w, l)).map(w => w.user_id))]
-        .filter(u => !(db.notes || []).some(n => n.user_id === u && n.kind === 'wish' && n.ref === l.id && Date.parse(n.created_at) > day))
-        .forEach(u => note(u, 'wish', l.id, l.card_name + ' is for sale', `${l.quantity}× ${l.condition} ${l.language} at ${eur(l.price)}` + (l.set_name ? ' · ' + l.set_name : ''), 'card:' + l.game + '|' + l.card_key));
+      const seen = new Set();
+      const notes = (db.notes || []).filter(n => n.kind === 'wish' && Date.parse(n.created_at) > Date.now() - 864e5);
+      // named as the member's own wish names the card, never by the seller's text; the limits of notify_wishlist
+      db.wishlist.filter(w => wishFits(w, l)).sort((a, b) => (b.card_key === l.card_key) - (a.card_key === l.card_key)).forEach(w => {
+        const title = w.card_name + ' is for sale', mine = notes.filter(n => n.user_id === w.user_id);
+        if (seen.has(w.user_id) || mine.some(n => n.ref === l.id) || mine.filter(n => n.title === title).length >= 5) return;
+        seen.add(w.user_id);
+        note(w.user_id, 'wish', l.id, title, `${l.quantity}× ${l.condition} ${l.language} at ${eur(l.price)}` + (w.card_key === l.card_key && w.set_name ? ' · ' + w.set_name : ''), 'card:' + l.game + '|' + l.card_key);
+      });
     }
     const blockedDemo = (a, b) => (db.blocks || []).some(x => (x.blocker_id === a && x.blocked_id === b) || (x.blocker_id === b && x.blocked_id === a));
     // the same as notify_searches in schema.sql
@@ -671,7 +680,7 @@
         && (!x.set_code || l.set_code === x.set_code) && (x.max_price == null || l.price <= x.max_price) && (!x.min_cond || CONDS.indexOf(l.condition) <= CONDS.indexOf(x.min_cond))
         && (!x.lang || l.language === x.lang) && (!x.first_ed || l.first_ed) && !blockedDemo(x.user_id, l.seller_id)
         && !(db.notes || []).some(n => n.user_id === x.user_id && n.kind === 'search' && n.ref === x.id && Date.parse(n.created_at) > half))
-        .forEach(x => note(x.user_id, 'search', x.id, `Found for "${x.q}": ${l.card_name}`, `${l.quantity}× ${l.condition} ${l.language} at ${eur(l.price)}` + (l.set_name ? ' · ' + l.set_name : ''), 'find/' + x.id));
+        .forEach(x => note(x.user_id, 'search', x.id, `Found for "${x.q}": €${(+l.price).toFixed(2)}`, `${l.quantity}× ${l.condition} ${l.language}`, 'find/' + x.id));
     }
     // authenticator app codes (RFC 6238, 30 seconds, 6 digits): the demo checks them itself
     const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -1009,7 +1018,7 @@
         db.listings.forEach(l => { const k = l.game + '|' + l.card_key; if (want.has(k) && vis(l) && l.quantity > 0 && !(out[k] <= l.price)) out[k] = l.price });
         return out;
       },
-      async buy(id, qty) { const r = await api.buyCart([{ listing_id: id, qty }]); return db.orders.find(o => o.id === r.order_ids[0]) },
+      async buy(id, qty, price) { const r = await api.buyCart([{ listing_id: id, qty, price }]); return db.orders.find(o => o.id === r.order_ids[0]) },
       // same rules as public._reserve in schema.sql: all or nothing, postage per seller on that seller's first order
       async buyCart(items) {
         await wait(); fresh(); const me_ = uid(), data = await shipFromFile();
@@ -1034,6 +1043,7 @@
             if (q !== b.quantity) fail(`Your offer for ${l.card_name} is for ${b.quantity} ${l.lot_kind ? 'items' : 'cards'}`);
             p = b.price;
           }
+          if (it.price != null && p > +it.price) fail(`The price of ${l.card_name} is now €${p.toFixed(2)}. Look at it again before you buy`);
           unit.set(it, p);
           const used = (take.get(l.id) || 0) + q;
           if (l.quantity < used) fail(`Only ${l.quantity} left of ${l.card_name}`);

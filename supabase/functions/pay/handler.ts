@@ -110,10 +110,11 @@ export function makeHandler(sql: Sql, env: Env, fetchFn: typeof fetch = fetch) {
         throw new PayError(422, 'Each item needs a listing_id and a qty');
       }
     }
+    // price: what the buyer saw; the database refuses a higher one
     // offer_id: an accepted price offer, bought at its price (the database checks it)
     // tracked / untracked_ok: the buyer's postage choice for that seller's parcel; pickup: collect it at the seller's store
-    const clean = items.map((it: { listing_id: number; qty: number; offer_id?: number; tracked?: boolean; untracked_ok?: boolean; pickup?: boolean }) => ({
-      listing_id: it.listing_id, qty: it.qty, ...(Number.isInteger(it.offer_id) ? { offer_id: it.offer_id } : {}),
+    const clean = items.map((it: { listing_id: number; qty: number; price?: number; offer_id?: number; tracked?: boolean; untracked_ok?: boolean; pickup?: boolean }) => ({
+      listing_id: it.listing_id, qty: it.qty, ...(typeof it.price === 'number' ? { price: it.price } : {}), ...(Number.isInteger(it.offer_id) ? { offer_id: it.offer_id } : {}),
       ...(it.tracked === true ? { tracked: true } : {}), ...(it.untracked_ok === true ? { untracked_ok: true } : {}), ...(it.pickup === true ? { pickup: true } : {}) }));
     const [{ r }] = await sql`select public.pay_reserve(${uid}::uuid, ${JSON.stringify(clean)}::text::jsonb, ${feePercent}) as r`;
     const res = r as { payment_id: number; amount_cents: number; lines: { name: string; description: string; qty: number; unit_cents: number }[] };
