@@ -19,7 +19,7 @@ const COLS = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/c
 let fails = 0;
 const check = (ok, m) => { if (ok) console.log('PASS', m); else { console.error('FAIL', m); fails++ } };
 
-const open = async (page, q, sel) => { await page.fill('#cq', q); await page.waitForSelector(sel, { timeout: 40000 }); await page.keyboard.press('Escape'); await page.waitForTimeout(300); await page.locator(sel).first().click(); await page.waitForSelector('#dbox .prow button'); await page.waitForTimeout(600) };
+const open = async (page, q, sel) => { await page.fill('#cq', q); await page.waitForSelector(sel, { timeout: 40000 }); await page.waitForSelector('#cq[aria-expanded="true"]', { timeout: 30000 }); await page.keyboard.press('Escape'); await page.waitForTimeout(300); await page.locator(sel).first().click(); await page.waitForSelector('#dbox .prow button'); await page.waitForTimeout(600) };
 async function run(browser, view, opts, lang, theme) {
   const page = await (await browser.newContext(opts)).newPage(), say = m => `${view} ${lang} ${theme}: ${m}`;
   page.on('pageerror', e => check(false, say('page error ' + e.message)));

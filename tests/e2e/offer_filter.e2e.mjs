@@ -43,6 +43,8 @@ try {
     return { i, key, name: c[0] };
   }, pos);
   console.log(`"dragon": ${total} results; listing on result ${pos + 1}: ${card.name} (${card.key})`);
+  // Escape closes the suggestions; pressed before they open, it would empty the search box instead
+  await page.waitForSelector('#cq[aria-expanded="true"]', { timeout: 30000 });
   await page.keyboard.press('Escape'); await page.locator('#cq').blur(); await page.waitForTimeout(200);
   // the first lookup fails (network down): the page says so with Try again, and caches nothing
   await page.evaluate(() => { const real = window.BH.offerIndex.bind(window.BH); let n = 0;
