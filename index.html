@@ -1077,12 +1077,12 @@ const GAMES=[['yugioh','Yu-Gi-Oh!','#8b3fd1','#8b3fd1','#fff'],['pokemon','Poké
 const PLAY={yugioh:3,pokemon:4,magic:4,onepiece:4,dbsfw:4,dbsm:4};
 const GN=Object.fromEntries(GAMES.map(g=>[g[0],g])),CONDS=['MT','NM','EX','GD','LP','PL','PO'];
 const KEY='bh-v3';
-const IMG={magic:id=>`https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`,pokemon:id=>id.startsWith("http")?id:`https://images.pokemontcg.io/${id}`,yugioh:id=>String(id).startsWith('http')?id:`https://images.ygoprodeck.com/images/cards_small/${id}.jpg`,onepiece:id=>`https://optcgapi.com/media/static/Card_Images/${id}.jpg`,
+const IMG={magic:id=>`https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`,pokemon:id=>id.startsWith("http")?id:`https://images.pokemontcg.io/${id}`,yugioh:id=>String(id).startsWith('http')?id:`https://images.ygoprodeck.com/images/cards_small/${id}.jpg`,onepiece:id=>String(id).startsWith('http')?id:`https://optcgapi.com/media/static/Card_Images/${id}.jpg`,
   dbsfw:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_400w.jpg`:`https://www.dbs-cardgame.com/fw/images/cards/card/en/${id}`,
   dbsm:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_400w.jpg`:`https://www.dbs-cardgame.com/images/cardlist/cardimg/${id}`};
 
 /* bigger pictures for the full-screen view; the normal one stays as the fallback */
-const IMGB={magic:id=>IMG.magic(id).replace('/normal/','/large/'),pokemon:id=>id.startsWith("http")?id:IMG.pokemon(id).replace(/\.png$/,'_hires.png'),yugioh:id=>String(id).startsWith('http')?id.replace('_400w.','_in_1000x1000.'):`https://images.ygoprodeck.com/images/cards/${id}.jpg`,onepiece:id=>IMG.onepiece(id),dbsfw:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsfw(id),dbsm:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsm(id)};
+const IMGB={magic:id=>IMG.magic(id).replace('/normal/','/large/'),pokemon:id=>id.startsWith("http")?id:IMG.pokemon(id).replace(/\.png$/,'_hires.png'),yugioh:id=>String(id).startsWith('http')?id.replace('_400w.','_in_1000x1000.'):`https://images.ygoprodeck.com/images/cards/${id}.jpg`,onepiece:id=>IMG.onepiece(id).replace('_400w.','_in_1000x1000.'),dbsfw:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsfw(id),dbsm:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsm(id)};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.stock)S={stock:[],orders:[],keys:[],fx:0.9};
 S.stock.forEach(x=>{if(x.k&&x.k.split('|').length===4)x.k=`${x.set}|${x.no}|${x.rar}|${x.v}|0`});
@@ -1374,7 +1374,7 @@ function rarBadge(g,r){if(!r)return '';const a=g==='onepiece'?(r.length<=3?r:'')
   return a?`<span class="rb${RAR_LO.has(a)?' lo':RAR_HI.has(a)?' hi':''}" title="${esc(g==='onepiece'&&OPR[r]||r)}" translate="no">${esc(a)}</span>`:''}
 /* a card tile: market trend (reference price in euros) and, once loaded, the cheapest offer on Binderhub */
 /* the version shown: the printing's own, or that it has another artwork than usual (tools/yugioh_art.json; not part of its key) */
-const verOf=(d,i)=>d.cards[i][4]||(d.artAlt&&d.artAlt.has(i)?'Alternate art':d.artExt&&d.artExt.has(i)?'Extended art':'');
+const verOf=(d,i)=>d.artAlt&&d.artAlt.has(i)?'Alternate art':d.cards[i][4]||(d.artExt&&d.artExt.has(i)?'Extended art':'');
 function tileHTML(d,i,line){const c=d.cards[i],ref=refEUR(d,c[6]),k=d.lk?d.lk[i]:ck(d,i);
   return `<button class="tile" data-i="${i}" data-ck="${esc(k)}"><span class="rbw">${rarBadge(d.key,c[3])}</span>${artHTML(d,i)}<span class="nm">${esc(c[0])}</span><span class="sub"><span>${esc(c[2])}</span>${d.currency&&ref!=null?`<span title="Market trend: ${esc(d.priceNote||'')}${d.currency==='USD'?', converted to euros':''}">Trend <b>${fmt(ref,'EUR')}</b></span>`:''}</span>${verOf(d,i)?`<span><span class="tag v">${esc(verOf(d,i))}</span></span>`:''}${line?`<span class="sub"><span class="ln">${line}</span></span>`:''}<span class="sub of">${offTxt(offerOf(d.key,k))}</span></button>`}
 /* offers per printing, fetched for the tiles on screen and kept for a minute: OFF[game] = Map(key -> {v, t}) */

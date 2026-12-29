@@ -23,7 +23,7 @@ URL = {
     "magic": lambda i: f"https://cards.scryfall.io/normal/front/{i[0]}/{i[1]}/{i}.jpg",
     "pokemon": lambda i: i if i.startswith("http") else f"https://images.pokemontcg.io/{i}",
     "yugioh": lambda i: i if i.startswith("http") else f"https://images.ygoprodeck.com/images/cards_small/{i}.jpg",
-    "onepiece": lambda i: f"https://optcgapi.com/media/static/Card_Images/{i}.jpg",
+    "onepiece": lambda i: i if i.startswith("http") else f"https://optcgapi.com/media/static/Card_Images/{i}.jpg",
     # Dragon Ball: the official picture where the catalogue found one, else TCGplayer's (a numeric product id), as on the site
     "dbsfw": lambda i: f"https://tcgplayer-cdn.tcgplayer.com/product/{i}_400w.jpg" if i.isdigit() else f"https://www.dbs-cardgame.com/fw/images/cards/card/en/{i}",
     "dbsm": lambda i: f"https://tcgplayer-cdn.tcgplayer.com/product/{i}_400w.jpg" if i.isdigit() else f"https://www.dbs-cardgame.com/images/cardlist/cardimg/{i}",

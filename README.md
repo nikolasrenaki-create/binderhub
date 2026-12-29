@@ -83,11 +83,14 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
   TCGplayer's picture of each printing with the card's artworks and writes `tools/yugioh_art.json`, which every build
   applies: the picture, the “Alternate art” label (display only, not part of the key) and printings sold with two artworks.
   Run it by hand after new sets with alternate artworks, then `python3 tools/repair_catalogue.py yugioh`.
+- **Artworks** (One Piece, Pokémon): `tools/build_card_art.py` does the same for One Piece special versions that optcgapi
+  shows with the ordinary picture, and labels the Pokémon alternate full arts. Run it after new One Piece sets.
 - **Dragon Ball names**: words in brackets that are part of Bandai's card name (“(Great Ape)”, “(Mini)”, `NAME_PARTS`)
   stay in the name; other brackets (“(Alternate Art)”) are the version. Card numbers are upper case.
 - **Dragon Ball numbers**: a number is trusted for the official picture only if the number in the product name agrees and
-  no other card in the set has the same number. Promo versions keep their own product picture, never another card's
-  parallel. Doubtful numbers are listed in `quarantine.json` under `review`.
+  no other card in the set has the same number. The official picture is used for the
+  ordinary card in its own set; reprints in other sets, promos and (Masters) special versions show their own product
+  picture, because the drawing or stamp often differs. Leaders keep the official front. Doubtful numbers are listed in `quarantine.json` under `review`.
 - **Keys**: when a correction changes a printing's key, `data/<game>/aliases.json` keeps old key → new key. The site
   reads old keys through it (browser stock, collections, wishlists, listings). `binderhub_setup.sql` moves active
   listings, their offers and wishlists to the new key. Orders keep the key they were sold under. Old keys that could be
