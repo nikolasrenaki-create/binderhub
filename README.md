@@ -12,9 +12,9 @@ A trading card seller hub with the full catalogues of Yu-Gi-Oh!, Pokémon, Magic
 - `data/<game>/hist/s<set>.json`: the price history of one set, loaded when one of its cards opens; `data/<game>/movers.json`: the week's biggest risers and fallers. Both are made by `tools/update_prices.py apply` (not in git; the publish workflow makes them).
 - `data/<game>/sets.json`: set covers (product images, logos or symbols), plus release dates and announced products the card data lacks (`tools/build_setinfo.py`). Dragon Ball covers are a booster box (or the starter deck, or another sealed product) from the TCGplayer data the catalogue build saves, and its announced sets are TCGplayer sets dated after today with no cards yet. Covers of recent and upcoming sets are copied to `data/img/sets/`.
 - `data/img/`: WebP sprite sheets of 60 cards for the newest sets (`tools/build_sprites.py`).
-- `history/<game>/<date>.json.gz`: one snapshot of reference prices per day (not served). Kept daily for 35 days, then weekly (Mondays) for two years.
+- `history/tcg/`: a year of reference prices per game, the TCGplayer product of every printing, and the euro rates (not served; kept on the `prices` branch). Daily for 35 days, then weekly (Mondays). The older `history/<game>/<date>.json.gz` snapshots (other price sources, December 2026) are no longer used.
 - `tools/build_catalogue.py`: downloads the sources and rebuilds `data/`; run `tools/build_sprites.py` and `tools/build_setinfo.py` after it, to pick up new cards and sets.
-- `tools/update_prices.py`: `fetch` records today's prices, `apply` puts the latest prices into `data/` and writes the history slices and movers.
+- `tools/update_prices.py`: `fetch` brings the price history up to date (needs `pip install py7zr`), `apply` puts the latest prices into `data/` and writes the history slices and movers. `tools/price_match.py` says which TCGplayer product each printing is.
 
 Prices update by themselves: the publish workflow runs every day at 05:17 UTC, records that day's prices, keeps the history on
 the `prices` branch (one commit, replaced each day, so main does not grow) and publishes the site. Run it by hand from
@@ -37,14 +37,22 @@ python3 tools/build_catalogue.py magic      # one game
 python3 tools/build_catalogue.py --offline  # rebuild from the .cache downloads
 ```
 
-| Game | Source | Reference price |
+| Game | Card list from | Its own prices |
 |---|---|---|
-| Magic | Scryfall bulk data (Default Cards, paper only) | EUR, Cardmarket trend via Scryfall |
+| Magic | Scryfall bulk data (Default Cards, paper only) | not used |
 | Pokémon | github.com/PokemonTCG/pokemon-tcg-data | none in this source |
-| Yu-Gi-Oh! | YGOPRODeck card database (TCG printings) | USD, TCGplayer per printing |
-| One Piece | optcgapi.com (boosters and starter decks; promos not included) | USD, TCGplayer market |
-| Dragon Ball Super Fusion World (`dbsfw`) | TCGCSV (tcgcsv.com, TCGplayer category 80); pictures from dbs-cardgame.com/fw | USD, TCGplayer market |
-| Dragon Ball Super Masters (`dbsm`) | TCGCSV (TCGplayer category 27); pictures from dbs-cardgame.com | USD, TCGplayer market |
+| Yu-Gi-Oh! | YGOPRODeck card database (TCG printings) | not used |
+| One Piece | optcgapi.com (boosters and starter decks; promos not included) | not used |
+| Dragon Ball Super Fusion World (`dbsfw`) | TCGCSV (tcgcsv.com, TCGplayer category 80); pictures from dbs-cardgame.com/fw | not used |
+| Dragon Ball Super Masters (`dbsm`) | TCGCSV (TCGplayer category 27); pictures from dbs-cardgame.com | not used |
+
+**Reference prices** are the same for all games: TCGplayer's market price (what the card really sold for) from TCGCSV's daily archive, in
+euros at the European Central Bank's rate of the day. A product without recent sales shows its lowest asking price instead. The price is
+for the ordinary copy: not the foil or reverse holo when there is a plain one, and Unlimited before 1st Edition. A printing that is not
+clearly one product shows no price. Missing days are fetched again by the next run.
+
+**When Binderhub has enough sellers** to show its own prices: set `REFERENCE_PRICES = False` in `tools/update_prices.py` and publish.
+Trend, price charts, "Rising this week" and "Best deals" then disappear until they run on Binderhub's own sales (still to be built).
 
 Dragon Ball: one row per TCGplayer product. A foil is a listing option, not a printing of its own; special versions
 (“Alternate Art”, “Gold Stamped”) are the row's version. Pictures come from the official card lists; where none matches
@@ -265,7 +273,7 @@ Some things to know:
 
 ## Prices on card tiles
 
-Every card shows two prices: on every tile (full card list and all browse tabs), on the card's page (and for each printing in its table). **Trend** is the market reference price (Magic: Cardmarket trend via Scryfall; Yu-Gi-Oh! and One Piece: TCGplayer, converted to euros at the rate in Settings; none for Pokémon). It is updated daily. **From** is the cheapest Binderhub offer, with the number of offers. With no listings the tile says "No offers yet". The offers come from `offer_summary(game, keys)` in `schema.sql`: up to 300 printings per call, for the tiles on screen. They are kept for a minute and refreshed as soon as you list, edit, remove or buy.
+Every card shows two prices: on every tile (full card list and all browse tabs), on the card's page (and for each printing in its table). **Trend** is the reference price (TCGplayer's market price in euros, see above). It is updated daily. **From** is the cheapest Binderhub offer, with the number of offers. With no listings the tile says "No offers yet". The offers come from `offer_summary(game, keys)` in `schema.sql`: up to 300 printings per call, for the tiles on screen. They are kept for a minute and refreshed as soon as you list, edit, remove or buy.
 
 ## Browse categories
 
@@ -275,10 +283,10 @@ The Cards page has tabs (`#cards/popular`, `/rising`, `/new`, `/upcoming`, `/dea
 Four tabs: Popular, New, For sale and All cards. Popular ends with the first few of Rising this week; New starts with Upcoming; For sale
 starts with Best deals, Lots and Boxes and packs, then Just listed. Each of these has “See all” to its own page (`CATS`, `fill` in `renderCat`). In the card list, everything but “For sale” opens with Filter.
 
-- **Rising this week**: printings worth at least 1 (EUR or USD) whose reference price changed by 10% or more against the snapshot a week earlier; top 30 risers and fallers (`movers.json`). Shows a "collecting" message until a week of prices exists. Not for Pokémon.
+- **Rising this week**: printings worth at least €1 whose reference price changed by 10% or more against the snapshot a week earlier; top 30 risers and fallers (`movers.json`).
 - **New releases** and **Upcoming**: sets released in the last four months, and sets dated after today. Release dates come from the card data, for One Piece from the official product list, which also adds announced products not in the card data yet (they link to the official page). Pokémon's source lists sets only once released.
 - Set tiles show the product: booster pack or box image (Yu-Gi-Oh! from YGOPRODeck, One Piece from the official site), the official set logo (Pokémon, whose source has no product images) or the set symbol (Magic, likewise). Without a cover (or when it cannot load), a grey tile shows the set name as a watermark.
-- **Best deals**: of the 500 newest listings, those in Excellent condition or better at least 15% under the reference price of the same printing (not for Pokémon, whose data has no prices).
+- **Best deals**: of the 500 newest listings, those in Excellent condition or better at least 15% under the reference price of the same printing.
 - **Just listed**: the 60 newest listings.
 
 ## Site background

@@ -12,7 +12,7 @@ TCGplayer's product names say which one is the alternate art: a label on the sit
 import collections, hashlib, io, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_catalogue as bc, catalogue_lib
+import build_catalogue as bc, catalogue_lib, price_match
 
 CACHE = os.path.join(bc.ROOT, ".cache", "cardart")
 TP = "https://tcgplayer-cdn.tcgplayer.com/product/{}_{}.jpg"
@@ -78,22 +78,7 @@ def likeness(a, b):
     return None if a is None or b is None else float((vec(a) * vec(b)).sum())
 
 
-def bare(name):
-    return re.sub(r"[\W_]+", "", name.lower().replace("é", "e"))
-
-
-def op_name(name):
-    """(card name, version) of a product name, split as build_catalogue.onepiece() splits the source's."""
-    var = []
-    while (m := re.search(r"\s*\(([^()]*)\)\s*$", name)):
-        t = m.group(1).strip()
-        if t.isdigit() or re.fullmatch(r"[A-Z]{2,4}\d*-\d{3}", t):
-            name = name[:m.start()]
-        elif bc.OP_VARIANT.search(t):
-            var.insert(0, t); name = name[:m.start()]
-        else:
-            break
-    return bare(name), " · ".join(var)
+bare, op_name = price_match.bare, bc.op_product_name
 
 
 def onepiece(rows, prods, like=None):
