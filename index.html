@@ -55,6 +55,10 @@ nav a.on,.more.on summary{color:var(--ink)}
 @media(max-width:380px){.seg button{font-size:13px;padding:0 2px;white-space:nowrap;letter-spacing:-.01em}}
 @media(max-width:340px){.logo span{display:none}}@media(max-width:480px){.top .row{flex-wrap:wrap}nav{margin-left:auto}.dgrid .art{max-width:150px}}
 main{max-width:1200px;margin:auto;padding:24px max(4vw,16px) 60px}
+/* computers: a soft outline round the page, and inside it the home page's background is fainter from below the banner on */
+@media screen and (min-width:1000px){main{width:calc(100% - 48px);margin:24px auto 36px;border:1px solid light-dark(rgb(0 0 0/.26),rgb(255 255 255/.34));border-radius:22px;
+  background:linear-gradient(transparent 200px,color-mix(in srgb,var(--bg) 72%,transparent) 420px);box-shadow:0 10px 40px light-dark(rgb(0 0 0/.07),rgb(0 0 0/.35))}}
+@media screen and (min-width:1000px) and (max-width:1249px){main{padding-inline:28px}}
 .pn{padding:0}
 .search{position:relative;margin-bottom:22px}
 .search input{width:100%;min-height:52px;font-size:17px;border-radius:14px;background:var(--soft);border-color:transparent;padding-left:18px}
@@ -93,6 +97,7 @@ td input.q{width:60px}
 .lk{all:unset;cursor:pointer;font-weight:600}.lk:hover{text-decoration:underline}.lk:focus-visible{outline:2px solid var(--ink)}
 .pg{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:24px;flex-wrap:wrap;color:var(--mut);font-size:14px}
 .empty{text-align:center;padding:56px 16px;color:var(--mut)}
+.empty p{margin-inline:auto}
 .empty h3{color:var(--ink);margin-bottom:6px}
 .slist{max-height:60vh;overflow-y:auto;margin-top:10px}
 .slist h4{margin:16px 0 4px;font:600 13px var(--f);color:var(--mut)}

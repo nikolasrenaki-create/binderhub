@@ -43,6 +43,8 @@ async function run(browser, view, opts, lang, theme, game) {
   const at = []; for (const y of [0, 60, 120, 200, 700]) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(250); at.push(await soft()) }
   check(at.every(a => Math.abs(a.see - .16) < .01), say(`the pictures stay on softly while scrolling (${at.map(a => a.see.toFixed(2)).join(', ')})`));
   check(at.every(a => a.ratio >= 4.5), say(`grey text is readable on any picture (${Math.min(...at.map(a => a.ratio)).toFixed(1)})`)); await shot('home-down');
+  const box = await page.evaluate(() => { const m = document.querySelector('main'), s = getComputedStyle(m), r = m.getBoundingClientRect(); return { line: parseFloat(s.borderTopWidth), fill: s.backgroundImage !== 'none', left: r.left, right: innerWidth - r.right, wide: document.documentElement.scrollWidth > innerWidth } });
+  check(view === 'desktop' ? box.line === 1 && box.fill && box.left >= 20 && box.right >= 20 && !box.wide : !box.line && !box.fill && box.left === 0 && !box.wide, say(view === 'desktop' ? 'a soft outline round the page' : 'no outline on phones'));
   await page.evaluate(() => scrollTo(0, 0));
   await go('cards/all', '#grid .tile'); await page.waitForTimeout(500);
   const key = await page.locator('#grid .tile').first().getAttribute('data-ck');

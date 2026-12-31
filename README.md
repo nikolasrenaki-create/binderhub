@@ -286,7 +286,7 @@ starts with Best deals, Lots and Boxes and packs, then Just listed. Each of thes
 Behind the top of the home page (every other page is plain) is a slow slideshow of the chosen game only: the top cards of its newest set, then the next set to come
 (when at least 8 of its cards are known) and the three sets before it. It all comes from the catalogue files, so the
 nightly check keeps it current. A veil of the page colour keeps text readable: further down 16% of the pictures shows
-through, as much as grey text can bear on any picture. It is thinner only at the top, where the set's name and a label from its release date show: “New this week”, “Out now” (up to 60 days), “Coming soon”, or
+through, as much as grey text can bear on any picture. On computers (from 1000 px) the page has a soft outline, and inside it the pictures are fainter still. It is thinner only at the top, where the set's name and a label from its release date show: “New this week”, “Out now” (up to 60 days), “Coming soon”, or
 the month it came out. Tapping the set name opens the set. It does not turn by itself with Reduce motion or Data saver on.
 It stands still while the page scrolls, as one layer of plain pictures: canvases, movement or extra see-through layers
 made scrolling lag on slow devices. Code: `heroShow`, `heroSlide` and `#bgs` in `index.html`.
