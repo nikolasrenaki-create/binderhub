@@ -6,12 +6,13 @@
                        hist/s<set>.json   price history of one set, loaded when a card of it opens
                        movers.json        biggest 7-day risers and fallers ("Rising this week")
 
-The prices are TCGplayer's market prices (what cards really sold for), from the daily archive of TCGCSV. A product that has
-not sold lately has none: then its lowest asking price is used. Dollars become euros at the European Central Bank's rate of
+The prices are TCGplayer's market prices (what cards really sold for), from the daily archive of TCGCSV. A product without any
+in the last year shows its lowest asking price, but not above MAX_ASK: nobody paid it, and some sellers ask 200,000 for a common. Dollars become euros at the European Central Bank's rate of
 the day. Missing days are filled in from the archive, so charts go back a year and a failed run repairs itself.
 
 Kept in history/tcg/ (on the "prices" branch, so the daily data does not grow main):
   <game>.json.gz         {"dates": [...], "p": {product id: [price in dollar cents or null, per date]}}
+                         below zero: an asking price, there was no market price
   <game>.match.json.gz   {"on": date, "cards": fingerprint, "ids": {printing key: product id}} (tools/price_match.py)
   rates.json             {date: euros for one dollar}
 Kept daily for KEEP_DAILY days, then one a week (Mondays) for KEEP_WEEKLY days.
@@ -32,6 +33,7 @@ CACHE = os.path.join(ROOT, ".cache", "tcgcsv")
 PRICED = ["magic", "pokemon", "yugioh", "onepiece", "dbsfw", "dbsm"]
 NOTE = "TCGplayer market price, converted to euros"
 KEEP_DAILY, KEEP_WEEKLY = 35, 370
+MAX_ASK = 100_000                                  # dollar cents
 MATCH_DAYS = 7                                     # look the products up again after this long, or when the card list changed
 WEEK, WEEK_MAX = 7, 10                            # compare with the prices 7 days back (or up to 10, if a day is missing)
 MIN_NEW, MIN_OLD, MIN_CHANGE, TOP = 1.0, 0.5, 0.10, 60
@@ -104,7 +106,7 @@ def products(game):
         info = json.loads(get("https://api.scryfall.com/bulk-data"))
         raw = get(next(b for b in info["data"] if b["type"] == "default_cards")["jsonl_download_uri"])
         cards = (json.loads(ln) for ln in gzip.GzipFile(fileobj=io.BytesIO(raw)) if ln.strip())
-        return [[c["set"], c["collector_number"], c.get("tcgplayer_id"), c.get("tcgplayer_etched_id")] for c in cards if not c.get("digital")]
+        return [[c["set"], c["collector_number"], c.get("tcgplayer_id"), c.get("tcgplayer_etched_id"), c.get("finishes") or []] for c in cards if not c.get("digital")]
     groups = json.loads(get(f"https://tcgcsv.com/tcgplayer/{cat}/groups"))["results"]
     with ThreadPoolExecutor(4) as ex:
         pages = list(ex.map(lambda g: get(f"https://tcgcsv.com/tcgplayer/{cat}/{g['groupId']}/products"), groups))
@@ -132,13 +134,13 @@ def update_match(game):
 
 # ---------- the archive ----------
 def price(finishes):
-    """The price in cents of a product, from {finish: archive row}."""
+    """The price in cents of a product, from {finish: archive row}; below zero when it is only an asking price."""
     order = sorted(finishes, key=lambda f: FINISH.index(f) if f in FINISH else len(FINISH))
     main = [f for f in order if f != "Reverse Holofoil"] or order
     for field in ("marketPrice", "lowPrice", "midPrice"):
         for f in main:
             if finishes[f].get(field):
-                return round(finishes[f][field] * 100)
+                return round(finishes[f][field] * 100) * (1 if field == "marketPrice" else -1)
     return None
 
 
@@ -162,8 +164,8 @@ def archive(date):
     return path
 
 
-def read_archive(path, games):
-    """{game: {product id: cents}} of one day."""
+def read_archive(path, games, foils=frozenset()):
+    """{game: {product id: cents}} of one day. foils: products also wanted as "<id>f", the foil's price."""
     import py7zr
     cats = {str(price_match.CATEGORY[g]): g for g in games}
     out = {g: {} for g in games}
@@ -177,6 +179,8 @@ def read_archive(path, games):
                 for p in json.load(f).get("results") or []:
                     found.setdefault(str(p["productId"]), {})[p["subTypeName"]] = p
             out[cats[n.split("/")[1]]].update({i: c for i, fs in found.items() if (c := price(fs)) is not None})
+            out[cats[n.split("/")[1]]].update({i + "f": c for i, fs in found.items() if i in foils and "Normal" in fs and "Foil" in fs
+                                               and (c := price({"Foil": fs["Foil"]})) is not None})
     return out
 
 
@@ -197,10 +201,11 @@ def fetch(games):
     missing = [d for d in want if any(d not in old[g]["dates"] for g in games)]
     with ThreadPoolExecutor(4) as ex:
         paths = [(d, p) for d, p in zip(missing, ex.map(archive, missing)) if p]
+    foils = frozenset(i[:-1] for g in games for i in (load(f"{g}.match.json.gz") or {"ids": {}})["ids"].values() if str(i).endswith("f"))
     new = {}
     if paths:
         with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
-            new = dict(zip([d for d, _ in paths], ex.map(read_archive, [p for _, p in paths], [games] * len(paths))))
+            new = dict(zip([d for d, _ in paths], ex.map(read_archive, [p for _, p in paths], [games] * len(paths), [foils] * len(paths))))
     for g in games:
         have = {d: i for i, d in enumerate(old[g]["dates"])}
         # a day on which a game has far fewer prices than usual is a broken archive, not a real change
@@ -208,7 +213,7 @@ def fetch(games):
         dates = [d for d in want if d in have or d in new and len(new[d][g]) > .4 * usual]
         ids = set(old[g]["p"]).union(*(new[d][g] for d in new))
         hist = {}
-        for i in sorted(ids, key=int):
+        for i in sorted(ids, key=lambda i: (int(i.rstrip("f")), i)):
             o = old[g]["p"].get(i)
             row = [(o[have[d]] if o else None) if d in have else new[d][g].get(i) for d in dates]
             if any(v is not None for v in row):
@@ -220,8 +225,11 @@ def fetch(games):
 
 
 # ---------- the served files ----------
-def cents_to_eur(c, r):
-    return None if c is None else max(round(c * r / 100, 2), 0.01)
+def euros(line, fx):
+    """(euros per date, real sales?) of one product. Asking prices only count when there was no market price all year."""
+    sold = any(c is not None and c > 0 for c in line)
+    line = [c if c is not None and c > 0 else None for c in line] if sold else [-c if c is not None and -c <= MAX_ASK else None for c in line]
+    return [None if c is None else max(round(c * r / 100, 2), 0.01) for c, r in zip(line, fx)], sold
 
 
 def apply(game):
@@ -233,12 +241,13 @@ def apply(game):
     on = bool(REFERENCE_PRICES and hist and hist["dates"] and found and rates)
     dates = hist["dates"] if on else []
     fx = [rate(rates, d) for d in dates]
-    prices = []                                    # per row: euros per date
+    prices, sold = [], []                          # per row: euros per date, and whether they are real sales
     for r in rows:
-        line = hist["p"].get(str(found["ids"].get(r["key"]))) if on else None
-        prices.append([cents_to_eur(c, x) for c, x in zip(line, fx)] if line else [])
-    # today's price is the newest of the last week: a product can miss a day
-    now = [next((v for v in reversed(p[-WEEK:]) if v is not None), None) for p in prices]
+        i = str(found["ids"].get(r["key"])) if on else ""
+        line = hist["p"].get(i) or hist["p"].get(i.rstrip("f")) if on else None
+        p, s = euros(line, fx) if line else ([], False)
+        prices.append(p); sold.append(s)
+    now = [next((v for v in reversed(p) if v is not None), None) for p in prices]     # the last known price
     # the prices the card sources carry are never shown, so no game mixes two sources
     k = cat["stride"]
     for i, v in enumerate(now):
@@ -268,7 +277,7 @@ def apply(game):
     if base is not None:
         ch = []
         for i, p in enumerate(prices):
-            a, b = p[base] if len(p) > base else None, now[i]
+            a, b = (p[base], p[len(dates) - 1]) if sold[i] and len(p) == len(dates) else (None, None)
             if a and b and a >= MIN_OLD and max(a, b) >= MIN_NEW and abs(b / a - 1) >= MIN_CHANGE:
                 ch.append((b / a - 1, i, a, b))
         ch.sort(key=lambda x: (-x[0], -x[3], x[1]))

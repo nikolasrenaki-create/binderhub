@@ -905,9 +905,18 @@ class ReferencePrices(unittest.TestCase):
         row = lambda m, low=None: {"marketPrice": m, "lowPrice": low, "midPrice": None}
         self.assertEqual(update_prices.price({"Foil": row(9), "Normal": row(1.25)}), 125)
         self.assertEqual(update_prices.price({"1st Edition": row(9), "Unlimited": row(None, 50)}), 900)     # a real sale before an asking price
-        self.assertEqual(update_prices.price({"Normal": row(None, 3), "Reverse Holofoil": row(8)}), 300)
-        self.assertEqual(update_prices.price({"Holofoil": row(None, 2.5)}), 250)
+        self.assertEqual(update_prices.price({"Normal": row(None, 3), "Reverse Holofoil": row(8)}), -300)      # an asking price
+        self.assertEqual(update_prices.price({"Holofoil": row(None, 2.5)}), -250)
         self.assertIsNone(update_prices.price({"Normal": row(None)}))
+
+    def test_asking_prices(self):
+        self.assertEqual(update_prices.euros([None, -500, 200, -900], [1, 1, .5, 1]), ([None, None, 1, None], True))      # a sale beats what sellers ask
+        self.assertEqual(update_prices.euros([-500, -20_000_000], [1, 1]), ([5, None], False))                            # 200,000 for a common
+
+    def test_magic_foil_only(self):
+        rows = self.rows(("Card", "7ED", "Seventh", "1", "Common", ""), ("Card", "7ED", "Seventh", "1★", "Common", ""), ("Etched", "7ED", "Seventh", "2", "Rare", ""))
+        got = price_match.match("magic", rows, [["7ed", "1", 5, None, ["nonfoil"]], ["7ed", "1★", 5, None, ["foil"]], ["7ed", "2", None, 6, ["etched"]]])
+        self.assertEqual(list(got.values()), [5, "5f", 6])
 
     def test_rates_and_days(self):
         R = {"2026-12-24": .9, "2026-12-28": .8}
@@ -929,14 +938,14 @@ class ReferencePrices(unittest.TestCase):
                 bc.dump(os.path.join(U.DATA, "onepiece", "first.json"), {"currency": "USD", "rows": [[0, "A", 0, "1", "C", "", "", 77, ""]]})
                 U.save("rates.json", {"2026-12-20": .5, "2026-12-30": .8})
                 U.save("onepiece.match.json.gz", {"on": "2026-12-30", "cards": "", "ids": {"S|1|C||0": 11, "S|2|C||0": 12}})
-                U.save("onepiece.json.gz", {"dates": dates, "p": {"11": [1000] * 11, "12": [400] * 10 + [None]}})
+                U.save("onepiece.json.gz", {"dates": dates, "p": {"11": [1000] * 11, "12": [400] * 9 + [-9000, None]}})
                 with mock.patch.object(catalogue_lib, "read", lambda g: (None, [{"key": f"S|{n}|C||0"} for n in (1, 2, 3)])):
                     U.apply("onepiece")
                     got = lambda n: json.load(open(os.path.join(U.DATA, "onepiece", n)))
                     c = got("cat.json")
                     self.assertEqual((c["c"][4::6], c["currency"]), ([8, 2, None], "EUR"))
                     self.assertEqual((got("first.json")["rows"][0][7], got("first.json")["currency"]), (8, "EUR"))
-                    self.assertEqual(got("hist/s0.json")["p"], {"S|1|C||0": [5] * 10 + [8], "S|2|C||0": [2] * 10})
+                    self.assertEqual(got("hist/s0.json")["p"], {"S|1|C||0": [5] * 10 + [8], "S|2|C||0": [2] * 9})
                     self.assertEqual((got("movers.json")["ready"], got("movers.json")["up"]), (True, [[0, 5, 8]]))
                     U.REFERENCE_PRICES = False
                     U.apply("onepiece")

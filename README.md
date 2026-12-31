@@ -47,7 +47,7 @@ python3 tools/build_catalogue.py --offline  # rebuild from the .cache downloads
 | Dragon Ball Super Masters (`dbsm`) | TCGCSV (TCGplayer category 27); pictures from dbs-cardgame.com | not used |
 
 **Reference prices** are the same for all games: TCGplayer's market price (what the card really sold for) from TCGCSV's daily archive, in
-euros at the European Central Bank's rate of the day. A product without recent sales shows its lowest asking price instead. The price is
+euros at the European Central Bank's rate of the day. A product with no sales all year shows its lowest asking price, up to $1,000 (above that, none). The price is
 for the ordinary copy: not the foil or reverse holo when there is a plain one, and Unlimited before 1st Edition. A printing that is not
 clearly one product shows no price. Missing days are fetched again by the next run.
 

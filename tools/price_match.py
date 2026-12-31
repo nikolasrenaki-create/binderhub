@@ -131,8 +131,9 @@ def dragonball(rows, products, split):
 
 # ---------- Magic ----------
 def magic(rows, cards):
-    """cards: [set code, collector number, TCGplayer id, its etched id], from Scryfall."""
-    at = {(c[0].upper(), c[1]): c[2] or c[3] for c in cards if c[2] or c[3]}
+    """cards: [set code, collector number, TCGplayer id, its etched id, finishes], from Scryfall. A printing that only exists
+    in foil can share its product with the plain one (7th Edition's "1★"): "<id>f" asks for the foil's price."""
+    at = {(c[0].upper(), c[1]): (c[2] if "nonfoil" in c[4] else f"{c[2]}f") if c[2] else c[3] for c in cards if c[2] or c[3]}
     return {r["key"]: at[r["set"], r["number"]] for r in rows if (r["set"], r["number"]) in at}
 
 
