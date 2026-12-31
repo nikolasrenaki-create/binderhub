@@ -56,8 +56,11 @@ nav a.on,.more.on summary{color:var(--ink)}
 @media(max-width:340px){.logo span{display:none}}@media(max-width:480px){.top .row{flex-wrap:wrap}nav{margin-left:auto}.dgrid .art{max-width:150px}}
 main{max-width:1200px;margin:auto;padding:24px max(4vw,16px) 60px}
 /* computers: a soft outline round the page, and inside it the home page's background is fainter from below the banner on */
-@media screen and (min-width:1000px){main{width:calc(100% - 48px);margin:24px auto 36px;border:1px solid light-dark(rgb(0 0 0/.26),rgb(255 255 255/.34));border-radius:22px;
-  background:linear-gradient(transparent 200px,color-mix(in srgb,var(--bg) 72%,transparent) 420px);box-shadow:0 10px 40px light-dark(rgb(0 0 0/.07),rgb(0 0 0/.35))}}
+@media screen and (min-width:1000px){main{--edge:light-dark(rgb(0 0 0/.26),rgb(255 255 255/.34));width:calc(100% - 48px);margin:24px auto 36px;border:1px solid var(--edge);border-radius:22px;
+  background:linear-gradient(transparent 200px,color-mix(in srgb,var(--bg) 72%,transparent) 420px) padding-box;box-shadow:0 10px 40px light-dark(rgb(0 0 0/.07),rgb(0 0 0/.35))}}
+/* on the home page the line comes in together with the fainter inside: none beside the banner */
+@media screen and (min-width:1000px){main.home{position:relative;border-color:transparent;box-shadow:none}
+  main.home::before{content:"";position:absolute;inset:-1px;border:1px solid var(--edge);border-radius:22px;pointer-events:none;mask-image:linear-gradient(transparent 200px,#000 420px)}}
 @media screen and (min-width:1000px) and (max-width:1249px){main{padding-inline:28px}}
 .pn{padding:0}
 .search{position:relative;margin-bottom:22px}
@@ -3205,7 +3208,7 @@ function wirePickup(){const f=$('#pkF');if(!f||!$('#pkOn'))return;
 const homeOn=()=>curView()==='cards'&&CATG==='popular';
 let heroMoved=0;
 /* as .v1 comes in, .v0 goes out by just as much as keeps 16% of the pictures showing below the banner at every step */
-function heroVeil(){const h=homeOn(),o=h?+(.84*Math.min(1,Math.round(scrollY/2.4)/100)).toFixed(4):1;if(HERO.home!==h){HERO.home=h;$('#bgs').classList.toggle('home',h)}
+function heroVeil(){const h=homeOn(),o=h?+(.84*Math.min(1,Math.round(scrollY/2.4)/100)).toFixed(4):1;if(HERO.home!==h){HERO.home=h;$('#bgs').classList.toggle('home',h);$('main').classList.toggle('home',h)}
   if(HERO.o!==o){HERO.o=o;$('#bgs .v1').style.opacity=o;if(h)$('#bgs .v0').style.opacity=((1-.16/(1-o))/.84).toFixed(4)}}
 addEventListener('scroll',()=>{heroMoved=Date.now();heroVeil()},{passive:true});
 function heroVis(){const h=$('#hero');h.classList.toggle('hide',!homeOn());h.classList.toggle('in',!!ME);heroVeil();if(homeOn()&&HERO.g!==G)heroShow(G)}
