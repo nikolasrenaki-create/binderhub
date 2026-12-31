@@ -45,10 +45,27 @@ async function run(browser, view, opts, lang, theme) {
   if (SHOTS) { await page.evaluate(() => { const s = document.querySelector('#dbox .prow'); let e = s.parentElement; while (e && !(e.scrollHeight > e.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; (e || document.scrollingElement).scrollTop += s.getBoundingClientRect().top - 330 }); await page.waitForTimeout(3500); await page.screenshot({ path: `${SHOTS}/row-${view}-${lang}.png` }) }
   await page.context().close();
 }
+// Recently viewed: every card has the same width, also one with a very long version name
+async function recent(browser, view, opts) {
+  const page = await (await browser.newContext(opts)).newPage(), say = m => `${view}: ${m}`;
+  page.on('pageerror', e => check(false, say('page error ' + e.message)));
+  await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.BH_CONFIG={supabaseUrl:"",supabaseAnonKey:"",providers:[],site:{}};' }));
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+  await page.addInitScript(() => { localStorage.setItem('bh-g', 'dbsm'); localStorage.setItem('bh-lang', 'en'); localStorage.setItem('bh-i18n-miss', '1') });
+  await page.goto(base + '#cards/all'); await page.waitForSelector('#grid .tile', { timeout: 40000 });
+  const keys = [];
+  for (const no of ['P-590', 'BT32-156']) { await page.fill('#cq', no); const s = `#grid .tile[data-ck*="|${no}|"]`; await page.waitForSelector(s, { timeout: 40000 }); keys.push(await page.locator(s).first().getAttribute('data-ck')) }
+  await page.evaluate(ks => localStorage.setItem('bh-recent', JSON.stringify(ks.map(k => ({ g: 'dbsm', k })))), keys);
+  await page.evaluate(() => { document.querySelector('#cq').value = ''; location.hash = 'cards/popular' }); await page.waitForSelector('.rrow .tile', { timeout: 40000 });
+  const r = await page.evaluate(() => [...document.querySelectorAll('.rrow .tile')].map(x => ({ w: Math.round(x.getBoundingClientRect().width), long: Math.max(0, ...[...x.querySelectorAll('.tag')].map(t => t.textContent.length)) })));
+  check(r.length === 2 && r.some(x => x.long > 30) && r.every(x => x.w === (view === 'phone' ? 140 : 160)), say(`recently viewed cards are all one size (${r.map(x => x.w).join(', ')})`));
+  await page.context().close();
+}
 const browser = await chromium.launch();
 try {
   const phone = devices['Pixel 7'], desk = { viewport: { width: 1366, height: 900 } };
   await Promise.all([['phone', phone, 'en', 'light'], ['desktop', desk, 'en', 'dark'], ['phone', phone, 'el', 'dark']].map(a => run(browser, ...a)));
+  await Promise.all([['phone', phone], ['desktop', desk]].map(a => recent(browser, ...a)));
   await Promise.all([['phone', phone, 'de', 'light'], ['desktop', desk, 'fr', 'light'], ['phone', phone, 'it', 'dark'], ['phone', phone, 'es', 'light']].map(a => run(browser, ...a)));
 } finally { await browser.close(); server.close() }
 process.exit(fails ? 1 : 0);
