@@ -35,7 +35,14 @@ async function run(browser, view, opts, lang, theme, game) {
   check(await page.locator('#cats a').count() === 4 && await page.locator('#catSub').count() === 0, say('one menu of four'));
   const col = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('#games .on')), n = c => { const [r, g, b] = c.match(/\d+/g).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b }, a = n(s.backgroundColor), b = n(s.color); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) });
   check(col >= 4.5, say(`the game's colour is readable (${col.toFixed(1)})`));
-  await page.evaluate(() => scrollTo(0, 700)); await page.waitForFunction(() => document.querySelector('#bgs .v1').style.opacity === '1', null, { timeout: 5000 }).catch(() => { }); check(await plain(), say('the cards further down stand on a plain page')); await shot('home-down');
+  // below the banner the pictures stay on softly while scrolling: always 16%, and grey text is readable on any picture behind it
+  const soft = () => page.evaluate(() => { const x = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = c => { x.clearRect(0, 0, 1, 1); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3) };
+    const o = q => +getComputedStyle(document.querySelector(q)).opacity, see = (1 - .84 * o('#bgs .v0')) * (1 - o('#bgs .v1')), L = c => c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }).reduce((s, v, k) => s + v * [.2126, .7152, .0722][k], 0);
+    const bg = rgb(getComputedStyle(document.body).backgroundColor), mut = L(rgb(getComputedStyle(document.querySelector('#catGrid .tile .sub')).color));
+    return { see, ratio: Math.min(...[0, 255].map(p => { const b = L(bg.map(v => v * (1 - see) + p * see)); return (Math.max(b, mut) + .05) / (Math.min(b, mut) + .05) })) } });
+  const at = []; for (const y of [0, 60, 120, 200, 700]) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(250); at.push(await soft()) }
+  check(at.every(a => Math.abs(a.see - .16) < .01), say(`the pictures stay on softly while scrolling (${at.map(a => a.see.toFixed(2)).join(', ')})`));
+  check(at.every(a => a.ratio >= 4.5), say(`grey text is readable on any picture (${Math.min(...at.map(a => a.ratio)).toFixed(1)})`)); await shot('home-down');
   await page.evaluate(() => scrollTo(0, 0));
   await go('cards/all', '#grid .tile'); await page.waitForTimeout(500);
   const key = await page.locator('#grid .tile').first().getAttribute('data-ck');

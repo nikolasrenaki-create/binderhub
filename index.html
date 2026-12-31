@@ -87,7 +87,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 td input.ed{width:84px;min-height:36px;text-align:right;padding:4px 8px}
 td input.q{width:60px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--soft);white-space:nowrap}
-.tag.v{background:color-mix(in srgb,var(--gc) 14%,transparent);color:light-dark(color-mix(in srgb,var(--gc) 66%,#000),color-mix(in srgb,var(--gc) 45%,#fff))}
+.tag.v{background:color-mix(in srgb,var(--gc) 14%,var(--bg));color:light-dark(color-mix(in srgb,var(--gc) 66%,#000),color-mix(in srgb,var(--gc) 45%,#fff))}
 .dn{color:var(--red);font-weight:600}.up{color:var(--ok);font-weight:600}
 .st{color:var(--mut);font-size:13px}
 .lk{all:unset;cursor:pointer;font-weight:600}.lk:hover{text-decoration:underline}.lk:focus-visible{outline:2px solid var(--ink)}
@@ -146,8 +146,9 @@ td input.q{width:60px}
 /* site background: the chosen game's newest sets as a slow slideshow that stands still behind the top of the home page (#bgs); every other page is plain.
    For smooth scrolling it is one layer the browser paints once and keeps (will-change on #bgs, and on .v1 so that the browser only blends it): canvases, movement,
    shadows or see-through layers of their own in here make it rebuild the whole screen on every frame.
-   Each slide (.hs) is tilted rows of cards. Over them lie veils of the page colour: .v0, thin beside the welcome text, on
-   the home page only, and .v1, solid, which comes in with the scrolling there (heroVeil) and covers it on every other page. The cards themselves are never
+   Each slide (.hs) is tilted rows of cards. Over them lie veils of the page colour. On the home page .v0 is thin
+   beside the welcome text and lets 16% through below it; scrolling swaps it for .v1, which lets the same 16% through everywhere (heroVeil). That is as much
+   as grey text can bear on any picture. On every other page .v1 is solid. The cards themselves are never
    repainted while scrolling, so nothing can flash or go dark on the way back to the top */
 #bgs{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;contain:strict;will-change:transform;pointer-events:none;background:var(--bg)}
 .hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
@@ -155,7 +156,8 @@ td input.q{width:60px}
 .hs{background:radial-gradient(80% 90% at 75% 25%,color-mix(in srgb,var(--c) 45%,var(--bg)),var(--bg))}
 #bgs>.v0,#bgs>.v1{position:absolute;inset:0}
 .v1{will-change:opacity;background:var(--bg)}
-.v0{--v:color-mix(in srgb,var(--bg) 88%,transparent);display:none;background:linear-gradient(transparent 260px,var(--bg) 430px),linear-gradient(90deg,var(--v) 25%,color-mix(in srgb,var(--bg) 12%,transparent) 75%)}
+.v0{display:none;will-change:opacity;background:linear-gradient(transparent 260px,color-mix(in srgb,var(--bg) 84%,transparent) 430px)}
+.v0::before{content:"";position:absolute;inset:0 0 auto;height:430px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 25%,color-mix(in srgb,var(--bg) 12%,transparent) 75%);mask-image:linear-gradient(#000 260px,transparent)}
 #bgs.home>.v0{display:block}
 .hr{position:absolute;left:0;top:0;width:100%;transform:rotate(8deg)}
 .hr>*{position:absolute;border-radius:12px;object-fit:cover}
@@ -180,7 +182,7 @@ td input.q{width:60px}
 .hero .dots button.on::before{width:18px;opacity:1}
 @media(max-width:700px){#v-cards>.search{margin-bottom:14px}.hero{height:150px;margin-bottom:12px}.hero.in{height:96px}.hero .ht{top:0;max-width:88%}.hero .ht .btn{display:none}.hero h2{font-size:21px;margin:0}.hero.in .cap b{font-size:24px}
   .hero .cap{bottom:32px;max-width:calc(100% + 12px)}.hero .dots{left:-8px;right:auto;bottom:0;padding:0 2px}
-  .v0{background:linear-gradient(transparent 210px,var(--bg) 340px),linear-gradient(90deg,color-mix(in srgb,var(--bg) 74%,transparent) 25%,color-mix(in srgb,var(--bg) 15%,transparent))}.hr>*{border-radius:7px}}
+  .v0{background:linear-gradient(transparent 210px,color-mix(in srgb,var(--bg) 84%,transparent) 340px)}.v0::before{height:340px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 74%,transparent) 25%,color-mix(in srgb,var(--bg) 15%,transparent));mask-image:linear-gradient(#000 210px,transparent)}.hr>*{border-radius:7px}}
 @media(max-width:380px){.hero h2{font-size:21px;margin-bottom:10px}}
 .foot .logo span{display:inline!important}.foot a.logo{display:flex}
 a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid var(--ln)}
@@ -3197,7 +3199,9 @@ function wirePickup(){const f=$('#pkF');if(!f||!$('#pkOn'))return;
 /* ---------- introduction, sell page, info pages ---------- */
 const homeOn=()=>curView()==='cards'&&CATG==='popular';
 let heroMoved=0;
-function heroVeil(){const h=homeOn(),o=h?Math.min(1,Math.round(scrollY/2.4)/100):1;if(HERO.home!==h){HERO.home=h;$('#bgs').classList.toggle('home',h)}if(HERO.o!==o){HERO.o=o;$('#bgs .v1').style.opacity=o}}
+/* as .v1 comes in, .v0 goes out by just as much as keeps 16% of the pictures showing below the banner at every step */
+function heroVeil(){const h=homeOn(),o=h?+(.84*Math.min(1,Math.round(scrollY/2.4)/100)).toFixed(4):1;if(HERO.home!==h){HERO.home=h;$('#bgs').classList.toggle('home',h)}
+  if(HERO.o!==o){HERO.o=o;$('#bgs .v1').style.opacity=o;if(h)$('#bgs .v0').style.opacity=((1-.16/(1-o))/.84).toFixed(4)}}
 addEventListener('scroll',()=>{heroMoved=Date.now();heroVeil()},{passive:true});
 function heroVis(){const h=$('#hero');h.classList.toggle('hide',!homeOn());h.classList.toggle('in',!!ME);heroVeil();if(homeOn()&&HERO.g!==G)heroShow(G)}
 /* background slideshow of the chosen game only: its newest set first (data/<game>/first.json, there at once), then, once
