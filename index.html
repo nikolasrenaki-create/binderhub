@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Binderhub">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('bh-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/i18n.js" data-v="20261229b"></script>
+<script src="js/i18n.js" data-v="20270101a"></script>
 <title>Binderhub · trading cards from sellers across Europe</title>
 <meta name="claude:search" content="A minimal trading card seller hub with the full card catalogues of Yu-Gi-Oh!, Pokémon, Magic, One Piece and Dragon Ball Super (Fusion World and Masters). Sellers pick a game, browse every set, search by name or set number, see alt arts and all printings of a card with reference prices and a price trend chart, then add cards to their stock, import CSV lists, reprice and create API keys. Clean white minimal design with one search box and a card grid, like a marketplace seller back office.">
 <style>
@@ -716,7 +716,6 @@ form .chips,.chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;
 <select id="rScope"><option value="all">All listed stock in this game</option><option value="over">Only cards above reference</option></select>
 <label class="chk"><input type="checkbox" id="rRound" checked> Round to .x9</label>
 <label class="chk"><input type="checkbox" id="rSkip" checked> Skip cards over €50 (check them by hand)</label>
-<label for="fx">Your USD to EUR rate, for games priced in dollars</label><input id="fx" type="number" step="0.01">
 <div class="bar" style="margin-top:12px"><button class="pri" id="rApply">Apply rule</button></div>
 </div>
 <div class="pn"><h3>Preview</h3><div id="rPrev"></div></div>
@@ -1097,7 +1096,7 @@ const IMG={magic:id=>`https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/$
 /* bigger pictures for the full-screen view; the normal one stays as the fallback */
 const IMGB={magic:id=>IMG.magic(id).replace('/normal/','/large/'),pokemon:id=>id.startsWith("http")?id:IMG.pokemon(id).replace(/\.png$/,'_hires.png'),yugioh:id=>String(id).startsWith('http')?id.replace('_400w.','_in_1000x1000.'):`https://images.ygoprodeck.com/images/cards/${id}.jpg`,onepiece:id=>IMG.onepiece(id).replace('_400w.','_in_1000x1000.'),dbsfw:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsfw(id),dbsm:id=>/^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`:IMG.dbsm(id)};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.stock)S={stock:[],orders:[],keys:[],fx:0.9};
+if(!S||!S.stock)S={stock:[],orders:[],keys:[]};
 S.stock.forEach(x=>{if(x.k&&x.k.split('|').length===4)x.k=`${x.set}|${x.no}|${x.rar}|${x.v}|0`});
 /* stock, orders and keys live in this browser: when a write fails (storage full, blocked or private mode) the change is
    kept in memory, a notice says it is not saved and offers a file export (QA audit BH-12) */
@@ -1157,7 +1156,7 @@ function loadGame(g){
     d.aliases=al;if(BH.setAliases)BH.setAliases(g,al);
     /* corrected names (cat.json formerNames: old name -> today's name) stay searchable and importable */
     d.formerBy={};for(const [o,n] of Object.entries(raw.formerNames||{}))d.formerBy[n]=(d.formerBy[n]?d.formerBy[n]+' ':'')+o;
-    d.stapleSet=new Set(raw.staples||[]);d.artAlt=new Set(raw.artAlt||[]);d.artExt=new Set(raw.artExt||[]);d.rar=raw.rars.filter(Boolean);/* every version term with its number of printings, most common first (QA audit UI-20: not only the first 20) */
+    if(d.currency!=='EUR')d.currency=null;d.stapleSet=new Set(raw.staples||[]);d.artAlt=new Set(raw.artAlt||[]);d.artExt=new Set(raw.artExt||[]);d.rar=raw.rars.filter(Boolean);/* every version term with its number of printings, most common first (QA audit UI-20: not only the first 20) */
     {const vc=new Map();for(const c of d.cards)if(c[4])for(const v of c[4].split(' · '))vc.set(v,(vc.get(v)||0)+1);
      d.varN=vc;d.vars=[...vc.keys()].sort((a,b)=>vc.get(b)-vc.get(a)||a.localeCompare(b))}
     attachSpr(d,sp);
@@ -1203,7 +1202,8 @@ function keyOf(d,i){
     for(const [a,b,si] of d.kb){if(d.sets[si][0]!==code)continue;for(let j=a;j<b;j++){const c=d.cards[j],bk=`${code}|${c[2]}|${c[3]}|${c[4]}`,m=seen.get(bk)||0;seen.set(bk,m+1);d.kk[j]=bk+'|'+m}}}}
   return d.kk[i]}
 const ck=(d,i)=>d.keys?d.keys[i]:d.blocks?keyOf(d,i):ensureIdx(d).keys[i];
-const refEUR=(d,p)=>p==null?null:d.currency==='USD'?+(p*(+S.fx||0.9)).toFixed(2):p;
+/* a card's trend price. The published files are in euros (tools/update_prices.py apply); any other currency counts as no prices, so dollars never pass for euros */
+const refEUR=(d,p)=>p==null||!d.currency?null:p;
 
 /* ---------- game picker ---------- */
 function renderGames(){
@@ -1224,7 +1224,7 @@ function openGame(){
     $('#grid').innerHTML='';$('#cT').textContent=GN[g][1];$('#cN').textContent='';
     Promise.all([getFirst(g),getSpr(g)]).then(([fs,sp])=>{
       if(g!==G||CAT[g]||!fs){if(!fs&&!CAT[g])$('#loading').classList.remove('hide');return}
-      const lite={key:g,built:fs.built,currency:fs.currency,sets:[],cards:{},rk:{}};lite.sets[fs.set]=fs.info;
+      const lite={key:g,built:fs.built,currency:fs.currency==='EUR'?'EUR':null,sets:[],cards:{},rk:{}};lite.sets[fs.set]=fs.info;
       const rows=fs.rows.slice().sort((a,b)=>numSort(a.slice(1),b.slice(1)));
       const seen=new Map();lite.lk={};
       fs.rows.forEach((r,k)=>{lite.cards[r[0]]=r.slice(1);lite.rk[r[0]]=k;const b=`${fs.info[0]}|${r[3]}|${r[4]}|${r[5]}`,n=seen.get(b)||0;seen.set(b,n+1);lite.lk[r[0]]=b+'|'+n});
@@ -1391,7 +1391,7 @@ const verOf=(d,i)=>d.artAlt&&d.artAlt.has(i)?'Alternate art':d.cards[i][4]||(d.a
 /* the same in short, for the small row of printings on the card page; other versions are not shown there */
 const artTag=v=>/\balternate art\b/i.test(v)?'Alt art':/\bextended art\b/i.test(v)?'Ext. art':'';
 function tileHTML(d,i,line){const c=d.cards[i],ref=refEUR(d,c[6]),k=d.lk?d.lk[i]:ck(d,i);
-  return `<button class="tile" data-i="${i}" data-ck="${esc(k)}"><span class="rbw">${rarBadge(d.key,c[3])}</span>${artHTML(d,i)}<span class="nm">${esc(c[0])}</span><span class="sub"><span>${esc(c[2])}</span>${d.currency&&ref!=null?`<span title="Market trend: ${esc(d.priceNote||'')}${d.currency==='USD'?', converted to euros':''}">Trend <b>${fmt(ref,'EUR')}</b></span>`:''}</span>${verOf(d,i)?`<span><span class="tag v">${esc(verOf(d,i))}</span></span>`:''}${line?`<span class="sub"><span class="ln">${line}</span></span>`:''}<span class="sub of">${offTxt(offerOf(d.key,k))}</span></button>`}
+  return `<button class="tile" data-i="${i}" data-ck="${esc(k)}"><span class="rbw">${rarBadge(d.key,c[3])}</span>${artHTML(d,i)}<span class="nm">${esc(c[0])}</span><span class="sub"><span>${esc(c[2])}</span>${d.currency&&ref!=null?`<span title="Market trend: ${esc(d.priceNote||'')}">Trend <b>${fmt(ref,'EUR')}</b></span>`:''}</span>${verOf(d,i)?`<span><span class="tag v">${esc(verOf(d,i))}</span></span>`:''}${line?`<span class="sub"><span class="ln">${line}</span></span>`:''}<span class="sub of">${offTxt(offerOf(d.key,k))}</span></button>`}
 /* offers per printing, fetched for the tiles on screen and kept for a minute: OFF[game] = Map(key -> {v, t}) */
 const OFF={},OFF_TTL=60e3,OIX=BHOffers.createIndex(g=>BH.offerIndex(g),OFF_TTL);
 function offerOf(g,k){const e=OFF[g]&&OFF[g].get(k);if(e&&Date.now()-e.t<OFF_TTL)return e.v;const ix=OIX.get(g);return ix?ix.get(k)||null:undefined}
@@ -1613,7 +1613,6 @@ ${g==='yugioh'||g==='pokemon'?'<div><label class="chk" style="min-height:44px;ma
 ${BH.payments&&PROFILE&&!PROFILE.payouts_enabled?'<p class="note">Buyers pay by card. <a href="#account/payouts" id="pSetup">Set up payouts</a> so they can buy your listings.</p>':''}
 ${ME&&PROFILE&&!PROFILE.country_code?'<p class="note"><a href="#account/shipping" id="pShip">Set your postage</a> so buyers can order.</p>':''}
 <div class="bar" style="margin-top:14px"><button class="pri" id="aSell">List for sale</button><button id="aSellSet">List a playset (${PLAY[g]}×)</button><button id="aAdd">Add to stock only</button></div>
-${d.currency==='USD'&&c[6]!=null?`<p class="note">Price filled from the USD reference at your rate of ${(+S.fx).toFixed(2)}. Change the rate under Repricing.</p>`:''}
 </div>`;
   $('#dbox').innerHTML=`<div id="dMain"><div class="dh"><div><h2 id="dName">${esc(c[0])}</h2><div class="st">${esc(c[7]||'')}</div></div><div class="bar" style="margin:0;flex-wrap:nowrap"><button class="sm" id="dWish" aria-pressed="false">Wishlist</button><button class="sm" id="dClose">Close</button></div></div>
 <div class="dgrid" style="margin-top:14px"><div>${zoom?`<button class="artz" id="dZoom" aria-label="Bigger picture">${artHTML(d,i,1)}<span class="zi" aria-hidden="true">⤢</span></button>`:artHTML(d,i,1)}${alts?`<p class="st">This card has different artworks across its printings.</p>`:''}</div>
@@ -1836,8 +1835,6 @@ $('#doImport').onclick=()=>{
 };
 
 /* ---------- repricing ---------- */
-$('#fx').value=S.fx;
-$('#fx').addEventListener('input',()=>{const v=+$('#fx').value;if(v>0){S.fx=v;save();renderRule();renderStock()}});
 function rulePlan(){
   const adj=+$('#rAdj').value||0,floor=+$('#rFloor').value||0,sc=$('#rScope').value;
   return S.stock.filter(x=>x.g===G&&x.listed).map(x=>({x,r:refOf(x)})).filter(o=>o.r!=null&&(sc==='all'||o.x.price>o.r*1.05)&&!($('#rSkip').checked&&o.r>50)).map(o=>{

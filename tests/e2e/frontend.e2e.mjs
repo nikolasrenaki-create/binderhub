@@ -12,6 +12,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname), f = path.join(ROOT, u === '/' ? 'index.html' : u);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end() }
+  // the published card files hold euro prices (tools/update_prices.py apply); the ones in the repository may still say dollars
+  if (/\/data\/\w+\/(cat|first)\.json$/.test(u)) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(fs.readFileSync(f, 'utf8').replace(/"currency": ?"USD"/, '"currency":"EUR"')) }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
