@@ -2840,3 +2840,72 @@ create or replace view public.card_key_review with (security_invoker = true) as
     from public.wishlist w join public.card_key_aliases a on a.game = w.game and a.old_key = w.card_key
    where a.new_key is null;
 revoke all on public.card_key_review from public, anon, authenticated;
+
+-- ---------- Binderhub's own price history ----------
+-- What cards were offered for, one day after the other, so that the site can show its own trend and chart once there
+-- are enough sellers and TCGplayer's prices go (REFERENCE_PRICES in tools/update_prices.py). Nothing shows it yet.
+-- Sales are not copied: public.orders keeps every one of them with its price and date.
+-- No names: only the card, the prices and how many sellers. Lots, signed and altered copies and sellers on holiday do
+-- not count. A row is written only when something changed since the card's last row, so a day without a row means "as
+-- before" if the day is in own_price_days, and "not recorded" if it is not. sellers = 0: no longer for sale.
+-- Keys are those of the day: whoever reads this follows card_key_aliases, as sold_prices() does.
+create table if not exists public.own_prices (
+  game text not null,
+  card_key text not null,
+  foil boolean not null,
+  day date not null,
+  low numeric(10, 2),         -- cheapest copy in Excellent condition or better
+  mid numeric(10, 2),         -- the middle one of the sellers' cheapest such copies: one odd price does not move it
+  low_any numeric(10, 2),     -- cheapest copy in any condition
+  sellers int not null,
+  primary key (game, card_key, foil, day)
+);
+create table if not exists public.own_price_days (
+  day date primary key,
+  cards int not null,         -- printings for sale that day (foil and ordinary copies count apart)
+  at timestamptz not null default now()
+);
+alter table public.own_prices enable row level security;
+alter table public.own_price_days enable row level security;
+revoke all on public.own_prices, public.own_price_days from public, anon, authenticated;
+
+-- records today (UTC); run again on the same day, it replaces what that day had
+create or replace function public.record_own_prices() returns int
+language plpgsql security definer set search_path = public as $$
+declare d date := (now() at time zone 'UTC')::date; n int;
+begin
+  perform pg_advisory_xact_lock(hashtext('record_own_prices'));
+  delete from public.own_prices where day = d;
+  with per_seller as (
+    select l.game, l.card_key, l.foil, l.seller_id, min(l.price) as any_cond,
+           min(l.price) filter (where l.condition in ('MT', 'NM', 'EX')) as good
+      from public.listings l
+     where l.status = 'active' and l.quantity > 0 and not l.lot and not l.signed and not l.altered and not public.seller_away(l.seller_id)
+     group by 1, 2, 3, 4
+  ), today as (
+    select game, card_key, foil, min(good) as low, round((percentile_cont(0.5) within group (order by good))::numeric, 2) as mid,
+           min(any_cond) as low_any, count(*)::int as sellers
+      from per_seller group by 1, 2, 3
+  ), last as (
+    select distinct on (game, card_key, foil) game, card_key, foil, low, mid, low_any, sellers
+      from public.own_prices order by game, card_key, foil, day desc
+  ), put as (
+    insert into public.own_prices (game, card_key, foil, day, low, mid, low_any, sellers)
+    select game, card_key, foil, d, t.low, t.mid, t.low_any, coalesce(t.sellers, 0)
+      from today t full join last p using (game, card_key, foil)
+     where (t.low, t.mid, t.low_any, coalesce(t.sellers, 0)) is distinct from (p.low, p.mid, p.low_any, coalesce(p.sellers, 0))
+  )
+  select count(*) into n from today;
+  insert into public.own_price_days (day, cards) values (d, n) on conflict (day) do update set cards = excluded.cards, at = now();
+  return n;
+end $$;
+revoke all on function public.record_own_prices() from public, anon, authenticated;
+
+-- every night at 23:47 UTC. A database without pg_cron (the tests) goes without; the rest of the setup does not depend on it
+do $$ begin
+  create extension if not exists pg_cron;
+  perform cron.schedule('bh-own-prices', '47 23 * * *', 'select public.record_own_prices()');
+exception when others then
+  raise warning 'The nightly price history is not scheduled: %', sqlerrm;
+end $$;
+select public.record_own_prices();
