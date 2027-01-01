@@ -21,13 +21,15 @@ def lit(v):
 
 def aliases_sql():
     """Old catalogue keys and the key each one became (or its candidates), then the move of listings and wishlists."""
-    rows = []
+    rows, named = [], []
     for g in GAMES:
         p = ROOT / 'data' / g / 'aliases.json'
         if not p.exists():
             continue
         for old, new in sorted(json.loads(p.read_text(encoding='utf-8')).items()):
-            if isinstance(new, list):
+            if isinstance(new, dict):       # only what was saved under that card's name moves (another card has the key now)
+                named.append(f"({lit(g)}, {lit(old)}, {lit(new['name'])}, {lit(new['to'])})")
+            elif isinstance(new, list):
                 rows.append(f"({lit(g)}, {lit(old)}, null, array[{', '.join(lit(x) for x in new)}]::text[])")
             else:
                 rows.append(f"({lit(g)}, {lit(old)}, {lit(new)}, null)")
@@ -37,6 +39,11 @@ def aliases_sql():
         out.append('insert into public.card_key_aliases (game, old_key, new_key, candidates) values')
         out.append(',\n'.join(rows))
         out.append('on conflict (game, old_key) do update set new_key = excluded.new_key, candidates = excluded.candidates;')
+    if named:
+        out.append('insert into public.card_key_name_moves (game, old_key, card_name, new_key) values')
+        out.append(',\n'.join(named))
+        out.append('on conflict (game, old_key, card_name) do update set new_key = excluded.new_key;')
+    if rows or named:
         out.append('select * from public.apply_card_key_aliases();')
     return '\n'.join(out) + '\n'
 

@@ -1,5 +1,5 @@
 {
-  "_about": "Corrections confirmed against the publisher's official card list, applied by tools/catalogue_rules.py on every catalogue build and by tools/repair_catalogue.py. Each row matches exactly one printing by set, number, name (and rarity/version when given) and says what to change. to_img null: no picture until the next build supplies the product's own one. Add a row only with an official source. duplicate_of: the official list has no other printing; the row is dropped and its key points to that printing. pending: rows the official list could not settle, with what it says. second_of: the official list has two printings of one set, number and rarity (two artworks); this row is the second one, gets its own version, and the keys it had while both looked the same lead to the first printing (second_of). to_price null: the source's price belongs to the other printing.",
+  "_about": "Corrections confirmed against the publisher's official card list, applied by tools/catalogue_rules.py on every catalogue build and by tools/repair_catalogue.py. Each row matches exactly one printing by set, number, name (and rarity/version when given) and says what to change. to_img null: no picture until the next build supplies the product's own one. Add a row only with an official source. duplicate_of: the official list has no other printing; the row is dropped and its key points to that printing. pending: rows the official list could not settle, with what it says. second_of: the official list has two printings of one set, number and rarity (two artworks); this row is the second one, gets its own version, and the keys it had while both looked the same lead to the first printing (second_of). to_price null: the source's price belongs to the other printing. copy_of: the source files this card a second time under another card's number; the official list has it only as the printing named, so the row is dropped and its key leads there (only what was saved under this card's name, when another card now has the key).",
   "dbsfw": {
     "rows": [
       {
@@ -2937,6 +2937,94 @@
           "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4088&request_locale=en"
         ],
         "why": "Checked 2026-12-28: Konami lists NKC1-EN002 only as Prismatic Secret Rare"
+      },
+      {
+        "set": "BLCR",
+        "number": "BLCR-EN013",
+        "name": "Advanced Crystal Beast Emerald Tortoise",
+        "rarity": "Secret Rare",
+        "copy_of": "BLCR|BLCR-EN012|Secret Rare||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17630&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Emerald Tortoise in this set only as BLCR-EN012; YGOPRODeck also files it under BLCR-EN013, the number of another card"
+      },
+      {
+        "set": "BLCR",
+        "number": "BLCR-EN012",
+        "name": "Advanced Crystal Beast Topaz Tiger",
+        "rarity": "Secret Rare",
+        "copy_of": "BLCR|BLCR-EN013|Secret Rare||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17631&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Topaz Tiger in this set only as BLCR-EN013; YGOPRODeck also files it under BLCR-EN012, the number of another card"
+      },
+      {
+        "set": "BLCR",
+        "number": "BLCR-EN016",
+        "name": "Advanced Crystal Beast Cobalt Eagle",
+        "rarity": "Secret Rare",
+        "copy_of": "BLCR|BLCR-EN015|Secret Rare||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17633&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Cobalt Eagle in this set only as BLCR-EN015; YGOPRODeck also files it under BLCR-EN016, the number of another card"
+      },
+      {
+        "set": "BLCR",
+        "number": "BLCR-EN015",
+        "name": "Advanced Crystal Beast Sapphire Pegasus",
+        "rarity": "Secret Rare",
+        "copy_of": "BLCR|BLCR-EN016|Secret Rare||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17634&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Sapphire Pegasus in this set only as BLCR-EN016; YGOPRODeck also files it under BLCR-EN015, the number of another card"
+      },
+      {
+        "set": "SGX3",
+        "number": "SGX3-ENA11",
+        "name": "Dark Fusion",
+        "rarity": "Common",
+        "copy_of": "SGX3|SGX3-ENA13|Common||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7262&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists Dark Fusion in this set only as SGX3-ENA13; YGOPRODeck also files it under SGX3-ENA11, the number of another card"
+      },
+      {
+        "set": "SGX3",
+        "number": "SGX3-ENA11",
+        "name": "Dark Fusion",
+        "rarity": "Secret Rare",
+        "copy_of": "SGX3|SGX3-ENA13|Secret Rare||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7262&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists Dark Fusion in this set only as SGX3-ENA13; YGOPRODeck also files it under SGX3-ENA11, the number of another card"
+      },
+      {
+        "set": "SGX3",
+        "number": "SGX3-ENE10",
+        "name": "D.D. Crow",
+        "rarity": "Common",
+        "copy_of": "SGX3|SGX3-ENF10|Common||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6980&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists D.D. Crow in this set only as SGX3-ENF10; YGOPRODeck also files it under SGX3-ENE10, the number of another card"
+      },
+      {
+        "set": "SGX3",
+        "number": "SGX3-ENI25",
+        "name": "Terrorking Salmon",
+        "rarity": "Common",
+        "copy_of": "SGX3|SGX3-ENI26|Common||0",
+        "source": [
+          "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5875&request_locale=en"
+        ],
+        "why": "Duplicate check 2027-01-01: Konami lists Terrorking Salmon in this set only as SGX3-ENI26; YGOPRODeck also files it under SGX3-ENI25, the number of another card"
       }
     ],
     "pending": {

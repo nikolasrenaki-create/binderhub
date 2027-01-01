@@ -25,6 +25,10 @@ insert into public.card_key_aliases (game, old_key, new_key, candidates) values
 ('yugioh', '2017|2017-EN001|Extra Secret||0', '2017|2017-EN001|Extra Secret Rare||0', null),
 ('yugioh', '2017|2017-EN002|Extra Secret||0', '2017|2017-EN002|Extra Secret Rare||0', null),
 ('yugioh', '25LP|25LP-EN000|New artwork||0', '25LP|25LP-EN000|||0', null),
+('yugioh', 'BLCR|BLCR-EN012|Secret Rare||1', 'BLCR|BLCR-EN013|Secret Rare||0', null),
+('yugioh', 'BLCR|BLCR-EN013|Secret Rare||1', 'BLCR|BLCR-EN013|Secret Rare||0', null),
+('yugioh', 'BLCR|BLCR-EN015|Secret Rare||1', 'BLCR|BLCR-EN016|Secret Rare||0', null),
+('yugioh', 'BLCR|BLCR-EN016|Secret Rare||1', 'BLCR|BLCR-EN016|Secret Rare||0', null),
 ('yugioh', 'BLGG|BLGG-EN012|New||0', 'BLGG|BLGG-EN012|Ultra Rare||0', null),
 ('yugioh', 'BLGG|BLGG-EN015|New||0', 'BLGG|BLGG-EN015|Ultra Rare||0', null),
 ('yugioh', 'BLGG|BLGG-EN027|New||0', 'BLGG|BLGG-EN027|Ultra Rare||0', null),
@@ -367,6 +371,10 @@ insert into public.card_key_aliases (game, old_key, new_key, candidates) values
 ('yugioh', 'SDWD|SDWD-EN021|2||0', 'SDWD|SDWD-EN021|Common||0', null),
 ('yugioh', 'SDWD|SDWD-EN022|2||0', 'SDWD|SDWD-EN022|Common||0', null),
 ('yugioh', 'SDWD|SDWD-EN025|2||0', 'SDWD|SDWD-EN025|Common||0', null),
+('yugioh', 'SGX3|SGX3-ENA11|Common||1', 'SGX3|SGX3-ENA11|Common||0', null),
+('yugioh', 'SGX3|SGX3-ENA11|Secret Rare||0', 'SGX3|SGX3-ENA13|Secret Rare||0', null),
+('yugioh', 'SGX3|SGX3-ENE10|Common||1', 'SGX3|SGX3-ENE10|Common||0', null),
+('yugioh', 'SGX3|SGX3-ENI25|Common||1', 'SGX3|SGX3-ENI26|Common||0', null),
 ('yugioh', 'SP18|SP18-EN001|Starfoil||0', 'SP18|SP18-EN001|Starfoil Rare||0', null),
 ('yugioh', 'SP18|SP18-EN002|Starfoil||0', 'SP18|SP18-EN002|Starfoil Rare||0', null),
 ('yugioh', 'SP18|SP18-EN003|Starfoil||0', 'SP18|SP18-EN003|Starfoil Rare||0', null),
@@ -890,4 +898,10 @@ insert into public.card_key_aliases (game, old_key, new_key, candidates) values
 ('dbsm', 'TPR|M-41|None|M-41 · Championship 2025 Finals Premium Energy Marker Pack|0', 'TPR|M-41||M-41 · Championship 2025 Finals Premium Energy Marker Pack|0', null),
 ('dbsm', 'TPR|M-42|None|M-42 · Championship 2025 Finals Premium Energy Marker Pack|0', 'TPR|M-42||M-42 · Championship 2025 Finals Premium Energy Marker Pack|0', null)
 on conflict (game, old_key) do update set new_key = excluded.new_key, candidates = excluded.candidates;
+insert into public.card_key_name_moves (game, old_key, card_name, new_key) values
+('yugioh', 'BLCR|BLCR-EN013|Secret Rare||0', 'Advanced Crystal Beast Emerald Tortoise', 'BLCR|BLCR-EN012|Secret Rare||0'),
+('yugioh', 'BLCR|BLCR-EN016|Secret Rare||0', 'Advanced Crystal Beast Cobalt Eagle', 'BLCR|BLCR-EN015|Secret Rare||0'),
+('yugioh', 'SGX3|SGX3-ENA11|Common||0', 'Dark Fusion', 'SGX3|SGX3-ENA13|Common||0'),
+('yugioh', 'SGX3|SGX3-ENE10|Common||0', 'D.D. Crow', 'SGX3|SGX3-ENF10|Common||0')
+on conflict (game, old_key, card_name) do update set new_key = excluded.new_key;
 select * from public.apply_card_key_aliases();

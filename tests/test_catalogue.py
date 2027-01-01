@@ -77,8 +77,12 @@ class PublishedYugioh(unittest.TestCase):
     def test_aliases_are_safe(self):
         al = load("data/yugioh/aliases.json")
         live = {r["key"] for r in self.rows}
-        self.assertFalse(live & set(al), "an old key must never shadow a live printing")
+        self.assertFalse(live & {k for k, v in al.items() if not isinstance(v, dict)}, "an old key must never shadow a live printing")
+        by = {r["key"]: r["name"] for r in self.rows}
         for old, new in al.items():
+            if isinstance(new, dict):      # only what was saved under another card's name moves; the key is today's card's
+                self.assertNotEqual(by[old], new["name"], old)
+                new = new["to"]
             for k in (new if isinstance(new, list) else [new]):
                 self.assertIn(k, live, f"{old} points at {k}, which does not exist")
 
@@ -832,8 +836,80 @@ class Continuity(unittest.TestCase):
             a = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
             live = {r["key"] for r in L.read(g)[1]}
             for k, v in a.items():
-                self.assertNotIn(k, live, f"{g}: {k} is a live key")
+                if isinstance(v, dict):    # a key another card took over: it stays that card's, the old card's name moves
+                    self.assertIn(k, live, f"{g}: {k}")
+                    self.assertEqual(set(v), {"name", "to"})
+                    v = v["to"]
+                else:
+                    self.assertNotIn(k, live, f"{g}: {k} is a live key")
                 self.assertTrue(set([v] if isinstance(v, str) else v) <= live, f"{g}: {k} -> {v}")
+
+
+class MisnumberedCopies(unittest.TestCase):
+    """Duplicate check 2027-01-01: YGOPRODeck files 8 printings a second time under another card's number (BLCR-EN012/013,
+    EN015/016, SGX3 ENA11, ENE10, ENI25). Konami lists each card under one number only."""
+    SETS = [["BLCR", "Battles of Legend: Crystal Revenge", "", ""]]
+    E, T = "Advanced Crystal Beast Emerald Tortoise", "Advanced Crystal Beast Topaz Tiger"
+    OV = {"yugioh": {"rows": [
+        {"set": "BLCR", "number": "BLCR-EN013", "name": E, "rarity": "Secret Rare", "copy_of": "BLCR|BLCR-EN012|Secret Rare||0"},
+        {"set": "BLCR", "number": "BLCR-EN012", "name": T, "rarity": "Secret Rare", "copy_of": "BLCR|BLCR-EN013|Secret Rare||0"}]}}
+
+    def source(self):
+        return [[n, 0, no, "Secret Rare", "", img, None, "Effect Monster"] for no in ("BLCR-EN012", "BLCR-EN013")
+                for n, img in ((self.E, 46358784), (self.T, 72843899))]
+
+    def test_each_card_keeps_one_printing_and_every_saved_key_finds_it(self):
+        out, rep = R.validate("yugioh", self.SETS, self.source(), self.OV)
+        self.assertEqual([(c[0], c[2]) for c in out], [(self.E, "BLCR-EN012"), (self.T, "BLCR-EN013")])
+        self.assertEqual(rep["aliases"], {
+            "BLCR|BLCR-EN012|Secret Rare||1": "BLCR|BLCR-EN013|Secret Rare||0",       # Topaz under the wrong number
+            "BLCR|BLCR-EN013|Secret Rare||1": "BLCR|BLCR-EN013|Secret Rare||0",       # the real Topaz, one place up
+            # Topaz has this key now: only what was saved as Emerald Tortoise moves
+            "BLCR|BLCR-EN013|Secret Rare||0": {"name": self.E, "to": "BLCR|BLCR-EN012|Secret Rare||0"}})
+        self.assertEqual(len(rep["dropped"]), 2)
+        again, rep2 = R.validate("yugioh", self.SETS, out, self.OV)
+        self.assertEqual((again, rep2["review"]), (out, []), "a second run changes nothing")
+
+    def test_two_cards_under_one_number_are_listed_never_dropped(self):
+        out, rep = R.validate("yugioh", self.SETS, self.source(), {})
+        self.assertEqual(len(out), 4)
+        self.assertEqual([(r["number"], r["names"]) for r in rep["review"] if "names" in r],
+                         [("BLCR-EN012", [self.E, self.T]), ("BLCR-EN013", [self.E, self.T])])
+
+    def test_copy_of_an_unknown_printing_stops_the_build(self):
+        ov = {"yugioh": {"rows": [dict(self.OV["yugioh"]["rows"][0], copy_of="BLCR|BLCR-EN099|Secret Rare||0")]}}
+        self.assertTrue([r for r in R.validate("yugioh", self.SETS, self.source(), ov)[1]["review"] if "override" in r])
+
+    def test_chains_never_run_into_a_name_alias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "aliases.json")
+            json.dump({"A|1|C||0": "B|2|C||0", "B|2|C||0": "B|3|C||0"}, open(p, "w"))
+            out = R.merge_aliases(p, {"X|9|C||0": "B|3|C||0", "B|3|C||0": {"name": "Old", "to": "B|2|C||0"}, "B|2|C||0": "Z|1|C||0"})
+        self.assertEqual(out["X|9|C||0"], "B|3|C||0", "an unconditional alias is not turned into the old card's move")
+        self.assertEqual(out["B|3|C||0"], {"name": "Old", "to": "Z|1|C||0"}, "the name alias follows its own chain")
+
+    def test_published_yugioh(self):
+        by = {}
+        for r in rows("yugioh"):
+            by.setdefault((r["set"], r["name"]), []).append(r["number"])
+        for st, name, no in (("BLCR", self.E, "BLCR-EN012"), ("BLCR", self.T, "BLCR-EN013"), ("BLCR", "Advanced Crystal Beast Cobalt Eagle", "BLCR-EN015"),
+                             ("BLCR", "Advanced Crystal Beast Sapphire Pegasus", "BLCR-EN016"), ("SGX3", "Dark Fusion", "SGX3-ENA13"),
+                             ("SGX3", "D.D. Crow", "SGX3-ENF10"), ("SGX3", "Terrorking Salmon", "SGX3-ENI26")):
+            self.assertEqual(set(by[(st, name)]), {no}, name)
+        al = load("data/yugioh/aliases.json")
+        self.assertEqual(al["SGX3|SGX3-ENA11|Common||0"], {"name": "Dark Fusion", "to": "SGX3|SGX3-ENA13|Common||0"})
+        self.assertEqual(al["SGX3|SGX3-ENI25|Common||1"], "SGX3|SGX3-ENI26|Common||0")
+        cf = [o for o in R.load_overrides()["yugioh"]["rows"] if "copy_of" in o]
+        self.assertEqual(len(cf), 8)
+        self.assertTrue(all(o["source"][0].startswith("https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=") for o in cf))
+        q = load("data/yugioh/quarantine.json")
+        self.assertEqual(sorted(r["number"] for r in q["review"] if "names" in r), ["LDS3-EN063", "SBCB-ENS08"])
+
+    def test_setup_moves_only_the_old_cards_name(self):
+        import build_setup
+        sql = build_setup.aliases_sql()
+        self.assertIn("('yugioh', 'BLCR|BLCR-EN013|Secret Rare||0', 'Advanced Crystal Beast Emerald Tortoise', 'BLCR|BLCR-EN012|Secret Rare||0')", sql)
+        self.assertNotIn("'BLCR|BLCR-EN013|Secret Rare||0', 'BLCR|BLCR-EN012", sql, "never an alias for everyone")
 
 
 class PictureSheets(unittest.TestCase):

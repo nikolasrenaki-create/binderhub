@@ -175,6 +175,27 @@ try {
     check(!errors.length, `${view}: card window without page errors ${errors.join(' | ')}`);
     await ctx.close();
   }
+  // misnumbered copies (1 January 2027): stock saved in this browser under a key another card took over moves only when
+  // it was saved under the old card's name
+  {
+    const { ctx, page, errors } = await open(browser, 'desktop', { game: 'yugioh' });
+    await loaded(page, 'yugioh');
+    const item = (k, name, no) => ({ id: Math.random(), g: 'yugioh', k, name, set: k.split('|')[0], setName: '', no, rar: k.split('|')[2], v: '', cond: 'NM', foil: false, qty: 1, price: 1, listed: false });
+    await page.evaluate(st => localStorage.setItem('bh-v3', JSON.stringify({ stock: st, orders: [], keys: [] })), [
+      item('BLCR|BLCR-EN013|Secret Rare||0', 'Advanced Crystal Beast Emerald Tortoise', 'BLCR-EN013'),
+      item('BLCR|BLCR-EN013|Secret Rare||0', 'Advanced Crystal Beast Topaz Tiger', 'BLCR-EN013'),
+      item('SGX3|SGX3-ENA11|Common||0', 'Dark Fusion', 'SGX3-ENA11')]);
+    await page.reload();
+    await loaded(page, 'yugioh');
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('bh-v3')).stock[0].no === 'BLCR-EN012', null, { timeout: 30000 }).catch(() => {});
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('bh-v3')).stock.map(x => [x.name, x.k, x.no]));
+    check(JSON.stringify(st) === JSON.stringify([
+      ['Advanced Crystal Beast Emerald Tortoise', 'BLCR|BLCR-EN012|Secret Rare||0', 'BLCR-EN012'],
+      ['Advanced Crystal Beast Topaz Tiger', 'BLCR|BLCR-EN013|Secret Rare||0', 'BLCR-EN013'],
+      ['Dark Fusion', 'SGX3|SGX3-ENA13|Common||0', 'SGX3-ENA13']]), `misnumbered copies: browser stock follows the card, today's card stays (${JSON.stringify(st)})`);
+    check(!errors.length, `misnumbered copies: no page errors ${errors.join(' | ')}`);
+    await ctx.close();
+  }
   {
     let calls = 0;
     const { ctx, page } = await open(browser, 'phone', { lang: 'el', i18n: r => { calls++; r.fulfill({ status: 503, body: '' }) } });

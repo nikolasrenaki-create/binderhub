@@ -16,6 +16,8 @@ do $$ declare n int; begin
   begin perform public.admin_stats(30); raise exception 'anon: admin_stats allowed'; exception when insufficient_privilege then null; end;
   select count(*) into n from public.card_key_aliases; if n < 1 then raise exception '%: cannot read card_key_aliases', current_user; end if;
   begin select count(*) into n from public.card_key_moves; raise exception '%: reads card_key_moves', current_user; exception when insufficient_privilege then null; end;
+  begin select count(*) into n from public.card_key_name_moves; raise exception '%: reads card_key_name_moves', current_user; exception when insufficient_privilege then null; end;
+  begin insert into public.card_key_name_moves (game, old_key, card_name, new_key) values ('yugioh', 'X|X|X||0', 'X', 'Y|Y|Y||0'); raise exception '%: wrote card_key_name_moves', current_user; exception when insufficient_privilege then null; end;
   begin select count(*) into n from public.card_key_review; raise exception '%: reads card_key_review', current_user; exception when insufficient_privilege then null; end;
   begin perform public.apply_card_key_aliases(); raise exception '%: apply_card_key_aliases allowed', current_user; exception when insufficient_privilege then null; end;
   begin insert into public.card_key_aliases (game, old_key, new_key) values ('yugioh', 'X|X|X||0', 'Y|Y|Y||0'); raise exception '%: wrote card_key_aliases', current_user; exception when insufficient_privilege then null; end;
@@ -36,6 +38,8 @@ do $$ declare n int; begin
     get diagnostics n = row_count; if n > 0 then raise exception 'member: changed another seller''s listing'; end if; exception when insufficient_privilege then null; end;
   select count(*) into n from public.card_key_aliases; if n < 1 then raise exception '%: cannot read card_key_aliases', current_user; end if;
   begin select count(*) into n from public.card_key_moves; raise exception '%: reads card_key_moves', current_user; exception when insufficient_privilege then null; end;
+  begin select count(*) into n from public.card_key_name_moves; raise exception '%: reads card_key_name_moves', current_user; exception when insufficient_privilege then null; end;
+  begin insert into public.card_key_name_moves (game, old_key, card_name, new_key) values ('yugioh', 'X|X|X||0', 'X', 'Y|Y|Y||0'); raise exception '%: wrote card_key_name_moves', current_user; exception when insufficient_privilege then null; end;
   begin select count(*) into n from public.card_key_review; raise exception '%: reads card_key_review', current_user; exception when insufficient_privilege then null; end;
   begin perform public.apply_card_key_aliases(); raise exception '%: apply_card_key_aliases allowed', current_user; exception when insufficient_privilege then null; end;
   begin insert into public.card_key_aliases (game, old_key, new_key) values ('yugioh', 'X|X|X||0', 'Y|Y|Y||0'); raise exception '%: wrote card_key_aliases', current_user; exception when insufficient_privilege then null; end;

@@ -87,6 +87,13 @@ Every catalogue build runs `tools/catalogue_rules.py` before writing `data/` (QA
   `second_of` row in `tools/catalogue_overrides.json`: it gets its own version (“Extended art”) and picture, and old keys
   lead to the first, normal artwork, because the site could not show which one a listing meant. The build stops if two
   printings would still look the same. (27 December 2026: 41 pairs checked, 3 merged, 38 told apart.)
+- **Misnumbered copies**: YGOPRODeck sometimes files a card a second time under another card's number (BLCR-EN012 and
+  EN013 each list both Crystal Beasts). Konami gives each card of a set one number, so every build lists two cards under
+  one number in `quarantine.json` (`review`) and drops nothing by itself. A copy confirmed on Konami's card page becomes a
+  `copy_of` row: it is dropped and its key leads to the real printing. When the real card of that number takes the key
+  over, `aliases.json` holds `{"name", "to"}`: only what was saved under the old card's name moves (browser stock on the
+  site, listings, offers and wishlists through `card_key_name_moves`); what was saved under today's card stays.
+  (1 January 2027: 8 copies removed; LDS3-EN063 and SBCB-ENS08 still listed for a check.)
 - **Printings the source leaves out** stay in the catalogue with their last price, listed under `kept` in
   `data/<game>/quarantine.json` and as a warning on the nightly run, until the source has them again. One that never
   existed goes under `removed` in `tools/catalogue_overrides.json` (key, official source, why).

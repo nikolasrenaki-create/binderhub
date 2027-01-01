@@ -1721,6 +1721,102 @@
    "name": "Link Restart",
    "source_rarity": "Starfoil",
    "why": "duplicate of the same printing listed as Starfoil Rare"
+  },
+  {
+   "key": "BLCR|BLCR-EN013|Secret Rare||0",
+   "set": "BLCR",
+   "number": "BLCR-EN013",
+   "name": "Advanced Crystal Beast Emerald Tortoise",
+   "source_rarity": "Secret Rare",
+   "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Emerald Tortoise in this set only as BLCR-EN012; YGOPRODeck also files it under BLCR-EN013, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17630&request_locale=en"
+   ],
+   "copy_of": "BLCR|BLCR-EN012|Secret Rare||0"
+  },
+  {
+   "key": "BLCR|BLCR-EN012|Secret Rare||1",
+   "set": "BLCR",
+   "number": "BLCR-EN012",
+   "name": "Advanced Crystal Beast Topaz Tiger",
+   "source_rarity": "Secret Rare",
+   "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Topaz Tiger in this set only as BLCR-EN013; YGOPRODeck also files it under BLCR-EN012, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17631&request_locale=en"
+   ],
+   "copy_of": "BLCR|BLCR-EN013|Secret Rare||0"
+  },
+  {
+   "key": "BLCR|BLCR-EN016|Secret Rare||0",
+   "set": "BLCR",
+   "number": "BLCR-EN016",
+   "name": "Advanced Crystal Beast Cobalt Eagle",
+   "source_rarity": "Secret Rare",
+   "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Cobalt Eagle in this set only as BLCR-EN015; YGOPRODeck also files it under BLCR-EN016, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17633&request_locale=en"
+   ],
+   "copy_of": "BLCR|BLCR-EN015|Secret Rare||0"
+  },
+  {
+   "key": "BLCR|BLCR-EN015|Secret Rare||1",
+   "set": "BLCR",
+   "number": "BLCR-EN015",
+   "name": "Advanced Crystal Beast Sapphire Pegasus",
+   "source_rarity": "Secret Rare",
+   "why": "Duplicate check 2027-01-01: Konami lists Advanced Crystal Beast Sapphire Pegasus in this set only as BLCR-EN016; YGOPRODeck also files it under BLCR-EN015, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17634&request_locale=en"
+   ],
+   "copy_of": "BLCR|BLCR-EN016|Secret Rare||0"
+  },
+  {
+   "key": "SGX3|SGX3-ENA11|Common||0",
+   "set": "SGX3",
+   "number": "SGX3-ENA11",
+   "name": "Dark Fusion",
+   "source_rarity": "Common",
+   "why": "Duplicate check 2027-01-01: Konami lists Dark Fusion in this set only as SGX3-ENA13; YGOPRODeck also files it under SGX3-ENA11, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7262&request_locale=en"
+   ],
+   "copy_of": "SGX3|SGX3-ENA13|Common||0"
+  },
+  {
+   "key": "SGX3|SGX3-ENA11|Secret Rare||0",
+   "set": "SGX3",
+   "number": "SGX3-ENA11",
+   "name": "Dark Fusion",
+   "source_rarity": "Secret Rare",
+   "why": "Duplicate check 2027-01-01: Konami lists Dark Fusion in this set only as SGX3-ENA13; YGOPRODeck also files it under SGX3-ENA11, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=7262&request_locale=en"
+   ],
+   "copy_of": "SGX3|SGX3-ENA13|Secret Rare||0"
+  },
+  {
+   "key": "SGX3|SGX3-ENE10|Common||0",
+   "set": "SGX3",
+   "number": "SGX3-ENE10",
+   "name": "D.D. Crow",
+   "source_rarity": "Common",
+   "why": "Duplicate check 2027-01-01: Konami lists D.D. Crow in this set only as SGX3-ENF10; YGOPRODeck also files it under SGX3-ENE10, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6980&request_locale=en"
+   ],
+   "copy_of": "SGX3|SGX3-ENF10|Common||0"
+  },
+  {
+   "key": "SGX3|SGX3-ENI25|Common||1",
+   "set": "SGX3",
+   "number": "SGX3-ENI25",
+   "name": "Terrorking Salmon",
+   "source_rarity": "Common",
+   "why": "Duplicate check 2027-01-01: Konami lists Terrorking Salmon in this set only as SGX3-ENI26; YGOPRODeck also files it under SGX3-ENI25, the number of another card",
+   "source": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5875&request_locale=en"
+   ],
+   "copy_of": "SGX3|SGX3-ENI26|Common||0"
   }
  ],
  "fixed": [
@@ -4133,6 +4229,26 @@
     "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4088&request_locale=en"
    ],
    "why": "Checked 2026-12-28: Konami lists NKC1-EN002 only as Prismatic Secret Rare"
+  }
+ ],
+ "review": [
+  {
+   "set": "LDS3",
+   "number": "LDS3-EN063",
+   "names": [
+    "Gimmick Puppet Bisque Doll",
+    "Number 15: Gimmick Puppet Giant Grinder"
+   ],
+   "problem": "two cards share this number; check Konami's list before confirming one (copy_of)"
+  },
+  {
+   "set": "SBCB",
+   "number": "SBCB-ENS08",
+   "names": [
+    "Spell of Mask",
+    "Spell of Mask (Skill Card)"
+   ],
+   "problem": "two cards share this number; check Konami's list before confirming one (copy_of)"
   }
  ]
 }

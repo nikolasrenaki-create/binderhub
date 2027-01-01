@@ -1154,6 +1154,8 @@ function loadGame(g){
     d.rank=new Map(d.order.map((i,k)=>[i,k]));const MAIN={magic:['expansion','core','masters','draft innovation'],onepiece:['Booster'],dbsfw:['Booster'],dbsm:['Booster']}[g];d.main=s=>!MAIN||MAIN.includes(s[3]);
     d.cur0=d.cur=d.order.find(i=>(!d.sets[i][2]||d.sets[i][2]<=today)&&(!MAIN||MAIN.includes(d.sets[i][3])))??d.order[0];
     d.aliases=al;if(BH.setAliases)BH.setAliases(g,al);
+    /* a key another card has taken over (aliases.json {name,to}): stock saved under the old card's name moves to its printing */
+    {let moved=0;for(const x of S.stock){const m=x.g===g&&al[x.k];if(m&&typeof m==='object'&&m.name===x.name&&m.to){x.k=m.to;x.no=m.to.split('|')[1];moved++}}if(moved)save()}
     /* corrected names (cat.json formerNames: old name -> today's name) stay searchable and importable */
     d.formerBy={};for(const [o,n] of Object.entries(raw.formerNames||{}))d.formerBy[n]=(d.formerBy[n]?d.formerBy[n]+' ':'')+o;
     if(d.currency!=='EUR')d.currency=null;d.stapleSet=new Set(raw.staples||[]);d.artAlt=new Set(raw.artAlt||[]);d.artExt=new Set(raw.artExt||[]);d.rar=raw.rars.filter(Boolean);/* every version term with its number of printings, most common first (QA audit UI-20: not only the first 20) */

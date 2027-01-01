@@ -2783,50 +2783,78 @@ create table if not exists public.card_key_moves (
 alter table public.card_key_moves enable row level security;
 revoke all on public.card_key_moves from public, anon, authenticated;
 
+-- An old key that another card has taken over (the source had filed a card under the wrong number; the real card
+-- now has the key): only what was saved under the old card's name moves. Read by apply_card_key_aliases() alone, never
+-- by the offer index or the price functions, which follow card_key_aliases for everyone.
+create table if not exists public.card_key_name_moves (
+  game text not null check (game in ('yugioh', 'pokemon', 'magic', 'onepiece', 'dbsfw', 'dbsm')),
+  old_key text not null check (length(old_key) <= 300),
+  card_name text not null check (length(card_name) <= 300),
+  new_key text not null check (length(new_key) <= 300),
+  created_at timestamptz not null default now(),
+  primary key (game, old_key, card_name)
+);
+alter table public.card_key_name_moves enable row level security;
+revoke all on public.card_key_name_moves from public, anon, authenticated;
+
+-- Moves listings, their offers and wishlists to today's keys: first what was saved under a card that lost its key to
+-- another card (card_key_name_moves, matched by card name), then every other old key (card_key_aliases). Each moved row
+-- is logged in card_key_moves (supabase/rollback/2026-12-qa-audit.sql puts them back).
 create or replace function public.apply_card_key_aliases() returns table (moved_from text, rows_moved int)
 language plpgsql security definer set search_path = public as $$
-declare n int;
+declare n int; pass int;
 begin
-  insert into public.card_key_moves (tbl, new_key, before)
-    select 'listings', a.new_key, jsonb_build_object('id', l.id, 'card_key', l.card_key, 'number', l.number)
-      from public.listings l join public.card_key_aliases a on a.new_key is not null and l.game = a.game and l.card_key = a.old_key;
-  update public.listings l set card_key = a.new_key,
-         number = case when l.number = split_part(a.old_key, '|', 2) then split_part(a.new_key, '|', 2) else l.number end
-    from public.card_key_aliases a
-   where a.new_key is not null and l.game = a.game and l.card_key = a.old_key;
-  get diagnostics n = row_count; moved_from := 'listings'; rows_moved := n; return next;
-  insert into public.card_key_moves (tbl, new_key, before)
-    select 'offers', a.new_key, jsonb_build_object('id', o.id, 'card_key', o.card_key)
-      from public.offers o join public.card_key_aliases a on a.new_key is not null and o.game = a.game and o.card_key = a.old_key;
-  update public.offers o set card_key = a.new_key
-    from public.card_key_aliases a
-   where a.new_key is not null and o.game = a.game and o.card_key = a.old_key;
-  get diagnostics n = row_count; moved_from := 'offers'; rows_moved := n; return next;
-  -- a member who already wishes for the new printing keeps that row, with the lower price limit and the higher
-  -- quantity of the two; options it leaves open are taken from the other wish
-  insert into public.card_key_moves (tbl, new_key, before)
-    select distinct 'wishlist_update', a.new_key, to_jsonb(w)
-      from public.wishlist w join public.card_key_aliases a on a.new_key is not null and w.game = a.game and w.card_key = a.new_key
-      join public.wishlist o on o.user_id = w.user_id and o.game = a.game and o.card_key = a.old_key;
-  update public.wishlist w set max_price = least(w.max_price, o.max_price), any_print = w.any_print or o.any_print,
-         qty = greatest(w.qty, o.qty), min_cond = coalesce(w.min_cond, o.min_cond), lang = coalesce(w.lang, o.lang)
-    from public.wishlist o join public.card_key_aliases a on a.game = o.game and a.old_key = o.card_key and a.new_key is not null
-   where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key;
-  insert into public.card_key_moves (tbl, new_key, before)
-    select 'wishlist_delete', a.new_key, to_jsonb(o)
-      from public.wishlist o join public.card_key_aliases a on a.new_key is not null and o.game = a.game and o.card_key = a.old_key
-     where exists (select 1 from public.wishlist w where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key);
-  delete from public.wishlist o using public.card_key_aliases a
-   where a.new_key is not null and o.game = a.game and o.card_key = a.old_key
-     and exists (select 1 from public.wishlist w where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key);
-  insert into public.card_key_moves (tbl, new_key, before)
-    select 'wishlist_move', a.new_key, to_jsonb(w)
-      from public.wishlist w join public.card_key_aliases a on a.new_key is not null and w.game = a.game and w.card_key = a.old_key;
-  update public.wishlist w set card_key = a.new_key,
-         number = case when w.number = split_part(a.old_key, '|', 2) then split_part(a.new_key, '|', 2) else w.number end
-    from public.card_key_aliases a
-   where a.new_key is not null and w.game = a.game and w.card_key = a.old_key;
-  get diagnostics n = row_count; moved_from := 'wishlist'; rows_moved := n; return next;
+  drop table if exists pg_temp.bh_moves;
+  create temp table bh_moves (game text, old_key text, new_key text, card_name text);
+  for pass in 1..2 loop
+    truncate bh_moves;
+    if pass = 1 then
+      insert into bh_moves select m.game, m.old_key, m.new_key, m.card_name from public.card_key_name_moves m;
+    else
+      insert into bh_moves select a.game, a.old_key, a.new_key, null from public.card_key_aliases a where a.new_key is not null;
+    end if;
+    insert into public.card_key_moves (tbl, new_key, before)
+      select 'listings', a.new_key, jsonb_build_object('id', l.id, 'card_key', l.card_key, 'number', l.number)
+        from public.listings l join bh_moves a on l.game = a.game and l.card_key = a.old_key and (a.card_name is null or l.card_name = a.card_name);
+    update public.listings l set card_key = a.new_key,
+           number = case when l.number = split_part(a.old_key, '|', 2) then split_part(a.new_key, '|', 2) else l.number end
+      from bh_moves a
+     where l.game = a.game and l.card_key = a.old_key and (a.card_name is null or l.card_name = a.card_name);
+    get diagnostics n = row_count; moved_from := case when pass = 1 then 'listings (by card name)' else 'listings' end; rows_moved := n; return next;
+    insert into public.card_key_moves (tbl, new_key, before)
+      select 'offers', a.new_key, jsonb_build_object('id', o.id, 'card_key', o.card_key)
+        from public.offers o join bh_moves a on o.game = a.game and o.card_key = a.old_key and (a.card_name is null or o.card_name = a.card_name);
+    update public.offers o set card_key = a.new_key
+      from bh_moves a
+     where o.game = a.game and o.card_key = a.old_key and (a.card_name is null or o.card_name = a.card_name);
+    get diagnostics n = row_count; moved_from := case when pass = 1 then 'offers (by card name)' else 'offers' end; rows_moved := n; return next;
+    -- a member who already wishes for the new printing keeps that row, with the lower price limit and the higher
+    -- quantity of the two; options it leaves open are taken from the other wish
+    insert into public.card_key_moves (tbl, new_key, before)
+      select distinct 'wishlist_update', a.new_key, to_jsonb(w)
+        from public.wishlist w join bh_moves a on w.game = a.game and w.card_key = a.new_key
+        join public.wishlist o on o.user_id = w.user_id and o.game = a.game and o.card_key = a.old_key and (a.card_name is null or o.card_name = a.card_name);
+    update public.wishlist w set max_price = least(w.max_price, o.max_price), any_print = w.any_print or o.any_print,
+           qty = greatest(w.qty, o.qty), min_cond = coalesce(w.min_cond, o.min_cond), lang = coalesce(w.lang, o.lang)
+      from public.wishlist o join bh_moves a on a.game = o.game and a.old_key = o.card_key and (a.card_name is null or o.card_name = a.card_name)
+     where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key;
+    insert into public.card_key_moves (tbl, new_key, before)
+      select 'wishlist_delete', a.new_key, to_jsonb(o)
+        from public.wishlist o join bh_moves a on o.game = a.game and o.card_key = a.old_key and (a.card_name is null or o.card_name = a.card_name)
+       where exists (select 1 from public.wishlist w where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key);
+    delete from public.wishlist o using bh_moves a
+     where o.game = a.game and o.card_key = a.old_key and (a.card_name is null or o.card_name = a.card_name)
+       and exists (select 1 from public.wishlist w where w.user_id = o.user_id and w.game = a.game and w.card_key = a.new_key);
+    insert into public.card_key_moves (tbl, new_key, before)
+      select 'wishlist_move', a.new_key, to_jsonb(w)
+        from public.wishlist w join bh_moves a on w.game = a.game and w.card_key = a.old_key and (a.card_name is null or w.card_name = a.card_name);
+    update public.wishlist w set card_key = a.new_key,
+           number = case when w.number = split_part(a.old_key, '|', 2) then split_part(a.new_key, '|', 2) else w.number end
+      from bh_moves a
+     where w.game = a.game and w.card_key = a.old_key and (a.card_name is null or w.card_name = a.card_name);
+    get diagnostics n = row_count; moved_from := case when pass = 1 then 'wishlist (by card name)' else 'wishlist' end; rows_moved := n; return next;
+  end loop;
+  drop table bh_moves;
 end $$;
 revoke all on function public.apply_card_key_aliases() from public, anon, authenticated;
 

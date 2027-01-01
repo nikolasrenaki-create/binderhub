@@ -116,7 +116,7 @@ def validate(game, sets, cards, overrides=None):
     source_rarity = [c[3] for c in cards]
     report = {"aliases": {}, "quarantine": [], "dropped": [], "fixed": [], "review": [], "names": {}}
     used = [False] * len(cards)
-    drop, dup_of, same_as = set(), {}, {}
+    drop, dup_of, same_as, copy_to = set(), {}, {}, {}
 
     par_review, img_ok, src_fixed = [], set(), []
     # 0. Dragon Ball: card numbers are upper case (Bandai's "BT26-016", not "Bt26-016", QA audit BH-05), and words
@@ -172,11 +172,20 @@ def validate(game, sets, cards, overrides=None):
                     report["fixed"].append({"key": old_keys[at[0]], "name": c[0], "change": {"to_img": o["to_img"]},
                                             "source": o.get("source"), "why": o.get("why")})
             continue                     # already corrected earlier in the build (Dragon Ball: before pictures are chosen)
+        if "copy_of" in o and not hits:
+            continue                     # the copy is gone already (published files, or the source corrected itself)
         if len(hits) != 1:
             report["review"].append({"override": o, "problem": f"matches {len(hits)} rows (expected 1): not applied"})
             continue
         c = cards[hits[0]]
         before = list(c)
+        if "copy_of" in o:
+            # the source files this card a second time under another card's number (YGOPRODeck lists BLCR-EN012 and EN013
+            # under both Crystal Beasts): the official list has it only under copy_of's number, so the row is dropped
+            drop.add(hits[0]); copy_to[hits[0]] = o["copy_of"]; used[hits[0]] = True
+            report["dropped"].append({"key": old_keys[hits[0]], "set": o["set"], "number": c[2], "name": c[0], "source_rarity": c[3],
+                                      "why": o.get("why"), "source": o.get("source"), "copy_of": o["copy_of"]})
+            continue
         if "duplicate_of" in o:
             # the official list has no printing for this row besides one the catalogue already lists: a duplicate
             drop.add(hits[0]); dup_of[hits[0]] = o["duplicate_of"]; used[hits[0]] = True
@@ -294,6 +303,11 @@ def validate(game, sets, cards, overrides=None):
         if i in same_as:
             report["aliases"][old_keys[i]] = new_of[same_as[i]]
             continue
+        if i in copy_to:
+            if copy_to[i] not in new_of.values():
+                report["review"].append({"override": {"copy_of": copy_to[i]}, "problem": "copy_of names a printing the catalogue does not have"})
+            report["aliases"][old_keys[i]] = copy_to[i]
+            continue
         cand = [new_of[j] for j in keep if cards[j][1] == c[1] and cards[j][2] == c[2] and cards[j][0] == c[0] and cards[j][4] == c[4]]
         r, kind = canon_rarity(game, c[3])
         if i in dup_of:                      # confirmed duplicate: exactly the printing the official list names
@@ -312,8 +326,28 @@ def validate(game, sets, cards, overrides=None):
             for k in (first.rsplit("|", 1)[0] + "|1", f"{o['set']}|{o['number']}|{o['rarity']}|{o.get('version') or ''}|0"):
                 if k not in live:
                     report["aliases"][k] = first
-    for k in [k for k in report["aliases"] if k in live]:      # an old key that is now another row's key stays that row's
-        report["review"].append({"key": k, "problem": "old key is reused by another printing; alias not kept", "was": report["aliases"].pop(k)})
+    # an old key that is now another row's key stays that row's. When the row that had it was another card, what was
+    # saved under that card's name still moves: {"name", "to"} (the site and the database compare the saved name)
+    old_name = dict(zip(old_keys, (c[0] for c in cards)))
+    now_name = dict(zip(new_keys, (c[0] for c in new_cards)))
+    for k in [k for k in report["aliases"] if k in live]:
+        v = report["aliases"].pop(k)
+        if isinstance(v, str) and v in live and old_name.get(k) not in (None, now_name[k]):
+            report["aliases"][k] = {"name": old_name[k], "to": v}
+        else:
+            report["review"].append({"key": k, "problem": "old key is reused by another printing; alias not kept", "was": v})
+    for v in [v for v in report["aliases"].values() if isinstance(v, dict) and v["to"] not in live]:
+        raise ValueError(f"name alias to a printing that is not published: {v}")
+    # Yu-Gi-Oh!: Konami gives every card of a set its own number. Two cards under one number mean the source filed one
+    # of them under the wrong number: listed for a check, never dropped by itself (confirmed ones become copy_of)
+    if game == "yugioh":
+        by_no = {}
+        for c in new_cards:
+            by_no.setdefault((c[1], c[2]), set()).add(c[0])
+        for (si, no), names in sorted(by_no.items(), key=lambda x: (sets[x[0][0]][0], x[0][1])):
+            if len(names) > 1:
+                report["review"].append({"set": sets[si][0], "number": no, "names": sorted(names),
+                                         "problem": "two cards share this number; check Konami's list before confirming one (copy_of)"})
     return new_cards, report
 
 
@@ -440,12 +474,15 @@ def merge_aliases(path, new):
     out = dict(old)
     for k, v in new.items():
         out[k] = v
-    # follow chains (a -> b, b -> c becomes a -> c)
-    for k, v in list(out.items()):
+    # follow chains (a -> b, b -> c becomes a -> c). A name alias ({"name", "to"}) applies only to what was saved under
+    # that name: an unconditional alias is never followed into it, and its own "to" follows the chain
+    def follow(k, v):
         seen = {k}
-        while isinstance(v, str) and v in out and v not in seen:
+        while isinstance(v, str) and isinstance(out.get(v), str) and v not in seen:
             seen.add(v); v = out[v]
-        out[k] = v
+        return v
+    for k, v in list(out.items()):
+        out[k] = {**v, "to": follow(k, v["to"])} if isinstance(v, dict) else follow(k, v)
     return dict(sorted(out.items()))
 
 

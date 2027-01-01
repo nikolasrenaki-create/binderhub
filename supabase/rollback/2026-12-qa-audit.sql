@@ -1,5 +1,5 @@
 -- Rollback for the database changes of the QA audit branch (December 2026): offer_index(), card_key_aliases,
--- apply_card_key_aliases(), card_key_moves and card_key_review.
+-- apply_card_key_aliases(), card_key_moves, card_key_name_moves and card_key_review.
 --
 -- Run it in the Supabase SQL editor only together with a revert of the site code: the current site reads these
 -- objects (it falls back without them, see js/backend.js compat()). database.yml runs binderhub_setup.sql on every
@@ -41,4 +41,5 @@ drop function if exists public.apply_card_key_aliases();
 drop function if exists public.offer_index(text);
 drop table if exists public.card_key_moves;
 drop table if exists public.card_key_aliases;
+drop table if exists public.card_key_name_moves;
 commit;
