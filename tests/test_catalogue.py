@@ -732,6 +732,29 @@ class OtherGamesArtworks(unittest.TestCase):
                                ("OP-08|OP08-084|SR||1", "OP-08|OP08-084|SR|Parallel|0", "Jack")):
             self.assertEqual((al[old], by[new]["name"], old in by), (new, name, False))
 
+    def test_onepiece_special_version_pictures(self):
+        """Picture check of 1 January 2027: these special versions showed another version's picture. Bandai lists a
+        picture of their own (ST29-001_p1, OP17-0xx_p1, OP14-074_p1, OP18-119_p2); where optcgapi lacks it, TCGplayer's."""
+        img, tp = {r["key"]: r["img"] for r in rows("onepiece")}, "https://tcgplayer-cdn.tcgplayer.com/product/{}_400w.jpg".format
+        want = {"ST-29|ST29-001|L|Parallel|0": "ST29-001_p1", "OP14-EB04|OP14-074|R|Dash Pack|0": tp(672376),
+                "OP-18|OP18-119|SEC|Alternate Art|0": "OP18-119_p1", "OP-18|OP18-119|SEC|Alternate Art · Gold|0": tp(712890),
+                "OP-17|OP17-006|C|Pandaman Art|0": tp(712593), "OP-17|OP17-025|UC|Pandaman Art|0": tp(712605),
+                "OP-17|OP17-045|UC|Pandaman Art|0": tp(712617), "OP-17|OP17-070|C|Pandaman Art|0": tp(712633),
+                "OP-17|OP17-088|C|Pandaman Art|0": tp(712643), "OP-17|OP17-107|UC|Pandaman Art|0": tp(712655)}
+        self.assertEqual({k: img.get(k) for k in want}, want)
+        # the plain printings keep their own picture
+        for k in ("ST-29|ST29-001|L||0", "OP14-EB04|OP14-074|R||0", "OP-18|OP18-119|SEC||0", "OP-17|OP17-006|C||0"):
+            self.assertEqual(img[k], k.split("|")[1])
+
+    def test_onepiece_versions_of_one_card_have_their_own_picture(self):
+        """Two versions of one card in one set never share a picture, unless all but one of them are foil treatments of
+        the same artwork (PRB-01/PRB-02: Jolly Roger, Textured and Pirate Foil, checked against Bandai on 1 January 2027)."""
+        by = {}
+        for r in rows("onepiece"):
+            by.setdefault((r["set"], r["number"], r["name"], r["rarity"], r["img"]), []).append(r["version"])
+        shared = {k: v for k, v in by.items() if len(v) > 1 and sum("Foil" not in x for x in v) > 1}
+        self.assertEqual(shared, {})
+
     def test_a_picture_is_not_put_on_another_card(self):
         sets, art = [["OP-18", "x", "", "Booster"]], {"pictures": {"OP-18|OP18-093|R||1": "new"}, "names": {"OP-18|OP18-093|R||1": "B"}}
         card = lambda n: [n, 0, "OP18-093", "R", "", "old", None, "Event"]

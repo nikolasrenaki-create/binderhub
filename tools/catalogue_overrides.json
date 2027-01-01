@@ -3178,6 +3178,124 @@
           "https://www.tcgplayer.com/product/558121"
         ],
         "why": "Picture check 2026-12-29: the version and the set were part of the name"
+      },
+      {
+        "set": "ST-29",
+        "number": "ST29-001",
+        "name": "Monkey.D.Luffy",
+        "rarity": "L",
+        "version": "Parallel",
+        "to_img": "ST29-001_p1",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=ST29-001",
+          "https://www.tcgplayer.com/product/671547"
+        ],
+        "why": "Picture check 2027-01-01: the parallel leader showed the ordinary card's picture; Bandai lists it as ST29-001_p1 (the only other picture of the card)"
+      },
+      {
+        "set": "OP-17",
+        "number": "OP17-006",
+        "name": "Kingdew",
+        "rarity": "C",
+        "version": "Pandaman Art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/712593_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP17-006",
+          "https://www.tcgplayer.com/product/712593"
+        ],
+        "why": "Picture check 2027-01-01: the Pandaman Art showed the ordinary card's picture; Bandai lists it as OP17-006_p1, which optcgapi does not have, so TCGplayer's picture of the product (the same drawing, checked by eye) is used"
+      },
+      {
+        "set": "OP-17",
+        "number": "OP17-025",
+        "name": "Building Snake",
+        "rarity": "UC",
+        "version": "Pandaman Art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/712605_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP17-025",
+          "https://www.tcgplayer.com/product/712605"
+        ],
+        "why": "Picture check 2027-01-01: the Pandaman Art showed the ordinary card's picture; Bandai lists it as OP17-025_p1, which optcgapi does not have, so TCGplayer's picture of the product (the same drawing, checked by eye) is used"
+      },
+      {
+        "set": "OP-17",
+        "number": "OP17-045",
+        "name": "Kyo",
+        "rarity": "UC",
+        "version": "Pandaman Art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/712617_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP17-045",
+          "https://www.tcgplayer.com/product/712617"
+        ],
+        "why": "Picture check 2027-01-01: the Pandaman Art showed the ordinary card's picture; Bandai lists it as OP17-045_p1, which optcgapi does not have, so TCGplayer's picture of the product (the same drawing, checked by eye) is used"
+      },
+      {
+        "set": "OP-17",
+        "number": "OP17-070",
+        "name": "Scratchmen Apoo",
+        "rarity": "C",
+        "version": "Pandaman Art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/712633_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP17-070",
+          "https://www.tcgplayer.com/product/712633"
+        ],
+        "why": "Picture check 2027-01-01: the Pandaman Art showed the ordinary card's picture; Bandai lists it as OP17-070_p1, which optcgapi does not have, so TCGplayer's picture of the product (the same drawing, checked by eye) is used"
+      },
+      {
+        "set": "OP-17",
+        "number": "OP17-088",
+        "name": "Hajrudin",
+        "rarity": "C",
+        "version": "Pandaman Art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/712643_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP17-088",
+          "https://www.tcgplayer.com/product/712643"
+        ],
+        "why": "Picture check 2027-01-01: the Pandaman Art showed the ordinary card's picture; Bandai lists it as OP17-088_p1, which optcgapi does not have, so TCGplayer's picture of the product (the same drawing, checked by eye) is used"
+      },
+      {
+        "set": "OP-17",
+        "number": "OP17-107",
+        "name": "Charlotte Daifuku",
+        "rarity": "UC",
+        "version": "Pandaman Art",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/712655_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP17-107",
+          "https://www.tcgplayer.com/product/712655"
+        ],
+        "why": "Picture check 2027-01-01: the Pandaman Art showed the ordinary card's picture; Bandai lists it as OP17-107_p1, which optcgapi does not have, so TCGplayer's picture of the product (the same drawing, checked by eye) is used"
+      },
+      {
+        "set": "OP14-EB04",
+        "number": "OP14-074",
+        "name": "Monet",
+        "rarity": "R",
+        "version": "Dash Pack",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/672376_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP14-074",
+          "https://www.tcgplayer.com/product/672376"
+        ],
+        "why": "Picture check 2027-01-01: the Dash Pack Monet showed the ordinary card's picture; Bandai lists it as OP14-074_p1 (OP14-EB04 Dash Pack Campaign), which optcgapi serves as an empty file, so TCGplayer's picture of the product (the same drawing, checked by eye) is used"
+      },
+      {
+        "set": "OP-18",
+        "number": "OP18-119",
+        "name": "Saint Shamrock",
+        "rarity": "SEC",
+        "version": "Alternate Art · Gold",
+        "to_img": "https://tcgplayer-cdn.tcgplayer.com/product/712890_400w.jpg",
+        "source": [
+          "https://en.onepiece-cardgame.com/cardlist/?freewords=OP18-119",
+          "https://www.tcgplayer.com/product/712890",
+          "https://www.tcgplayer.com/product/735251"
+        ],
+        "why": "Picture check 2027-01-01: the gold alternate art showed the plain alternate art's picture (OP18-119_p1, TCGplayer 735251); Bandai's OP18-119_p2 is the gold-framed one, matching TCGplayer 712890 (checked by eye). optcgapi has no OP18-119_p2, so TCGplayer's picture of the product is used"
       }
     ]
   }
