@@ -2,9 +2,9 @@
 """Download the public card databases for each game and build the compact
 catalogue files the hub loads (data/<game>.json).
 
-Run it again any day: it refreshes the catalogue and records that day's
-reference prices in history/<game>/. Between rebuilds, tools/update_prices.py
-records prices daily (a scheduled GitHub Action).
+Run it again any day: it refreshes the catalogue. The prices some of these
+sources carry are never shown: every game's reference price comes from
+TCGplayer through tools/update_prices.py when the site is published.
 
 Sources
   Magic      Scryfall bulk "Default Cards"          prices: EUR (Cardmarket trend, via Scryfall)
@@ -20,7 +20,7 @@ Usage: python3 tools/build_catalogue.py [--cache DIR] [--offline] [game ...]
 import argparse, collections, datetime, gzip, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import catalogue_lib, catalogue_rules
+import catalogue_lib, catalogue_rules, price_match
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data")
@@ -169,6 +169,20 @@ def yugioh(cache, offline):
 OP_VARIANT = re.compile(r"(art|foil|parallel|reprint|manga|^sp$|^spr$|^tr$|gold|pack|topper|poster|leader|gem|promo|stamp|^sec$|treasure|serial)", re.I)
 
 
+def op_product_name(name):
+    """(bare card name, version) of a One Piece product name, split as onepiece() below splits the source's."""
+    var = []
+    while (m := re.search(r"\s*\(([^()]*)\)\s*$", name)):
+        t = m.group(1).strip()
+        if t.isdigit() or re.fullmatch(r"[A-Z]{2,4}\d*-\d{3}", t):
+            name = name[:m.start()]
+        elif OP_VARIANT.search(t):
+            var.insert(0, t); name = name[:m.start()]
+        else:
+            break
+    return price_match.bare(name), " · ".join(var)
+
+
 def onepiece(cache, offline):
     sp = get("https://optcgapi.com/api/allSets/", os.path.join(cache, "op", "sets.json"), offline)
     a = get("https://optcgapi.com/api/allSetCards/", os.path.join(cache, "op", "setcards.json"), offline)
@@ -211,7 +225,6 @@ def onepiece(cache, offline):
 # ---------- Dragon Ball Super Card Game: Fusion World and Masters (the older game) ----------
 TCGCSV = "https://tcgcsv.com/tcgplayer"
 DBS = "https://www.dbs-cardgame.com"
-WANT_IMAGES = True       # tools/update_prices.py turns this off: the daily price run needs no pictures
 
 
 def page(url):
@@ -270,8 +283,6 @@ def masters_images():
 
 def official(finder, what):
     """The official pictures by card number; None when the official site gave none (write() then keeps the published ones)."""
-    if not WANT_IMAGES:
-        return {}
     try:
         got = finder()
         if not got:
@@ -301,6 +312,15 @@ def dbs_series(code, name):
 DBS_VARIANT = re.compile(r"\s*\(([^()]*)\)\s*$")
 
 
+def db_product_name(name, no):
+    """(card name, version) of a Dragon Ball product name. A trailing "(...)" is a special version, unless it is part of
+    the publisher's name ("(Mini)", "(Great Ape)")."""
+    name, var = re.sub(rf"\s*-\s*{re.escape(no)}\b", "", name or "").strip(), []
+    while (m := DBS_VARIANT.search(name)) and m.group(1) not in catalogue_rules.NAME_PARTS["dbsfw"]:
+        var.insert(0, m.group(1)); name = name[:m.start()].strip()
+    return name, " · ".join(var)
+
+
 def dragonball(cache, offline, category, kind):
     """kind "fw": Fusion World; "masters": the older Dragon Ball Super Card Game. One row per TCGplayer product: the
     foil of a card is a listing option (Foil), not a printing of its own, so its price is used only when there is no
@@ -324,16 +344,13 @@ def dragonball(cache, offline, category, kind):
             no = ext(p, "Number")
             if not no:      # boxes, packs and decks have no number
                 continue
-            name, var = re.sub(rf"\s*-\s*{re.escape(no)}\b", "", p.get("name") or "").strip(), []
-            # trailing "(...)" is a special version, unless it is part of the publisher's name ("(Mini)", "(Great Ape)")
-            while (m := DBS_VARIANT.search(name)) and m.group(1) not in catalogue_rules.NAME_PARTS["dbsfw"]:
-                var.insert(0, m.group(1)); name = name[:m.start()].strip()
+            name, version = db_product_name(p.get("name"), no)
             if p.get("imageCount"):
                 pictured.add(p["productId"])
             sub = pr.get(p["productId"], {})
             price = sub.get("Normal") or sub.get("Foil") or next(iter(sub.values()), None)
             rar = ext(p, "Rarity")
-            cards.append((p["productId"], name, no.strip(), "" if rar in ("None", "-") else rar, " · ".join(var), num(price),
+            cards.append((p["productId"], name, no.strip(), "" if rar in ("None", "-") else rar, version, num(price),
                           " · ".join(x for x in [ext(p, "CardType", "Card Type", "Type"), ext(p, "Color")] if x)))
         if not cards:
             continue
@@ -484,13 +501,12 @@ def keep_details(meta, old, names):
             meta["staples"] = [*meta["staples"], n]
 
 
-def write(key, title, meta, sets, cards, prices=True, built=None, restore=None):
+def write(key, title, meta, sets, cards, built=None, restore=None):
     """Write the files the app loads, all under data/<key>/:
     cat.json    compact catalogue: names, types, rarities and versions stored once, rows as indexes
     first.json  the default set only, for an instant first screen
     img.json    image ids per row, loaded only where remote images can show
-    hist/s<set>.json, movers.json    price history per set and the week's biggest movers (tools/update_prices.py)
-    The price history itself is kept as daily snapshots in history/<key>/ (not served).
+    The prices shown on the site, price charts and movers are added when it is published (tools/update_prices.py).
     restore: the folder of an earlier copy of data/, to bring back printings that have gone since (repair_catalogue.py)."""
     cards.sort(key=natural)
     meta = dict(meta)
@@ -597,11 +613,6 @@ def write(key, title, meta, sets, cards, prices=True, built=None, restore=None):
     si = default_set(key, sets)
     dump(os.path.join(out, "first.json"), {"built": built or TODAY, "set": si, "info": sets[si], "currency": meta.get("currency"),
                                            "rows": [[i, *c] for i, c in enumerate(cards) if c[1] == si]})
-    # price history: one snapshot per day in history/<key>/, then the served prices, history slices and movers
-    if meta.get("currency") and prices:
-        import update_prices
-        update_prices.record(key, TODAY, {k: c[6] for c, k in zip(cards, keys) if c[6] is not None and k not in kept_rows})   # a kept row has no price of today
-        update_prices.apply(key)
     print(f"  {title}: {len(sets)} sets, {len(cards)} printings, catalogue {size / 1e6:.1f} MB")
     return {"key": key, "game": title, "sets": len(sets), "cards": len(cards), "built": built or TODAY, "source": meta["source"], "currency": meta.get("currency")}
 

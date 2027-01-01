@@ -72,7 +72,7 @@ def repair(game, restore=None):
     had = json.load(open(qpath, encoding="utf-8")) if os.path.exists(qpath) else {}
     apath = os.path.join(bc.OUT, game, "aliases.json")
     source_rarities(sets, cards, had, {k: v for k, v in json.load(open(apath, encoding="utf-8")).items() if isinstance(v, str)} if os.path.exists(apath) else {})
-    info = bc.write(game, d["game"], meta, sets, cards, prices=False, built=d["built"], restore=restore)
+    info = bc.write(game, d["game"], meta, sets, cards, built=d["built"], restore=restore)
     keep_findings(qpath, had)
     # picture sheets cut from the uncorrected catalogue (same build date, so the site still uses them)
     sp_path = os.path.join(bc.OUT, "img", game + ".json")

@@ -1,10 +1,11 @@
 """Catalogue accuracy regression tests (QA audit BH-01 to BH-07). Run: python3 -m unittest discover tests"""
-import json, os, sys, unittest
+import datetime, json, os, sys, tempfile, unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import catalogue_lib as L, catalogue_rules as R  # noqa: E402
-import build_catalogue as bc  # noqa: E402
+import catalogue_lib, catalogue_lib as L, catalogue_rules as R  # noqa: E402
+import build_catalogue as bc, price_match, update_prices  # noqa: E402
 
 BAD_YGO = {"New", "2", "3", "Reprint", "New artwork", "European & Oceanian debut", "European debut", "Oceanian debut",
            "force-SMW", "PLatinum Secret Rare", "Cr", "Starfoil", "Extra Secret"}
@@ -323,10 +324,10 @@ class Importer(unittest.TestCase):
             bc.tcgcsv = lambda *a: iter([({"groupId": 1, "abbreviation": "BT1", "name": "Galactic Battle", "publishedOn": "2017-07-28"}, products, [])])
             try:
                 bc.masters_images = lambda: {"BT1-001": "BT1-001.png"}
-                bc.write("dbsm", "DB Masters", *bc.dragonball(None, True, 27, "masters"), prices=False)
+                bc.write("dbsm", "DB Masters", *bc.dragonball(None, True, 27, "masters"))
                 bc.masters_images = down
                 products.append(product(2, "BT1-002"))
-                bc.write("dbsm", "DB Masters", *bc.dragonball(None, True, 27, "masters"), prices=False)
+                bc.write("dbsm", "DB Masters", *bc.dragonball(None, True, 27, "masters"))
                 d, rs = L.read("dbsm", tmp)
             finally:
                 bc.tcgcsv, bc.masters_images, bc.OUT, bc.ROOT, R.load_overrides = old
@@ -486,7 +487,7 @@ class DuplicatePrintings(unittest.TestCase):
         a = ["Card", 0, "ST25-009", "C", "", "x", 1, ""]
         with m.patch.object(R, "validate", lambda g, s, c: (c, {})), m.patch.object(R, "publish_report") as pub:
             with self.assertRaisesRegex(SystemExit, "cannot be told apart.*ST25-009"):
-                bc.write("onepiece", "One Piece", {}, [["ST-25", "Buggy", "", ""]], [a, list(a)], prices=False)
+                bc.write("onepiece", "One Piece", {}, [["ST-25", "Buggy", "", ""]], [a, list(a)])
         pub.assert_not_called()
 
     def test_price_history_follows(self):
@@ -511,7 +512,7 @@ class KeptPrintings(unittest.TestCase):
         import contextlib, io, unittest.mock as m
         with m.patch.object(bc, "OUT", os.path.join(tmp, "data")), m.patch.object(bc, "ROOT", tmp), \
                 m.patch.object(R, "load_overrides", lambda *a: {"yugioh": ov or {"rows": []}}), m.patch.object(R, "load_art", lambda g: {}), contextlib.redirect_stdout(io.StringIO()):
-            bc.write("yugioh", "Yu-Gi-Oh!", {"source": "x", **(meta or {})}, [list(x[:4]) for x in sets or self.SETS], [list(r) for r in rows], prices=False, restore=restore)
+            bc.write("yugioh", "Yu-Gi-Oh!", {"source": "x", **(meta or {})}, [list(x[:4]) for x in sets or self.SETS], [list(r) for r in rows], restore=restore)
         q = os.path.join(tmp, "data", "yugioh", "quarantine.json")
         return L.read("yugioh", tmp)[1], (json.load(open(q)) if os.path.exists(q) else {}), json.load(open(os.path.join(tmp, "data", "yugioh", "aliases.json")))
 
@@ -876,6 +877,81 @@ class Generated(unittest.TestCase):
         for cmd in (["tools/repair_catalogue.py", "--check"], ["tools/build_setup.py", "--check"]):
             r = subprocess.run([sys.executable] + cmd, cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+class ReferencePrices(unittest.TestCase):
+    """TCGplayer prices in euros for every game (tools/price_match.py, tools/update_prices.py)."""
+    @staticmethod
+    def rows(*r):
+        return [dict(zip(("key", "name", "set", "set_name", "number", "rarity", "version"), ("|".join([x[1], x[3], x[4], x[5], "0"]), *x))) for x in r]
+
+    def test_yugioh_products(self):
+        rows = self.rows(("Dark Magician", "ABC", "Set", "ABC-EN001", "Ultra Rare", ""), ("Dark Magician", "ABC", "Set", "ABC-EN001", "Ultra Rare", "Alternate art"),
+                         ("Dark Magician", "ABC", "Set", "ABC-EN001", "Secret Rare", ""), ("Kuriboh", "ABC", "Set", "ABC-EN002", "Short Print", ""),
+                         ("Other Card", "ABC", "Set", "ABC-EN003", "Common", ""))
+        P = [[1, "Dark Magician (Alternate Art)", "ABC-EN001", "Ultra Rare", "ABC", "Set", 9], [2, "Dark Magician", "ABC-EN001", "Ultra Rare", "ABC", "Set", 9],
+             [3, "Kuriboh", "ABC-EN002", "Common", "ABC", "Set", 9], [4, "Wrong Name", "ABC-EN003", "Common", "ABC", "Set", 9]]
+        self.assertEqual(list(price_match.match("yugioh", rows, P).items()),
+                         [(rows[0]["key"], 2), (rows[1]["key"], 1), (rows[3]["key"], 3)])     # no product: no price, never another card's
+
+    def test_pokemon_products(self):
+        rows = self.rows(*[("Pikachu", "BS", "Base", str(n), "Common", "") for n in range(1, 11)])
+        P = [[n, "Pikachu", f"{n:03d}/102", "Common", "BS", "Base Set", 604] for n in range(1, 11)] + \
+            [[100 + n, "Pikachu", f"{n:03d}/102", "Common", "BSS", "Base Set (Shadowless)", 1663] for n in range(1, 11)] + \
+            [[200, "Pikachu (Cosmos Holo)", "001/102", "Common", "BS", "Base Set", 604]]
+        self.assertEqual(sorted(price_match.match("pokemon", rows, P).values()), list(range(1, 11)))
+
+    def test_ordinary_copy_and_no_sales(self):
+        row = lambda m, low=None: {"marketPrice": m, "lowPrice": low, "midPrice": None}
+        self.assertEqual(update_prices.price({"Foil": row(9), "Normal": row(1.25)}), 125)
+        self.assertEqual(update_prices.price({"1st Edition": row(9), "Unlimited": row(None, 50)}), 900)     # a real sale before an asking price
+        self.assertEqual(update_prices.price({"Normal": row(None, 3), "Reverse Holofoil": row(8)}), -300)      # an asking price
+        self.assertEqual(update_prices.price({"Holofoil": row(None, 2.5)}), -250)
+        self.assertIsNone(update_prices.price({"Normal": row(None)}))
+
+    def test_asking_prices(self):
+        self.assertEqual(update_prices.euros([None, -500, 200, -900], [1, 1, .5, 1]), ([None, None, 1, None], True))      # a sale beats what sellers ask
+        self.assertEqual(update_prices.euros([-500, -20_000_000], [1, 1]), ([5, None], False))                            # 200,000 for a common
+
+    def test_magic_foil_only(self):
+        rows = self.rows(("Card", "7ED", "Seventh", "1", "Common", ""), ("Card", "7ED", "Seventh", "1★", "Common", ""), ("Etched", "7ED", "Seventh", "2", "Rare", ""))
+        got = price_match.match("magic", rows, [["7ed", "1", 5, None, ["nonfoil"]], ["7ed", "1★", 5, None, ["foil"]], ["7ed", "2", None, 6, ["etched"]]])
+        self.assertEqual(list(got.values()), [5, "5f", 6])
+
+    def test_rates_and_days(self):
+        R = {"2026-12-24": .9, "2026-12-28": .8}
+        self.assertEqual([update_prices.rate(R, d) for d in ("2026-12-01", "2026-12-26", "2026-12-30")], [.9, .9, .8])
+        W = update_prices.wanted(datetime.date(2026, 12, 30))
+        self.assertEqual((W[-1], len(set(W)), W == sorted(W)), ("2026-12-30", len(W), True))
+        self.assertTrue(all(datetime.date.fromisoformat(d).weekday() == 0 for d in W[:-36]))
+
+    def test_served_files(self):
+        """Euros by the rate of each day, a missed day bridged, other sources' prices never left behind, and the off switch."""
+        U, old = update_prices, (update_prices.DATA, update_prices.HISTORY, update_prices.REFERENCE_PRICES)
+        cat = {"game": "One Piece", "sets": [["S", "Set", "", ""]], "names": ["A", "B", "C"], "rars": ["C"], "vars": [""], "types": [""], "stride": 6,
+               "currency": "USD", "priceNote": "x", "blocks": [[0, 3]], "c": [0, "1", 0, 0, 77, 0, 1, "2", 0, 0, 77, 0, 2, "3", 0, 0, 77, 0]}
+        dates = [f"2026-12-{d}" for d in range(20, 31)]
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                U.DATA, U.HISTORY = os.path.join(tmp, "data"), os.path.join(tmp, "history")
+                bc.dump(os.path.join(U.DATA, "onepiece", "cat.json"), cat)
+                bc.dump(os.path.join(U.DATA, "onepiece", "first.json"), {"currency": "USD", "rows": [[0, "A", 0, "1", "C", "", "", 77, ""]]})
+                U.save("rates.json", {"2026-12-20": .5, "2026-12-30": .8})
+                U.save("onepiece.match.json.gz", {"on": "2026-12-30", "cards": "", "ids": {"S|1|C||0": 11, "S|2|C||0": 12}})
+                U.save("onepiece.json.gz", {"dates": dates, "p": {"11": [1000] * 11, "12": [400] * 9 + [-9000, None]}})
+                with mock.patch.object(catalogue_lib, "read", lambda g: (None, [{"key": f"S|{n}|C||0"} for n in (1, 2, 3)])):
+                    U.apply("onepiece")
+                    got = lambda n: json.load(open(os.path.join(U.DATA, "onepiece", n)))
+                    c = got("cat.json")
+                    self.assertEqual((c["c"][4::6], c["currency"]), ([8, 2, None], "EUR"))
+                    self.assertEqual((got("first.json")["rows"][0][7], got("first.json")["currency"]), (8, "EUR"))
+                    self.assertEqual(got("hist/s0.json")["p"], {"S|1|C||0": [5] * 10 + [8], "S|2|C||0": [2] * 9})
+                    self.assertEqual((got("movers.json")["ready"], got("movers.json")["up"]), (True, [[0, 5, 8]]))
+                    U.REFERENCE_PRICES = False
+                    U.apply("onepiece")
+                    self.assertEqual((got("cat.json")["c"][4::6], got("cat.json")["currency"], got("hist/s0.json")["p"]), ([None] * 3, None, {}))
+            finally:
+                U.DATA, U.HISTORY, U.REFERENCE_PRICES = old
 
 
 if __name__ == "__main__":
