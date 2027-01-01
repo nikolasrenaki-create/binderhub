@@ -52,7 +52,11 @@ for the ordinary copy: not the foil or reverse holo when there is a plain one, a
 clearly one product shows no price. Missing days are fetched again by the next run.
 
 **When Binderhub has enough sellers** to show its own prices: set `REFERENCE_PRICES = False` in `tools/update_prices.py` and publish.
-Trend, price charts, "Rising this week" and "Best deals" then disappear until they run on Binderhub's own sales (still to be built).
+Trend, price charts, "Rising this week" and "Best deals" then disappear until they run on Binderhub's own prices (still to be built).
+Those are already being recorded: every night at 23:47 UTC the database notes the cheapest and the middle offer of each card for sale
+(`own_prices`, `record_own_prices()` in `schema.sql`, scheduled there with pg_cron), and `orders` keeps every sale. To see that it runs:
+`select * from public.own_price_days order by day desc limit 7;` in the SQL Editor. To start afresh at launch, without test listings:
+`truncate public.own_prices, public.own_price_days;`.
 
 Dragon Ball: one row per TCGplayer product. A foil is a listing option, not a printing of its own; special versions
 (“Alternate Art”, “Gold Stamped”) are the row's version. Pictures come from the official card lists; where none matches
